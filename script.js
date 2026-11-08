@@ -101,6 +101,15 @@
     else new IntersectionObserver((en) => { const vis = en.some((e) => e.isIntersecting); if (vis && !playing) { playing = true; run(); } else if (!vis) { playing = false; clearTimeout(t); } }, { threshold: 0.3 }).observe(pipe);
   }
 
+  // Featured case: cycle the GST run
+  const feat = document.querySelector('[data-feature]');
+  if (feat) {
+    const steps = [...feat.querySelectorAll('[data-fs]')], bar = feat.querySelector('[data-fs-bar]'); let k = 0, on = false, ft = 0;
+    const go = () => { if (!on) return; steps.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); }); bar.style.width = `${(k / (steps.length - 1)) * 100}%`; k++; if (k > steps.length) { k = 0; ft = setTimeout(go, 1800); } else ft = setTimeout(go, k === steps.length ? 2400 : 1300); };
+    if (reduce) { steps.forEach((s) => s.classList.add('done')); bar.style.width = '100%'; }
+    else new IntersectionObserver((en) => { const vis = en.some((e) => e.isIntersecting); if (vis && !on) { on = true; go(); } else if (!vis) { on = false; clearTimeout(ft); } }, { threshold: 0.3 }).observe(feat);
+  }
+
   // Project filters
   const filters = document.querySelectorAll('[data-filter]'), cards = document.querySelectorAll('[data-grid] .card');
   filters.forEach((b) => b.addEventListener('click', () => {
