@@ -103,7 +103,7 @@
     // timeline
     setTimeout(() => phase('p1'), 60);
     setTimeout(() => { phase('p2'); burst(); loader.classList.add('shake'); setTimeout(() => loader.classList.remove('shake'), 460); }, 800);
-    setTimeout(() => { phase('p3'); typeSub('AI AUTOMATION · AGENTS · FULL-STACK'); }, 1000);
+    setTimeout(() => { phase('p3'); typeSub('AI AUTOMATION · AGENTS · UI/UX'); }, 1000);
     setTimeout(() => { phase('p4'); requestAnimationFrame(tick); tipTimer = setInterval(() => { ti = (ti + 1) % tips.length; tip.textContent = tips[ti]; tip.classList.remove('swap'); void tip.offsetWidth; tip.classList.add('swap'); }, 1000); }, 1400);
   }
 

@@ -781,3 +781,28 @@ body.loading { overflow: hidden; }
   .inv-head { grid-template-columns: 40px 1fr; } .inv-xp { grid-column: 1 / -1; }
   .inv-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 }
+
+/* ── stack on phones and tablets: chips + compact tiles, all on one screen ── */
+@media (max-width: 860px) {
+  .inv { gap: 0.8rem; }
+  .inv-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .inv-tab { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.7rem 0.35rem 0.35rem; border-radius: 999px; font-size: 0.8rem; text-align: left; }
+  .inv-tab i { width: 26px; height: 26px; border-radius: 50%; font-size: 0.7rem; }
+  .inv-tab b { display: inline-block; font-size: 0.64rem; padding: 0.05rem 0.4rem; }
+  .inv-panel { padding: 0.9rem; border-radius: 18px; min-height: 0; }
+  .inv-head { grid-template-columns: 34px 1fr; gap: 0.3rem 0.6rem; margin-bottom: 0.8rem; }
+  .inv-head img { width: 34px; height: 34px; }
+  .inv-head b { font-size: 1.05rem; }
+  .inv-head span { font-size: 0.68rem; }
+  .inv-xp { height: 8px; }
+  .inv-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.45rem; align-content: start; min-height: 228px; }
+  .inv-grid li { padding: 0.55rem 0.25rem; gap: 0.3rem; border-radius: 11px; }
+  .inv-grid li i { width: 32px; height: 32px; border-radius: 9px; font-size: 0.68rem; }
+  .inv-grid li span { font-size: 0.68rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .inv-grid li:hover { transform: none; }
+  #stack .head { margin-bottom: 1rem; }
+}
+@media (max-width: 420px) {
+  .inv-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); min-height: 0; }
+  .inv-tab span { font-size: 0.76rem; }
+}
