@@ -663,3 +663,30 @@ html.lenis, html.lenis body { height: auto; }
 .build .head { margin-bottom: 1.3rem; }
 .build h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
 .build .build-stage { width: min(100%, 780px, max(400px, calc((100vh - 470px) * 1.6))); }
+
+/* ── work: compact grid, no sideways scrolling ──────── */
+.work-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; }
+.work-grid .card { flex: none; padding: 0.85rem 0.85rem 1rem; border-radius: 20px; }
+.work-grid .card ul { display: none; }
+.work-grid .card-media, .work-grid .card-art { aspect-ratio: 16 / 10; height: auto; margin-bottom: 0.85rem; border-radius: 13px; }
+.work-grid .card-art span { font-size: 2.6rem; }
+.work-grid .card-top { margin-bottom: 0.45rem; }
+.work-grid .tag { font-size: 0.68rem; padding: 0.2rem 0.55rem; }
+.work-grid .cat { font-size: 0.68rem; }
+.work-grid .card h3 { font-size: 1.08rem; margin-bottom: 0.3rem; }
+.work-grid .card p { font-size: 0.86rem; line-height: 1.45; margin-bottom: 0.6rem; }
+.work-grid .card-links { margin-top: auto; gap: 0.8rem; font-size: 0.86rem; }
+.work-grid .play { right: 0.45rem; bottom: 0.45rem; padding: 0.3rem 0.65rem 0.3rem 0.3rem; font-size: 0.72rem; }
+.work-grid .play i { width: 20px; height: 20px; }
+.work-grid .media-tag { font-size: 0.6rem; }
+.work-grid .card:hover { transform: translateY(-6px); }
+.more-row { display: flex; justify-content: center; margin-top: 1.6rem; }
+.more-btn { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.4rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 600; color: var(--text); box-shadow: 0 10px 24px -14px rgba(17, 26, 69, 0.5); transition: background-color 0.3s, color 0.3s, transform 0.3s var(--spring); }
+.more-btn i { font-style: normal; transition: transform 0.4s var(--spring); }
+.more-btn[aria-expanded='true'] i { transform: rotate(180deg); }
+.more-btn:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
+.more-btn[hidden] { display: none; }
+.work .more-repos { margin-top: 1.2rem; justify-content: center; }
+@media (max-width: 1099px) { .work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .work-grid { grid-template-columns: 1fr; } .work-grid .card p { font-size: 0.9rem; } }

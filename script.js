@@ -137,37 +137,31 @@
   /* ── scroll-driven pieces share one rAF ── */
   const progress = $('[data-progress]');
   const portrait = $('[data-parallax]');
-  const work = $('[data-hscroll]'), track = $('[data-hs-track]'), hsBar = $('[data-hs-bar]'), hsCount = $('[data-hs-count]');
+  const work = $('[data-hscroll]'), track = $('[data-hs-track]');
   const tl = $('[data-timeline]'), tlFill = $('[data-tl-fill]'), rider = $('[data-tl-rider]'), tlItems = $$('.tl-item');
-  let hsOn = false, hsDist = 0, lastY = scrollY;
-  track.addEventListener('scroll', () => { if (hsOn) return; const max = track.scrollWidth - track.clientWidth, p = max > 0 ? track.scrollLeft / max : 0; hsBar.style.width = 11 + p * 89 + '%'; hsCount.textContent = String(1 + Math.round(p * (hsTotal - 1))).padStart(2, '0'); }, { passive: true });
-  let hsTotal = $$('.card', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
-  // filter tabs: hide cards, recount, recompute the horizontal scroll length
+  let lastY = scrollY;
+  // work grid: filter tabs + "show all"; no sideways scrolling
+  const LIMIT = () => (innerWidth >= 1100 ? 8 : innerWidth >= 640 ? 6 : 4);
+  const moreBtn = $('[data-more]'); let filt = 'all', expanded = false;
+  const paintGrid = (animate) => {
+    const list = $$('.card', track).filter((c) => filt === 'all' || c.dataset.cat === filt);
+    const lim = expanded ? Infinity : LIMIT(); let k = 0;
+    $$('.card', track).forEach((c) => {
+      const i = list.indexOf(c), show = i > -1 && i < lim, was = !c.classList.contains('hide');
+      c.classList.toggle('hide', !show); c.classList.remove('pop');
+      if (show && (animate || !was) && !reduce) { void c.offsetWidth; c.style.setProperty('--k', Math.min(k++, 8)); c.classList.add('pop'); }
+    });
+    moreBtn.hidden = list.length <= LIMIT();
+    $('span', moreBtn).textContent = expanded ? 'Show fewer' : `Show all ${list.length}`; moreBtn.setAttribute('aria-expanded', String(expanded));
+  };
   $$('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
     $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    const f = btn.dataset.filter; let k = 0;
-    $$('.card', track).forEach((c) => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('hide', !show); c.classList.remove('pop'); if (show && !reduce) { void c.offsetWidth; c.style.setProperty('--k', Math.min(k++, 6)); c.classList.add('pop'); } });
-    $$('.group-label', track).forEach((g) => g.classList.toggle('hide', f !== 'all' && g.dataset.gl !== f));
-    hsTotal = $$('.card:not(.hide)', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
-    track.scrollTo({ left: 0, behavior: 'auto' }); track.dispatchEvent(new Event('scroll'));
+    filt = btn.dataset.filter; expanded = false; paintGrid(true);
   }));
-  // carousel: no scroll-jacking, the page height stays small. Arrows, drag, swipe, keyboard.
-  const setupHS = () => { hsOn = false; work.classList.remove('hs-on'); work.style.height = ''; work.style.paddingBlock = ''; track.style.transform = ''; };
-  const stepW = () => { const c = $('.card:not(.hide)', track); return c ? c.offsetWidth + 22 : 380; };
-  const slide = (dir) => track.scrollBy({ left: dir * Math.max(stepW(), Math.floor(track.clientWidth / stepW()) * stepW()), behavior: reduce ? 'auto' : 'smooth' });
-  $('[data-hs-prev]').addEventListener('click', () => slide(-1));
-  $('[data-hs-next]').addEventListener('click', () => slide(1));
-  track.tabIndex = 0; track.setAttribute('aria-label', 'Projects carousel. Use arrow keys to move.');
-  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
-  const syncBtns = () => { const max = track.scrollWidth - track.clientWidth - 4; $('[data-hs-prev]').disabled = track.scrollLeft <= 4; $('[data-hs-next]').disabled = track.scrollLeft >= max; };
-  track.addEventListener('scroll', syncBtns, { passive: true }); addEventListener('load', syncBtns); syncBtns();
-  if (fine) { // drag with the mouse
-    let down = false, sx = 0, sl = 0, moved = 0;
-    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.target.closest('a, button, video')) return; down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; track.classList.add('dragging'); });
-    addEventListener('pointermove', (e) => { if (!down) return; moved = Math.abs(e.clientX - sx); track.scrollLeft = sl - (e.clientX - sx); });
-    addEventListener('pointerup', () => { if (!down) return; down = false; track.classList.remove('dragging'); });
-    track.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
-  }
+  moreBtn.addEventListener('click', () => { const was = expanded; expanded = !expanded; paintGrid(false); if (was) goTo(work); });
+  let lastLim = LIMIT(); addEventListener('resize', () => { if (LIMIT() !== lastLim) { lastLim = LIMIT(); paintGrid(false); } });
+  paintGrid(false);
+  const setupHS = () => {};
   /* ── build story: scroll position picks the step ── */
   const build = $('[data-build]'), stage = $('[data-stage]'), bsteps = $$('[data-bs]');
   const N = bsteps.length, layerAt = { 0: '.ly-notes', 2: '.ly-db', 3: '.ly-code', 4: '.ly-ai', 5: '.ly-test', 6: '.ly-deploy', 7: '.ly-run' };
@@ -219,12 +213,6 @@
     // portrait parallax
     if (portrait && !reduce) { const r = portrait.getBoundingClientRect(); portrait.style.translate = `0 ${(r.top + r.height / 2 - innerHeight / 2) * -0.08}px`; }
     // horizontal work
-    if (hsOn) {
-      const r = work.getBoundingClientRect(), p = clamp(-r.top / (hsDist || 1), 0, 1);
-      track.style.transform = `translate3d(${-p * hsDist}px,0,0)`;
-      hsBar.style.width = 11 + p * 89 + '%';
-      hsCount.textContent = String(1 + Math.round(p * (hsTotal - 1))).padStart(2, '0');
-    }
     // timeline
     if (tl) {
       const r = tl.getBoundingClientRect(), p = clamp((innerHeight * 0.6 - r.top) / r.height, 0, 1);

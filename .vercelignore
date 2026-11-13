@@ -1,2 +1,5 @@
 .github
 .git
+.vercel
+.env*
+*.md
