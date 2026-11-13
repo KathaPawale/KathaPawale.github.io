@@ -28,20 +28,41 @@
     words.forEach((w, i) => { const o = document.createElement('span'); o.className = 'wd'; o.setAttribute('aria-hidden', 'true'); const n = document.createElement('span'); n.textContent = w; o.style.setProperty('--i', i); o.appendChild(n); el.appendChild(o); if (i < words.length - 1) el.appendChild(document.createTextNode(' ')); });
   });
 
-  /* ── loader ── */
+  /* ── smooth scrolling (Lenis); native scroll when reduced motion or the library is missing ── */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new window.Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4), smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.4 });
+    document.documentElement.style.scrollBehavior = 'auto';
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+  }
+  const goTo = (target) => { if (!target) return; if (lenis) lenis.scrollTo(target, { offset: target === 0 ? 0 : -70, duration: 1.4 }); else (target === 0 ? scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }) : target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })); };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute('href');
+    if (id === '#' ) return; e.preventDefault();
+    goTo(id === '#top' ? 0 : $(id)); history.replaceState(null, '', id === '#top' ? location.pathname : id);
+  });
+
+  /* ── images fade in as they arrive (no lazy loading: everything is requested up front) ── */
+  const imgs = $$('img');
+  imgs.forEach((im) => { const done = () => im.classList.add('ld'); if (im.complete && im.naturalWidth) done(); else { im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true }); } });
+
+  /* ── loader: progress follows real image + font loading ── */
   const loader = $('[data-loader]');
-  const start = () => { document.body.classList.remove('loading'); document.body.classList.add('ready'); startCounters(); startTerm(); };
+  const start = () => { document.body.classList.remove('loading'); document.body.classList.add('ready'); lenis?.start(); startCounters(); startTerm(); };
   if (reduce || sessionStorage.getItem('kp-seen')) { loader.classList.add('gone'); start(); }
   else {
-    document.body.classList.add('loading');
+    document.body.classList.add('loading'); lenis?.stop();
     const bar = $('[data-ld-bar]'), pct = $('[data-ld-pct]'), txt = $('[data-ld-text]');
-    const msgs = ['booting portfolio', 'connecting Claude + GPT', 'loading automations', 'approval gates on', 'ready'];
-    const t0 = performance.now(), dur = 1700;
+    const msgs = ['booting portfolio', 'loading fonts', 'loading projects', 'connecting the automations', 'ready'];
+    let fontsOk = false; (document.fonts?.ready || Promise.resolve()).then(() => (fontsOk = true));
+    const t0 = performance.now(); let shown = 0;
     const tick = (t) => {
-      const p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 2.4);
-      bar.style.width = e * 100 + '%'; pct.textContent = Math.round(e * 100); txt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(p * msgs.length))];
-      if (p < 1) requestAnimationFrame(tick);
-      else setTimeout(() => { loader.classList.add('done'); start(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} setTimeout(() => loader.classList.add('gone'), 1000); }, 250);
+      const loaded = imgs.filter((im) => im.complete).length, real = (loaded + (fontsOk ? 1 : 0)) / (imgs.length + 1);
+      const el = t - t0, target = el > 5000 ? 1 : Math.min(real, el / 1200);
+      shown += (target - shown) * 0.12; if (target >= 1 && shown > 0.995) shown = 1;
+      bar.style.width = shown * 100 + '%'; pct.textContent = Math.round(shown * 100); txt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(shown * (msgs.length - 1)))];
+      if (shown < 1) requestAnimationFrame(tick);
+      else setTimeout(() => { loader.classList.add('done'); start(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} setTimeout(() => loader.classList.add('gone'), 1000); }, 200);
     };
     requestAnimationFrame(tick);
   }
@@ -110,8 +131,8 @@
   navLinks.forEach((a) => { a.addEventListener('mouseenter', () => movePill(a)); });
   nav.addEventListener('mouseleave', () => movePill($('.nav a.active')));
   const sections = navLinks.map((a) => $(a.getAttribute('href')));
-  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; });
-  nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; open ? lenis?.stop() : lenis?.start(); });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; lenis?.start(); } });
 
   /* ── scroll-driven pieces share one rAF ── */
   const progress = $('[data-progress]');
@@ -128,19 +149,25 @@
     $$('.card', track).forEach((c) => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('hide', !show); c.classList.remove('pop'); if (show && !reduce) { void c.offsetWidth; c.style.setProperty('--k', Math.min(k++, 6)); c.classList.add('pop'); } });
     $$('.group-label', track).forEach((g) => g.classList.toggle('hide', f !== 'all' && g.dataset.gl !== f));
     hsTotal = $$('.card:not(.hide)', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
-    track.parentElement.scrollLeft = 0; track.scrollLeft = 0;
-    setupHS();
-    if (hsOn && work.getBoundingClientRect().top < 0) scrollTo({ top: work.offsetTop, behavior: 'auto' });
-    onScroll();
+    track.scrollTo({ left: 0, behavior: 'auto' }); track.dispatchEvent(new Event('scroll'));
   }));
-  const setupHS = () => {
-    hsOn = !reduce && innerWidth >= 900;
-    work.classList.toggle('hs-on', hsOn);
-    if (!hsOn) { work.style.height = ''; work.style.paddingBlock = ''; track.style.transform = ''; return; }
-    work.style.paddingBlock = '0';
-    hsDist = Math.max(0, track.scrollWidth - innerWidth);
-    work.style.height = innerHeight + hsDist + 'px';
-  };
+  // carousel: no scroll-jacking, the page height stays small. Arrows, drag, swipe, keyboard.
+  const setupHS = () => { hsOn = false; work.classList.remove('hs-on'); work.style.height = ''; work.style.paddingBlock = ''; track.style.transform = ''; };
+  const stepW = () => { const c = $('.card:not(.hide)', track); return c ? c.offsetWidth + 22 : 380; };
+  const slide = (dir) => track.scrollBy({ left: dir * Math.max(stepW(), Math.floor(track.clientWidth / stepW()) * stepW()), behavior: reduce ? 'auto' : 'smooth' });
+  $('[data-hs-prev]').addEventListener('click', () => slide(-1));
+  $('[data-hs-next]').addEventListener('click', () => slide(1));
+  track.tabIndex = 0; track.setAttribute('aria-label', 'Projects carousel. Use arrow keys to move.');
+  track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } });
+  const syncBtns = () => { const max = track.scrollWidth - track.clientWidth - 4; $('[data-hs-prev]').disabled = track.scrollLeft <= 4; $('[data-hs-next]').disabled = track.scrollLeft >= max; };
+  track.addEventListener('scroll', syncBtns, { passive: true }); addEventListener('load', syncBtns); syncBtns();
+  if (fine) { // drag with the mouse
+    let down = false, sx = 0, sl = 0, moved = 0;
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.target.closest('a, button, video')) return; down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; track.classList.add('dragging'); });
+    addEventListener('pointermove', (e) => { if (!down) return; moved = Math.abs(e.clientX - sx); track.scrollLeft = sl - (e.clientX - sx); });
+    addEventListener('pointerup', () => { if (!down) return; down = false; track.classList.remove('dragging'); });
+    track.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); moved = 0; } }, true);
+  }
   /* ── build story: scroll position picks the step ── */
   const build = $('[data-build]'), stage = $('[data-stage]'), bsteps = $$('[data-bs]');
   const N = bsteps.length, layerAt = { 0: '.ly-notes', 2: '.ly-db', 3: '.ly-code', 4: '.ly-ai', 5: '.ly-test', 6: '.ly-deploy', 7: '.ly-run' };
@@ -164,16 +191,16 @@
     $$('[data-fill]', stage).forEach((b) => (b.textContent = k >= 3 ? b.dataset.fill : '—'));
     if (k === 3) typeCode(); else clearInterval(bTyping);
   };
-  const setupBuild = () => {
-    bOn = !reduce; build.classList.toggle('st-on', bOn);
-    if (!bOn) { build.style.height = ''; bsteps.forEach((li) => li.classList.add('on')); setBuild(N - 1); bsteps.forEach((li) => li.classList.add('on')); return; }
-    const per = innerWidth < 860 ? 0.55 : 0.6; bDist = Math.round(N * innerHeight * per);
-    build.style.height = innerHeight + bDist + 'px';
-  };
-  const buildTick = () => { if (!bOn) return; const p = clamp(-build.getBoundingClientRect().top / bDist, 0, 0.9999); setBuild(Math.floor(p * N)); };
-  bsteps.forEach((li, i) => li.addEventListener('click', () => { if (bOn) scrollTo({ top: build.offsetTop + ((i + 0.5) / N) * bDist, behavior: 'smooth' }); }));
-  setupBuild(); setBuild(reduce ? N - 1 : 0);
-  addEventListener('resize', setupBuild);
+  // autoplay while visible (no pinned scrolling): one step every STEP ms, pause on hover, click to jump
+  const STEP = 3400, timerBar = $('[data-bs-timer]');
+  let bTimer = 0, bVisible = false, bHover = false;
+  const restartBar = () => { timerBar.style.transition = 'none'; timerBar.style.width = '0%'; void timerBar.offsetWidth; if (bVisible && !bHover && !reduce) { timerBar.style.transition = `width ${STEP}ms linear`; timerBar.style.width = '100%'; } };
+  const loopBuild = () => { clearTimeout(bTimer); restartBar(); if (!bVisible || bHover || reduce) return; bTimer = setTimeout(() => { setBuild((bCur + 1) % N); loopBuild(); }, STEP); };
+  const buildTick = () => {};
+  bsteps.forEach((li, i) => li.addEventListener('click', () => { setBuild(i); loopBuild(); }));
+  stage.addEventListener('mouseenter', () => { bHover = true; loopBuild(); }); stage.addEventListener('mouseleave', () => { bHover = false; loopBuild(); });
+  if (reduce) { setBuild(N - 1); bsteps.forEach((li) => li.classList.add('on')); }
+  else { setBuild(0); new IntersectionObserver((en) => en.forEach((e) => { const was = bVisible; bVisible = e.isIntersecting; if (bVisible && !was) loopBuild(); if (!bVisible) clearTimeout(bTimer); }), { threshold: 0.4 }).observe(stage); }
 
   const onScroll = () => {
     buildTick();
@@ -323,7 +350,7 @@
     const svg = $('[data-con-lines]', con), stars = $$('span', con), btns = $$('[data-group]');
     const NS = 'http://www.w3.org/2000/svg';
     const lines = stars.map((s) => { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', '50%'); l.setAttribute('y1', '50%'); l.setAttribute('x2', s.style.getPropertyValue('--x')); l.setAttribute('y2', s.style.getPropertyValue('--y')); l.dataset.g = s.dataset.g; svg.appendChild(l); return l; });
-    const groups = ['ai', 'auto', 'app', 'data']; let gi = 0, auto = 0, hovering = false;
+    const groups = ['ai', 'auto', 'app', 'data', 'host']; let gi = 0, auto = 0, hovering = false;
     const light = (g) => { con.classList.toggle('focus', !!g); stars.forEach((s) => s.classList.toggle('on', s.dataset.g === g)); lines.forEach((l) => l.classList.toggle('on', l.dataset.g === g)); btns.forEach((b) => b.classList.toggle('on', b.dataset.group === g)); };
     btns.forEach((b) => { const g = b.dataset.group; b.addEventListener('mouseenter', () => { hovering = true; light(g); }); b.addEventListener('focus', () => { hovering = true; light(g); }); b.addEventListener('click', () => light(g)); b.addEventListener('mouseleave', () => { hovering = false; }); b.addEventListener('blur', () => { hovering = false; }); });
     if (!reduce) onVisible(con, () => { if (!auto) auto = setInterval(() => { if (!hovering) { light(groups[gi]); gi = (gi + 1) % groups.length; } }, 2200); }, () => { clearInterval(auto); auto = 0; }, 0.2);
@@ -342,12 +369,15 @@
   $$('[data-play]').forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation(); const m = b.closest('[data-video]'); preview(m, false);
     lbVideo.src = m.dataset.video; lbVideo.poster = $('img', m).src; lbTitle.textContent = b.closest('.card').querySelector('h3').textContent + ' · intro';
-    lb.showModal(); lbVideo.currentTime = 0; lbVideo.play().catch(() => {});
+    lb.showModal(); lenis?.stop(); lbVideo.currentTime = 0; lbVideo.play().catch(() => {});
   }));
   const closeLb = () => { lbVideo.pause(); lb.close(); };
   $('[data-lb-close]').addEventListener('click', closeLb);
   lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
-  lb.addEventListener('close', () => lbVideo.pause());
+  lb.addEventListener('close', () => { lbVideo.pause(); lenis?.start(); });
+  // preload every intro video in the background once the page has loaded, so hover previews start instantly
+  const preloadVideos = () => { let i = 0; const nextV = () => { const m = medias[i++]; if (!m) return; const v = ensureVideo(m); let fired = false; const go = () => { if (!fired) { fired = true; nextV(); } }; v.preload = 'auto'; v.addEventListener('canplaythrough', go, { once: true }); v.addEventListener('error', go, { once: true }); v.load(); setTimeout(go, 4000); }; nextV(); };
+  if (document.readyState === 'complete') setTimeout(preloadVideos, 800); else addEventListener('load', () => setTimeout(preloadVideos, 800));
 
   /* ── copy email ── */
   $('[data-wa]')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); window.open('https://wa.me/' + e.currentTarget.dataset.wa, '_blank', 'noopener'); });

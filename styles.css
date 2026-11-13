@@ -76,7 +76,7 @@ body.cursor-hover .c-ring { width: 64px; height: 64px; background: rgba(111, 227
 
 /* ── shared section look ────────────────────────────── */
 main { position: relative; z-index: 1; }
-.section { position: relative; padding: clamp(5rem, 11vw, 8.5rem) 0; }
+.section { position: relative; padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
 .section.dark { color: var(--t-dark); background: radial-gradient(1200px 600px at 85% 0%, rgba(124, 58, 237, 0.22), transparent 60%), radial-gradient(900px 500px at 0% 100%, rgba(59, 130, 246, 0.2), transparent 60%), rgba(7, 11, 31, 0.86); }
 .section.light { background: var(--white); }
 .section.mist { background: var(--mist); }
@@ -87,7 +87,7 @@ main { position: relative; z-index: 1; }
 .dark .kicker { color: var(--cyan); }
 .sub { color: var(--text-2); font-size: 1.1rem; max-width: 46ch; margin: 1rem 0 0; }
 .dark .sub { color: var(--t2-dark); }
-.head { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.head { margin-bottom: clamp(1.8rem, 3.5vw, 2.6rem); }
 .head.split { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
 .head.split .sub { margin: 0; }
 
@@ -260,11 +260,20 @@ main { position: relative; z-index: 1; }
 
 /* ── work (horizontal) ──────────────────────────────── */
 .work { padding-bottom: 0; }
-.hs-sticky { padding-bottom: clamp(4rem, 8vw, 6rem); }
+.hs-sticky { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
 .hs-meter { display: flex; align-items: center; gap: 0.8rem; font-family: var(--font-m); font-size: 0.85rem; color: var(--text-2); }
 .hs-meter i { width: 160px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .hs-meter b { display: block; height: 100%; width: 11%; background: var(--grad); }
-.hs-track { display: flex; gap: 1.4rem; padding: 0 max(16px, calc((100vw - 1160px) / 2)); will-change: transform; }
+.hs-track { display: flex; gap: 1.4rem; padding: 0.6rem max(16px, calc((100vw - 1160px) / 2)) 1.4rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: max(16px, calc((100vw - 1160px) / 2)); scrollbar-width: none; cursor: grab; outline: none; }
+.hs-track::-webkit-scrollbar { display: none; }
+.hs-track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.hs-track.dragging .card { pointer-events: none; }
+.hs-track .card, .hs-track .group-label { scroll-snap-align: start; }
+.hs-track:focus-visible { box-shadow: inset 0 0 0 2px var(--cyan); }
+.hs-nav { display: flex; align-items: center; gap: 0.8rem; }
+.hs-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 1.1rem; font-weight: 700; color: var(--text); box-shadow: 0 8px 20px -12px rgba(17, 26, 69, 0.5); transition: background-color 0.3s, color 0.3s, transform 0.3s var(--spring), opacity 0.3s; }
+.hs-btn:hover:not(:disabled) { background: var(--ink); color: #fff; transform: scale(1.08); }
+.hs-btn:disabled { opacity: 0.35; cursor: default; }
 .card { --h: 220; position: relative; flex: 0 0 min(370px, 82vw); display: flex; flex-direction: column; padding: 1.6rem; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: 0 24px 50px -30px rgba(17, 26, 69, 0.35); transition: transform 0.5s var(--ease), box-shadow 0.4s, border-color 0.4s; transform-style: preserve-3d; overflow: hidden; }
 .card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), hsla(var(--h), 90%, 60%, 0.12), transparent 50%); opacity: 0; transition: opacity 0.4s; pointer-events: none; }
 .card:hover::before { opacity: 1; }
@@ -294,9 +303,8 @@ main { position: relative; z-index: 1; }
   .work.hs-on .hs-sticky { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-bottom: 0; overflow: hidden; }
   .work.hs-on .head { margin-bottom: 2rem; }
 }
-@media (max-width: 899px), (prefers-reduced-motion: reduce) {
-  .hs-track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin; }
-  .card { scroll-snap-align: center; }
+@media (max-width: 899px) {
+  .hs-track .card { scroll-snap-align: center; }
 }
 
 /* ── journey ────────────────────────────────────────── */
@@ -599,3 +607,20 @@ main { position: relative; z-index: 1; }
 .lb-frame video { display: block; width: 100%; height: auto; max-height: calc(100vh - 140px); background: #000; }
 .lb-close { position: absolute; top: -14px; right: -14px; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-dark); background: var(--violet); color: #fff; font-size: 1.5rem; line-height: 1; }
 @media (max-width: 520px) { .lb-close { top: -50px; right: 0; } }
+
+@media (max-height: 820px) { .scroll-cue { display: none; } }
+
+/* ── smooth scrolling (Lenis) ───────────────────────── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ── images fade in as they load ────────────────────── */
+.js .card-media img, .js .portrait > img { opacity: 0; transition: opacity 0.7s var(--ease), transform 0.8s var(--ease); }
+.js .card-media img.ld, .js .portrait > img.ld { opacity: 1; }
+
+/* ── build story autoplay timer ─────────────────────── */
+.bs-timer { height: 3px; background: rgba(255, 255, 255, 0.06); }
+.bs-timer i { display: block; height: 100%; width: 0; background: var(--grad); }
+.bsteps li:hover { opacity: 1; }
