@@ -171,7 +171,7 @@
   /* ── build story: scroll position picks the step ── */
   const build = $('[data-build]'), stage = $('[data-stage]'), bsteps = $$('[data-bs]');
   const N = bsteps.length, layerAt = { 0: '.ly-notes', 2: '.ly-db', 3: '.ly-code', 4: '.ly-ai', 5: '.ly-test', 6: '.ly-deploy', 7: '.ly-run' };
-  const urls = ['notes · current process', 'figma · wireframes', 'supabase · schema', 'localhost:3000', 'localhost:3000/automations', 'localhost:3000 · test run', 'vercel.com · deploying…', 'your-product.vercel.app'];
+  const urls = ['notes · current process', 'figma · wireframes', 'supabase · schema', 'localhost:3000', 'localhost:3000/automations', 'localhost:3000 · test run', 'vercel · preview build', 'your-product.com'];
   const codeLines = [['c', '// app/api/invoices/route.ts\n'], ['k', 'export async function '], ['', 'POST(req) {\n'], ['', '  const doc = '], ['k', 'await '], ['', 'extract(req)\n'], ['', '  const check = '], ['k', 'await '], ['', 'rules(doc)\n'], ['', '  '], ['k', 'if '], ['', '(check.ok) '], ['k', 'await '], ['', 'db.insert(doc)\n'], ['', '  '], ['k', 'return '], ['', 'Response.json({ '], ['s', 'status: "saved"'], ['', ' })\n}']];
   let bCur = -1, bTyping = 0, bDist = 0, bOn = false;
   const typeCode = () => {
@@ -184,7 +184,9 @@
     if (k === bCur) return; bCur = k;
     for (let i = 0; i < N; i++) stage.classList.toggle('s-' + i, i <= k);
     Object.entries(layerAt).forEach(([i, sel]) => $(sel, stage).classList.toggle('on', Number(i) === k));
-    bsteps.forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('done', i < k); });
+    bsteps.forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('done', i < k); $('button', li)?.setAttribute('aria-current', i === k ? 'step' : 'false'); });
+    const fl = $('[data-bsteps]'); if (fl) fl.style.setProperty('--p', k / (N - 1));
+    const cap = $('.flow-cap'); if (cap) { $('[data-bs-title]').textContent = bsteps[k].dataset.t; $('[data-bs-cap]').textContent = bsteps[k].dataset.c; cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap'); }
     const u = $('[data-bs-url]', stage); u.textContent = urls[k]; $('[data-bs-lock]', stage).textContent = k === 7 ? '🔒' : '⌕';
     u.parentElement.classList.remove('flash'); void u.offsetWidth; u.parentElement.classList.add('flash');
     $('[data-bs-num]', stage).textContent = String(k + 1).padStart(2, '0');
@@ -199,7 +201,7 @@
   const buildTick = () => {};
   bsteps.forEach((li, i) => li.addEventListener('click', () => { setBuild(i); loopBuild(); }));
   stage.addEventListener('mouseenter', () => { bHover = true; loopBuild(); }); stage.addEventListener('mouseleave', () => { bHover = false; loopBuild(); });
-  if (reduce) { setBuild(N - 1); bsteps.forEach((li) => li.classList.add('on')); }
+  if (reduce) { setBuild(N - 1); }
   else { setBuild(0); new IntersectionObserver((en) => en.forEach((e) => { const was = bVisible; bVisible = e.isIntersecting; if (bVisible && !was) loopBuild(); if (!bVisible) clearTimeout(bTimer); }), { threshold: 0.4 }).observe(stage); }
 
   const onScroll = () => {

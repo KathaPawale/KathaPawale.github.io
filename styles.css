@@ -440,7 +440,6 @@ main { position: relative; z-index: 1; }
 }
 
 /* ── build process: sticky scroll story ─────────────── */
-.build { padding: 0; }
 .build-sticky { padding: clamp(5rem, 10vw, 7rem) 0; }
 .tl-list { margin: 0.7rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.35rem; font-size: 0.88rem; color: var(--t2-dark); }
 .tl-list b { color: #fff; font-weight: 600; }
@@ -624,3 +623,43 @@ html.lenis, html.lenis body { height: auto; }
 .bs-timer { height: 3px; background: rgba(255, 255, 255, 0.06); }
 .bs-timer i { display: block; height: 100%; width: 0; background: var(--grad); }
 .bsteps li:hover { opacity: 1; }
+
+/* ── process: connected workflow stepper ────────────── */
+.flow-steps { --p: 0; list-style: none; margin: 0 0 1.4rem; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); position: relative; }
+.flow-steps::before, .flow-steps::after { content: ''; position: absolute; left: 6.25%; top: 22px; height: 3px; border-radius: 3px; }
+.flow-steps::before { right: 6.25%; background: rgba(140, 160, 255, 0.18); }
+.flow-steps::after { width: calc(87.5% * var(--p)); background: var(--grad); box-shadow: 0 0 12px rgba(111, 227, 255, 0.7); transition: width 0.8s var(--ease); }
+.flow-steps li { position: relative; z-index: 1; display: flex; justify-content: center; }
+.flow-steps button { display: grid; justify-items: center; gap: 0.45rem; background: none; border: 0; padding: 0; color: var(--t2-dark); }
+.fs-ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.95rem; font-family: var(--font-m); background: #111a45; border: 2px solid rgba(140, 160, 255, 0.35); transition: background-color 0.4s, border-color 0.4s, transform 0.5s var(--spring), box-shadow 0.4s, color 0.4s; }
+.fs-l { font-size: 0.85rem; font-weight: 600; transition: color 0.3s; }
+.flow-steps button:hover .fs-ic { border-color: var(--cyan); transform: translateY(-3px); }
+.flow-steps li.done .fs-ic { background: #1e2a6b; border-color: var(--blue); color: #fff; }
+.flow-steps li.on .fs-ic { color: #fff; background: linear-gradient(135deg, var(--blue), var(--violet)); border-color: var(--cyan); transform: scale(1.15); box-shadow: 0 0 0 6px rgba(124, 58, 237, 0.25), 0 0 24px rgba(124, 58, 237, 0.7); }
+.flow-steps li.on .fs-l, .flow-steps li.done .fs-l { color: #fff; }
+.build .build-stage { width: min(100%, 780px, calc((100vh - 330px) * 1.55)); margin: 0 auto; }
+.flow-cap { text-align: center; margin: 1rem auto 0; display: grid; gap: 0.2rem; min-height: 3.2em; }
+.flow-cap b { font-family: var(--font-d); font-size: 1.15rem; color: #fff; }
+.flow-cap span { color: var(--t2-dark); font-size: 0.95rem; }
+.flow-cap.swap { animation: rot 0.5s var(--ease); }
+/* step 1: manual process as a numbered flowchart */
+.mf-path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mf-path path { fill: none; stroke: rgba(253, 230, 138, 0.65); stroke-width: 2.5; vector-effect: non-scaling-stroke; stroke-dasharray: 7 7; animation: dash 1.2s linear infinite; }
+.mf { position: absolute; translate: -50% -50%; width: 27%; display: flex; align-items: center; gap: 0.5em; padding: 0.55em 0.7em; border-radius: 10px; font-weight: 600; line-height: 1.25; font-size: clamp(0.5rem, 1.05vw, 0.8rem); color: #3b2f00; background: #fde68a; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, 0.7); opacity: 0; transform: scale(0.6); transition: transform 0.5s var(--spring), opacity 0.3s; }
+.mf b { flex: 0 0 auto; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; font-size: 0.9em; color: #fde68a; background: #3b2f00; }
+.ly-notes.on .mf { opacity: 1; transform: none; }
+.m1 { left: 18%; top: 27%; } .m2 { left: 50%; top: 27%; background: #fecaca; transition-delay: 0.18s; } .m3 { left: 82%; top: 27%; transition-delay: 0.36s; }
+.m4 { left: 82%; top: 72%; background: #bfdbfe; transition-delay: 0.54s; } .m5 { left: 50%; top: 72%; background: #ddd6fe; transition-delay: 0.72s; } .m6 { left: 18%; top: 72%; transition-delay: 0.9s; }
+.mf-badge { position: absolute; left: 50%; top: 49.5%; translate: -50% -50%; padding: 0.35em 0.8em; border-radius: 999px; font-size: clamp(0.55rem, 1vw, 0.75rem); font-weight: 700; color: #fecaca; background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.6); animation: pulse-r 1.6s infinite; }
+@media (max-width: 860px) {
+  .flow-steps::before, .flow-steps::after { top: 17px; }
+  .fs-ic { width: 36px; height: 36px; font-size: 0.75rem; }
+  .fs-l { display: none; }
+  .flow-cap b { font-size: 1.02rem; }
+  .flow-cap span { font-size: 0.88rem; }
+}
+/* process fits one screen */
+.build.section { padding-block: clamp(2.6rem, 5vw, 3.6rem); }
+.build .head { margin-bottom: 1.3rem; }
+.build h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); }
+.build .build-stage { width: min(100%, 780px, max(400px, calc((100vh - 470px) * 1.6))); }
