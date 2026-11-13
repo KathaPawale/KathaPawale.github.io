@@ -119,6 +119,7 @@
   const work = $('[data-hscroll]'), track = $('[data-hs-track]'), hsBar = $('[data-hs-bar]'), hsCount = $('[data-hs-count]');
   const tl = $('[data-timeline]'), tlFill = $('[data-tl-fill]'), rider = $('[data-tl-rider]'), tlItems = $$('.tl-item');
   let hsOn = false, hsDist = 0, lastY = scrollY;
+  const hsTotal = $$('.card', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
   const setupHS = () => {
     hsOn = !reduce && innerWidth >= 900;
     work.classList.toggle('hs-on', hsOn);
@@ -145,7 +146,7 @@
       const r = work.getBoundingClientRect(), p = clamp(-r.top / (hsDist || 1), 0, 1);
       track.style.transform = `translate3d(${-p * hsDist}px,0,0)`;
       hsBar.style.width = 11 + p * 89 + '%';
-      hsCount.textContent = String(1 + Math.round(p * 8)).padStart(2, '0');
+      hsCount.textContent = String(1 + Math.round(p * (hsTotal - 1))).padStart(2, '0');
     }
     // timeline
     if (tl) {
@@ -279,6 +280,26 @@
     btns.forEach((b) => { const g = b.dataset.group; b.addEventListener('mouseenter', () => { hovering = true; light(g); }); b.addEventListener('focus', () => { hovering = true; light(g); }); b.addEventListener('click', () => light(g)); b.addEventListener('mouseleave', () => { hovering = false; }); b.addEventListener('blur', () => { hovering = false; }); });
     if (!reduce) onVisible(con, () => { if (!auto) auto = setInterval(() => { if (!hovering) { light(groups[gi]); gi = (gi + 1) % groups.length; } }, 2200); }, () => { clearInterval(auto); auto = 0; }, 0.2);
   }
+
+  /* ── project media: preview on hover / in view, full video in a lightbox ── */
+  const medias = $$('[data-video]');
+  const ensureVideo = (m) => { let v = $('video', m); if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('aria-hidden', 'true'); v.src = m.dataset.video; m.insertBefore(v, $('.media-tag', m)); } return v; };
+  const preview = (m, on) => { if (reduce) return; const v = ensureVideo(m); if (on) { v.play().then(() => m.classList.add('playing')).catch(() => {}); } else { m.classList.remove('playing'); v.pause(); } };
+  medias.forEach((m) => {
+    const card = m.closest('.card');
+    if (fine) { card.addEventListener('mouseenter', () => preview(m, true)); card.addEventListener('mouseleave', () => preview(m, false)); }
+    else new IntersectionObserver((en) => en.forEach((e) => preview(m, e.intersectionRatio > 0.7)), { threshold: [0, 0.7, 1] }).observe(m);
+  });
+  const lb = $('[data-lightbox]'), lbVideo = $('[data-lb-video]'), lbTitle = $('[data-lb-title]');
+  $$('[data-play]').forEach((b) => b.addEventListener('click', (e) => {
+    e.stopPropagation(); const m = b.closest('[data-video]'); preview(m, false);
+    lbVideo.src = m.dataset.video; lbVideo.poster = $('img', m).src; lbTitle.textContent = b.closest('.card').querySelector('h3').textContent + ' · intro';
+    lb.showModal(); lbVideo.currentTime = 0; lbVideo.play().catch(() => {});
+  }));
+  const closeLb = () => { lbVideo.pause(); lb.close(); };
+  $('[data-lb-close]').addEventListener('click', closeLb);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+  lb.addEventListener('close', () => lbVideo.pause());
 
   /* ── copy email ── */
   $('[data-wa]')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); window.open('https://wa.me/' + e.currentTarget.dataset.wa, '_blank', 'noopener'); });
