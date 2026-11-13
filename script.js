@@ -136,7 +136,7 @@
   const rot = $('[data-rotate]');
   if (rot && !reduce) {
     const list = JSON.parse(rot.dataset.rotate), span = $('.rot-text', rot); let i = 0;
-    setInterval(() => { i = (i + 1) % list.length; span.classList.remove('swap'); void span.offsetWidth; span.textContent = list[i]; span.classList.add('swap'); }, 2600);
+    setInterval(() => { i = (i + 1) % list.length; span.classList.remove('swap'); void span.offsetWidth; span.textContent = list[i]; span.classList.add('swap'); }, 2200);
   }
 
   /* ── terminal ── */
@@ -144,7 +144,7 @@
     const term = $('[data-term]'); if (!term) return;
     const runs = [
       [['mu', '$ '], ['', 'run invoice-intake'], ['n'], ['k', '→ '], ['', 'trigger: email from supplier'], ['n'], ['k', '→ '], ['', 'AI read 9 fields · confidence '], ['ok', '0.94'], ['n'], ['k', '→ '], ['', 'gate: '], ['ok', 'auto-approved'], ['n'], ['ok', '✓ draft bill created · logged']],
-      [['mu', '$ '], ['', 'run gst-reconcile --month'], ['n'], ['k', '→ '], ['', '412 lines fetched · 384 matched'], ['n'], ['k', '→ '], ['', 'mismatches: '], ['wn', '14 flagged'], ['n'], ['k', '→ '], ['', 'gate: '], ['wn', 'sent to accountant'], ['n'], ['ok', '✓ vendor list ready for review']],
+      [['mu', '$ '], ['', 'run talent-mining --role finance'], ['n'], ['k', '→ '], ['', '30 profiles fetched'], ['n'], ['k', '→ '], ['', 'scored · top 8 '], ['ok', '> 0.8'], ['n'], ['k', '→ '], ['', 'gate: '], ['wn', 'sent to recruiter'], ['n'], ['ok', '✓ shortlist ready']],
       [['mu', '$ '], ['', 'run lead-mining'], ['n'], ['k', '→ '], ['', 'enriched 40 companies'], ['n'], ['k', '→ '], ['', 'scored · top 12 '], ['ok', '> 0.8'], ['n'], ['k', '→ '], ['', 'routed to owners'], ['n'], ['ok', '✓ CRM updated · logged']],
     ];
     const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
@@ -154,7 +154,7 @@
       const segs = runs[r]; let html = '', si = 0, ch = 0;
       const step = () => {
         if (!playing) return;
-        if (si >= segs.length) { term.innerHTML = html + '<span class="cur"></span>'; r = (r + 1) % runs.length; timer = setTimeout(play, 1500); return; }
+        if (si >= segs.length) { term.innerHTML = html + '<span class="cur"></span>'; r = (r + 1) % runs.length; timer = setTimeout(play, 1000); return; }
         const [c, t] = segs[si];
         if (c === 'n') { html += '\n'; si++; timer = setTimeout(step, 140); }
         else { ch++; const part = t.slice(0, ch); term.innerHTML = html + `<span class="${c}">${esc(part)}</span><span class="cur"></span>`; if (ch >= t.length) { html += `<span class="${c}">${esc(t)}</span>`; si++; ch = 0; } timer = setTimeout(step, c === 'mu' ? 8 : 11 + Math.random() * 30); }
@@ -228,7 +228,7 @@
     if (k === 3) typeCode(); else clearInterval(bTyping);
   };
   // autoplay while visible (no pinned scrolling): one step every STEP ms, pause on hover, click to jump
-  const STEP = 2000, timerBar = $('[data-bs-timer]');
+  const STEP = 1600, timerBar = $('[data-bs-timer]');
   let bTimer = 0, bVisible = false, bHover = false;
   const restartBar = () => { timerBar.style.transition = 'none'; timerBar.style.width = '0%'; void timerBar.offsetWidth; if (bVisible && !bHover && !reduce) { timerBar.style.transition = `width ${STEP}ms linear`; timerBar.style.width = '100%'; } };
   const loopBuild = () => { clearTimeout(bTimer); restartBar(); if (!bVisible || bHover || reduce) return; bTimer = setTimeout(() => { setBuild((bCur + 1) % N); loopBuild(); }, STEP); };
@@ -295,7 +295,7 @@
     mq.innerHTML += mq.innerHTML; // duplicate for seamless loop
     if (!reduce) {
       let off = 0, vel = 0, prevY = scrollY, dir = 1;
-      const loop = () => { const dy = scrollY - prevY; prevY = scrollY; if (dy) dir = dy > 0 ? 1 : -1; vel += (Math.abs(dy) * 0.25 - vel) * 0.1; off -= (0.6 + vel) * dir; const half = mq.scrollWidth / 2; if (off <= -half) off += half; if (off > 0) off -= half; mq.style.transform = `translate3d(${off}px,0,0)`; requestAnimationFrame(loop); };
+      const loop = () => { const dy = scrollY - prevY; prevY = scrollY; if (dy) dir = dy > 0 ? 1 : -1; vel += (Math.abs(dy) * 0.25 - vel) * 0.1; off -= (0.95 + vel) * dir; const half = mq.scrollWidth / 2; if (off <= -half) off += half; if (off > 0) off -= half; mq.style.transform = `translate3d(${off}px,0,0)`; requestAnimationFrame(loop); };
       loop();
     }
   }
@@ -348,8 +348,8 @@
       if (detour) { place(xs[3], 110); setTimeout(() => place(672, 210), 300); } else place(xs[step], 110);
       addLog(it.lines[step], detour ? 'warn' : step === 5 ? 'ok' : '');
       step++;
-      if (step > 5) { step = 0; idx = (idx + 1) % items.length; t = setTimeout(() => { log.innerHTML = ''; fill.style.strokeDashoffset = '860'; place(70, 110); sts.forEach((s) => s.classList.remove('on', 'done')); t = setTimeout(run, 400); }, 1300); }
-      else t = setTimeout(run, detour ? 1400 : 850);
+      if (step > 5) { step = 0; idx = (idx + 1) % items.length; t = setTimeout(() => { log.innerHTML = ''; fill.style.strokeDashoffset = '860'; place(70, 110); sts.forEach((s) => s.classList.remove('on', 'done')); t = setTimeout(run, 300); }, 1000); }
+      else t = setTimeout(run, detour ? 1100 : 700);
     };
     if (reduce) { sts.forEach((s) => s.classList.add('done')); fill.style.strokeDashoffset = '0'; place(930, 110); items[1].lines.forEach((l, i) => addLog(l, i === 3 ? 'warn' : i === 5 ? 'ok' : '')); }
     else onVisible(pipe, () => { if (!playing) { playing = true; run(); } }, () => { playing = false; clearTimeout(t); });
@@ -383,13 +383,13 @@
     const groups = ['ai', 'auto', 'app', 'data', 'host']; let gi = 0, auto = 0, hovering = false;
     const light = (g) => { con.classList.toggle('focus', !!g); stars.forEach((s) => s.classList.toggle('on', s.dataset.g === g)); lines.forEach((l) => l.classList.toggle('on', l.dataset.g === g)); btns.forEach((b) => b.classList.toggle('on', b.dataset.group === g)); };
     btns.forEach((b) => { const g = b.dataset.group; b.addEventListener('mouseenter', () => { hovering = true; light(g); }); b.addEventListener('focus', () => { hovering = true; light(g); }); b.addEventListener('click', () => light(g)); b.addEventListener('mouseleave', () => { hovering = false; }); b.addEventListener('blur', () => { hovering = false; }); });
-    if (!reduce) onVisible(con, () => { if (!auto) auto = setInterval(() => { if (!hovering) { light(groups[gi]); gi = (gi + 1) % groups.length; } }, 1600); }, () => { clearInterval(auto); auto = 0; }, 0.2);
+    if (!reduce) onVisible(con, () => { if (!auto) auto = setInterval(() => { if (!hovering) { light(groups[gi]); gi = (gi + 1) % groups.length; } }, 1400); }, () => { clearInterval(auto); auto = 0; }, 0.2);
   }
 
   /* ── project media: preview on hover / in view, full video in a lightbox ── */
   const medias = $$('[data-video]');
   const ensureVideo = (m) => { let v = $('video', m); if (!v) { v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'none'; v.setAttribute('aria-hidden', 'true'); v.src = m.dataset.video; m.insertBefore(v, $('.media-tag', m)); } return v; };
-  const preview = (m, on) => { if (reduce) return; const v = ensureVideo(m); if (on) { v.play().then(() => m.classList.add('playing')).catch(() => {}); } else { m.classList.remove('playing'); v.pause(); } };
+  const preview = (m, on) => { if (reduce) return; const v = ensureVideo(m); v.playbackRate = 1.5; if (on) { v.play().then(() => m.classList.add('playing')).catch(() => {}); } else { m.classList.remove('playing'); v.pause(); } };
   medias.forEach((m) => {
     const card = m.closest('.card');
     if (fine) { card.addEventListener('mouseenter', () => preview(m, true)); card.addEventListener('mouseleave', () => preview(m, false)); }
@@ -399,7 +399,7 @@
   $$('[data-play]').forEach((b) => b.addEventListener('click', (e) => {
     e.stopPropagation(); const m = b.closest('[data-video]'); preview(m, false);
     lbVideo.src = m.dataset.video; lbVideo.poster = $('img', m).src; lbTitle.textContent = b.closest('.card').querySelector('h3').textContent + ' · intro';
-    lb.showModal(); lenis?.stop(); lbVideo.currentTime = 0; lbVideo.play().catch(() => {});
+    lb.showModal(); lenis?.stop(); lbVideo.currentTime = 0; lbVideo.playbackRate = 1.25; lbVideo.play().catch(() => {});
   }));
   const closeLb = () => { lbVideo.pause(); lb.close(); };
   $('[data-lb-close]').addEventListener('click', closeLb);
@@ -423,7 +423,7 @@
     };
     tabsI.forEach((b, i) => { b.addEventListener('click', () => { touched = true; clearInterval(autoI); show(i); }); b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); tabsI[(i + 1) % tabsI.length].focus(); tabsI[(i + 1) % tabsI.length].click(); } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const j = (i - 1 + tabsI.length) % tabsI.length; tabsI[j].focus(); tabsI[j].click(); } }); });
     show(0);
-    if (!reduce) onVisible(inv, () => { if (!touched && !autoI) autoI = setInterval(() => show((cur + 1) % tabsI.length), 2400); }, () => { clearInterval(autoI); autoI = 0; }, 0.35);
+    if (!reduce) onVisible(inv, () => { if (!touched && !autoI) autoI = setInterval(() => show((cur + 1) % tabsI.length), 1800); }, () => { clearInterval(autoI); autoI = 0; }, 0.35);
   }
 
   /* ── copy email ── */
