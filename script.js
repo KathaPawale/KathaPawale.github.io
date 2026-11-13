@@ -281,6 +281,7 @@
   }
 
   /* ── copy email ── */
+  $('[data-wa]')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); window.open('https://wa.me/' + e.currentTarget.dataset.wa, '_blank', 'noopener'); });
   const copyBtn = $('[data-copy]');
   copyBtn?.addEventListener('click', async (e) => {
     e.preventDefault(); e.stopPropagation();

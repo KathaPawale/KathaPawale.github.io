@@ -369,6 +369,8 @@ main { position: relative; z-index: 1; }
 .ccard div span { color: var(--t2-dark); font-size: 0.9rem; overflow-wrap: anywhere; }
 .copy { margin-left: auto; padding: 0.4rem 0.8rem; border-radius: 10px; border: 1px solid var(--line-dark); background: rgba(255, 255, 255, 0.06); font-size: 0.8rem; font-weight: 600; transition: background-color 0.3s; }
 .copy.done { background: #059669; border-color: #059669; }
+.copy.wa { background: #16a34a; border-color: #16a34a; color: #fff; }
+.copy.wa:hover { background: #15803d; }
 
 /* footer */
 .foot { position: relative; z-index: 1; color: var(--t2-dark); background: #04061a; padding: 2rem 0; border-top: 1px solid var(--line-dark); }
@@ -420,7 +422,7 @@ main { position: relative; z-index: 1; }
   .section.light, .section.mist { border-radius: 28px 28px 0 0; }
   .badge-float { font-size: 0.78rem; }
   .constellation span { font-size: 0.68rem; padding: 0.25rem 0.55rem; }
-  .ccard .copy { display: none; }
+  .ccard .copy:not(.wa) { display: none; }
   .stations text.s { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
