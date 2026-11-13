@@ -119,7 +119,19 @@
   const work = $('[data-hscroll]'), track = $('[data-hs-track]'), hsBar = $('[data-hs-bar]'), hsCount = $('[data-hs-count]');
   const tl = $('[data-timeline]'), tlFill = $('[data-tl-fill]'), rider = $('[data-tl-rider]'), tlItems = $$('.tl-item');
   let hsOn = false, hsDist = 0, lastY = scrollY;
-  const hsTotal = $$('.card', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
+  track.addEventListener('scroll', () => { if (hsOn) return; const max = track.scrollWidth - track.clientWidth, p = max > 0 ? track.scrollLeft / max : 0; hsBar.style.width = 11 + p * 89 + '%'; hsCount.textContent = String(1 + Math.round(p * (hsTotal - 1))).padStart(2, '0'); }, { passive: true });
+  let hsTotal = $$('.card', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
+  // filter tabs: hide cards, recount, recompute the horizontal scroll length
+  $$('[data-filter]').forEach((btn) => btn.addEventListener('click', () => {
+    $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    const f = btn.dataset.filter; let k = 0;
+    $$('.card', track).forEach((c) => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('hide', !show); c.classList.remove('pop'); if (show && !reduce) { void c.offsetWidth; c.style.setProperty('--k', Math.min(k++, 6)); c.classList.add('pop'); } });
+    hsTotal = $$('.card:not(.hide)', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
+    track.parentElement.scrollLeft = 0; track.scrollLeft = 0;
+    setupHS();
+    if (hsOn && work.getBoundingClientRect().top < 0) scrollTo({ top: work.offsetTop, behavior: 'auto' });
+    onScroll();
+  }));
   const setupHS = () => {
     hsOn = !reduce && innerWidth >= 900;
     work.classList.toggle('hs-on', hsOn);

@@ -191,24 +191,34 @@
       <div class="hs-sticky">
         <div class="wrap head split">
           <div><p class="kicker reveal" data-scramble>Work</p><h2 class="reveal" data-words>Things I’ve built.</h2></div>
-          <div class="hs-meter reveal" aria-hidden="true"><span data-hs-count>01</span><i><b data-hs-bar></b></i><span data-hs-total>10</span></div>
+          <div class="work-tools reveal">
+            <div class="filters" role="group" aria-label="Filter projects">
+              <button type="button" aria-pressed="true" data-filter="all">All <b>17</b></button>
+              <button type="button" aria-pressed="false" data-filter="ai">AI &amp; automation <b>5</b></button>
+              <button type="button" aria-pressed="false" data-filter="sites">Websites <b>4</b></button>
+              <button type="button" aria-pressed="false" data-filter="apps">Apps &amp; tools <b>8</b></button>
+            </div>
+            <div class="hs-meter" aria-hidden="true"><span data-hs-count>01</span><i><b data-hs-bar></b></i><span data-hs-total>17</span></div>
+          </div>
         </div>
         <div class="hs-track" data-hs-track>
-          <article class="card" style="--h:220">
+          <article class="card" data-cat="ai" style="--h:220">
             <div class="card-art" aria-hidden="true"><span>₹</span></div>
             <div class="card-top"><span class="tag live">Live</span><span class="cat">Automation</span></div>
             <h3>GST Reconciliation</h3>
             <p>Matches GSTR-2B to the purchase register every month and produces a vendor-wise mismatch list for review.</p>
             <ul><li>Finance</li><li>Monthly run</li><li>Human review</li></ul>
+            
           </article>
-          <article class="card" style="--h:260">
-            <div class="card-art" aria-hidden="true"><span>§</span></div>
-            <div class="card-top"><span class="tag">In build</span><span class="cat">Automation</span></div>
-            <h3>5471 Form</h3>
-            <p>Prepares IRS Form 5471 for foreign-corporation filings: schedule mapping, ownership tracking and validation before export.</p>
-            <ul><li>Tax</li><li>Validation</li><li>Review before filing</li></ul>
+          <article class="card" data-cat="ai" style="--h:280">
+            <div class="card-media" data-video="assets/projects/candidatemine.mp4"><img src="assets/projects/candidatemine.jpg" alt="CandidateMine: building a candidate search" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: CandidateMine: building a candidate search"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag demo">Final demo</span><span class="cat">AI agent</span></div>
+            <h3>Talent Mining</h3>
+            <p>CandidateMine: describe the role, pick titles and must-have skills, and it sources LinkedIn candidates scored against the brief.</p>
+            <ul><li>Sourcing</li><li>Scoring</li><li>Shortlists</li></ul>
+            <div class="card-links"><a class="card-link" href="https://candidate-mine.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/ziuai/candidate-mine" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
-          <article class="card" style="--h:200">
+          <article class="card" data-cat="ai" style="--h:200">
             <div class="card-media"><img src="assets/projects/talentmine.jpg" alt="TalentMine sign-in screen" width="960" height="600" loading="lazy" /><span class="media-tag">Screenshot</span></div>
             <div class="card-top"><span class="tag">In build</span><span class="cat">AI agent</span></div>
             <h3>Lead Mining</h3>
@@ -216,70 +226,123 @@
             <ul><li>Hiring signals</li><li>Company leads</li><li>Google sign-in</li></ul>
             <div class="card-links"><a class="card-link" href="https://talentmine.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/ziuai/Talentmine" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
-          <article class="card" style="--h:280">
-            <div class="card-media" data-video="assets/projects/candidatemine.mp4"><img src="assets/projects/candidatemine.jpg" alt="CandidateMine: building a candidate search" width="960" height="600" loading="lazy" /><span class="media-tag">Real screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: CandidateMine: building a candidate search"><i>▶</i>Watch intro</button></div>
-            <div class="card-top"><span class="tag demo">Final demo</span><span class="cat">AI agent</span></div>
-            <h3>Talent Mining</h3>
-            <p>CandidateMine: describe the role, pick titles and must-have skills, and it sources LinkedIn candidates scored against the brief.</p>
-            <ul><li>Sourcing</li><li>Scoring</li><li>Shortlists</li></ul>
-            <div class="card-links"><a class="card-link" href="https://candidate-mine.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/ziuai/candidate-mine" target="_blank" rel="noopener">Repository ↗</a></div>
+          <article class="card" data-cat="ai" style="--h:250">
+            <div class="card-media" data-video="assets/projects/nexus.mp4"><img src="assets/projects/nexus.jpg" alt="NEXUS: typing a prompt, then switching to Compare and Fusion modes" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: NEXUS: typing a prompt, then switching to Compare and Fusion modes"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag">Prototype</span><span class="cat">AI app</span></div>
+            <h3>NEXUS</h3>
+            <p>One prompt, every model. Chat with a frontier model that can search the web, make images and read files, compare models side by side, or fuse their answers.</p>
+            <ul><li>Multi-model</li><li>Web search</li><li>Compare · Fusion</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/NEXUS" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
-          <article class="card" style="--h:240">
-            <div class="card-art" aria-hidden="true"><span>▤</span></div>
-            <div class="card-top"><span class="tag demo">Final demo</span><span class="cat">Platform</span></div>
-            <h3>UG Task Manager</h3>
-            <p>Task and workflow manager with a nine-stage delivery pipeline and a single client view of progress.</p>
-            <ul><li>Pipeline</li><li>Assignments</li><li>Client view</li></ul>
-            <a class="card-link" href="https://github.com/ziuai/taskflow-management" target="_blank" rel="noopener">Repository ↗</a>
+          <article class="card" data-cat="ai" style="--h:260">
+            <div class="card-art" aria-hidden="true"><span>§</span></div>
+            <div class="card-top"><span class="tag">In build</span><span class="cat">Automation</span></div>
+            <h3>5471 Form</h3>
+            <p>Prepares IRS Form 5471 for foreign-corporation filings: schedule mapping, ownership tracking and validation before export.</p>
+            <ul><li>Tax</li><li>Validation</li><li>Review before filing</li></ul>
+            
           </article>
-          <article class="card" style="--h:300">
-            <div class="card-art" aria-hidden="true"><span>◈</span></div>
-            <div class="card-top"><span class="tag">In build</span><span class="cat">Platforms</span></div>
-            <h3>ZIU HR · ZIU Learn · OKR</h3>
-            <p>In-house platforms for people, learning and goals: records and appraisals, learning paths with certificates, quarterly objectives.</p>
-            <ul><li>HR</li><li>Learning</li><li>OKRs</li></ul>
-            <a class="card-link" href="https://github.com/KathaZIUai/ziu-learn" target="_blank" rel="noopener">ZIU Learn repository ↗</a>
+          <article class="card" data-cat="sites" style="--h:160">
+            <div class="card-media" data-video="assets/projects/dtaxo-website.mp4"><img src="assets/projects/dtaxo-website.jpg" alt="The DTAXO website, scrolling from the hero through features and security" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The DTAXO website, scrolling from the hero through features and security"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag live">Live</span><span class="cat">Website</span></div>
+            <h3>DTAXO website</h3>
+            <p>Website for DTAXO, an AI tax-preparation platform for CPA firms: product story, how it works, security and demo booking.</p>
+            <ul><li>Website</li><li>SaaS marketing</li><li>Responsive</li></ul>
+            <div class="card-links"><a class="card-link" href="https://dtaxo.com" target="_blank" rel="noopener">Live site ↗</a></div>
           </article>
-          <article class="card" style="--h:200">
-            <div class="card-media" data-video="assets/projects/dot-website.mp4"><img src="assets/projects/dot-website.jpg" alt="The ZIU AI website with Dot, scrolling from the hero down" width="960" height="600" loading="lazy" /><span class="media-tag">Real screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The ZIU AI website with Dot, scrolling from the hero down"><i>▶</i>Watch intro</button></div>
+          <article class="card" data-cat="sites" style="--h:220">
+            <div class="card-media" data-video="assets/projects/dot-website.mp4"><img src="assets/projects/dot-website.jpg" alt="The ZIU AI website with Dot, scrolling from the hero down" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The ZIU AI website with Dot, scrolling from the hero down"><i>▶</i>Watch intro</button></div>
             <div class="card-top"><span class="tag live">Live</span><span class="cat">Website + assistant</span></div>
             <h3>Dot and the ZIU AI website</h3>
             <p>A robot mascot that is the logo, the guide and the chatbot: voice input, document attachments, streaming answers and page-aware actions.</p>
             <ul><li>Astro</li><li>TypeScript</li><li>Claude API</li></ul>
             <div class="card-links"><a class="card-link" href="https://ziu-dot-website.vercel.app" target="_blank" rel="noopener">Live site ↗</a></div>
           </article>
-          <article class="card" style="--h:250">
-            <div class="card-media" data-video="assets/projects/management-report.mp4"><img src="assets/projects/management-report.jpg" alt="Management report builder: moving through uploads, data, statements and the report preview" width="960" height="600" loading="lazy" /><span class="media-tag">Real screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: Management report builder: moving through uploads, data, statements and the report preview"><i>▶</i>Watch intro</button></div>
-            <div class="card-top"><span class="tag">Open source</span><span class="cat">Web app</span></div>
-            <h3>Management report builder</h3>
-            <p>Upload a QuickBooks-style workbook, review a dashboard, edit values with impact analysis, and export a PDF or styled Excel report.</p>
-            <ul><li>JavaScript</li><li>xlsx</li><li>jsPDF</li></ul>
-            <div class="card-links"><a class="card-link" href="https://unison-direct-management-report.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/ziuai/unison-direct-management-report" target="_blank" rel="noopener">Repository ↗</a></div>
+          <article class="card" data-cat="sites" style="--h:205">
+            <div class="card-media" data-video="assets/projects/benifacts.mp4"><img src="assets/projects/benifacts.jpg" alt="Benifacts website redesign, scrolling through the homepage" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: Benifacts website redesign, scrolling through the homepage"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag demo">Redesign</span><span class="cat">Website</span></div>
+            <h3>Benifacts website</h3>
+            <p>Homepage redesign for a UK and US accountancy firm: hero video, architectural photography with restrained motion, and automatic deploys to Hostinger.</p>
+            <ul><li>React</li><li>TanStack Start</li><li>GitHub Actions</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/ziuai/Benifacts" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
-          <article class="card" style="--h:190">
-            <div class="card-media" data-video="assets/projects/gst-calculator.mp4"><img src="assets/projects/gst-calculator.jpg" alt="GST calculator: calculating 18% GST and building an invoice" width="960" height="600" loading="lazy" /><span class="media-tag">Real screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: GST calculator: calculating 18% GST and building an invoice"><i>▶</i>Watch intro</button></div>
-            <div class="card-top"><span class="tag">Open source</span><span class="cat">Tool</span></div>
-            <h3>GST calculator</h3>
-            <p>Browser GST calculator for India with editable invoice lines, inclusive and exclusive maths and a print-ready preview.</p>
-            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <div class="card-links"><a class="card-link" href="https://gst-calculator-alpha-three.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/KathaPawale/-gst-calculator" target="_blank" rel="noopener">Repository ↗</a></div>
-          </article>
-          <article class="card" style="--h:250">
-            <div class="card-media" data-video="assets/projects/impactful-pitch.mp4"><img src="assets/projects/impactful-pitch.jpg" alt="The Impactful Pitch website, scrolling through its sections" width="960" height="600" loading="lazy" /><span class="media-tag">Real screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The Impactful Pitch website, scrolling through its sections"><i>▶</i>Watch intro</button></div>
+          <article class="card" data-cat="sites" style="--h:250">
+            <div class="card-media" data-video="assets/projects/impactful-pitch.mp4"><img src="assets/projects/impactful-pitch.jpg" alt="The Impactful Pitch website, scrolling through its sections" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The Impactful Pitch website, scrolling through its sections"><i>▶</i>Watch intro</button></div>
             <div class="card-top"><span class="tag live">Live</span><span class="cat">Website</span></div>
             <h3>Impactful Pitch website</h3>
             <p>Marketing site for a fundraising-support company: services, portfolio, contact and an admin entry, built in TypeScript.</p>
             <ul><li>TypeScript</li><li>Responsive</li><li>Vercel</li></ul>
             <div class="card-links"><a class="card-link" href="https://influencer-tracking-system.vercel.app" target="_blank" rel="noopener">Live site ↗</a><a class="card-link" href="https://github.com/KathaPawale/Influencer-Tracking-System" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
+          <article class="card" data-cat="apps" style="--h:150">
+            <div class="card-media" data-video="assets/projects/ziu-learn.mp4"><img src="assets/projects/ziu-learn.jpg" alt="ZIU Learn: signing in, opening a lesson, then courses and profile" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: ZIU Learn: signing in, opening a lesson, then courses and profile"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag">In build</span><span class="cat">Learning platform</span></div>
+            <h3>ZIU Learn</h3>
+            <p>Security-awareness academy for accounting teams: seven animated lessons, progress tracking and a final assessment that unlocks only after every lesson.</p>
+            <ul><li>Next.js</li><li>Video lessons</li><li>Assessment</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/KathaZIUai/ziu-learn" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
+          <article class="card" data-cat="apps" style="--h:225">
+            <div class="card-media" data-video="assets/projects/impactful-operations.mp4"><img src="assets/projects/impactful-operations.jpg" alt="Impactful Operations: dashboard, today, team, timeline, analytics and payments" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: Impactful Operations: dashboard, today, team, timeline, analytics and payments"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag">Open source</span><span class="cat">Operations app</span></div>
+            <h3>Impactful Operations</h3>
+            <p>Operations and HR workspace for an agency: today view, team workload, project timeline, analytics, client sheets and payment reminders.</p>
+            <ul><li>React</li><li>TypeScript</li><li>Excel export</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/Impactful-operations" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
+          <article class="card" data-cat="apps" style="--h:215">
+            <div class="card-media" data-video="assets/projects/management-report.mp4"><img src="assets/projects/management-report.jpg" alt="Management report builder: uploads, data, statements and report preview" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: Management report builder: uploads, data, statements and report preview"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag">Open source</span><span class="cat">Web app</span></div>
+            <h3>Management report builder</h3>
+            <p>Upload a QuickBooks-style workbook, review a dashboard, edit values with impact analysis, and export a PDF or styled Excel report.</p>
+            <ul><li>JavaScript</li><li>xlsx</li><li>jsPDF</li></ul>
+            <div class="card-links"><a class="card-link" href="https://unison-direct-management-report.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/ziuai/unison-direct-management-report" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
+          <article class="card" data-cat="apps" style="--h:140">
+            <div class="card-media" data-video="assets/projects/gst-calculator.mp4"><img src="assets/projects/gst-calculator.jpg" alt="GST calculator: calculating 18% GST and building an invoice" width="960" height="600" loading="lazy" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: GST calculator: calculating 18% GST and building an invoice"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag live">Live</span><span class="cat">Tool</span></div>
+            <h3>GST calculator</h3>
+            <p>Browser GST calculator for India with editable invoice lines, inclusive and exclusive maths and a print-ready preview.</p>
+            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="card-links"><a class="card-link" href="https://gst-calculator-alpha-three.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/KathaPawale/-gst-calculator" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
+          <article class="card" data-cat="apps" style="--h:240">
+            <div class="card-art" aria-hidden="true"><span>▤</span></div>
+            <div class="card-top"><span class="tag demo">Final demo</span><span class="cat">Platform</span></div>
+            <h3>UG Task Manager</h3>
+            <p>Task and workflow manager with a nine-stage delivery pipeline and a single client view of progress.</p>
+            <ul><li>Pipeline</li><li>Assignments</li><li>Client view</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/ziuai/taskflow-management" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
+          <article class="card" data-cat="apps" style="--h:300">
+            <div class="card-art" aria-hidden="true"><span>◈</span></div>
+            <div class="card-top"><span class="tag">In build</span><span class="cat">Platforms</span></div>
+            <h3>ZIU HR · OKR</h3>
+            <p>In-house platforms for people and goals: employee records and appraisals, and quarterly objectives cascaded to teams.</p>
+            <ul><li>HR</li><li>Appraisals</li><li>OKRs</li></ul>
+            
+          </article>
+          <article class="card" data-cat="apps" style="--h:190">
+            <div class="card-art" aria-hidden="true"><span>☰</span></div>
+            <div class="card-top"><span class="tag">Open source</span><span class="cat">Full-stack app</span></div>
+            <h3>TaskFlow</h3>
+            <p>Collaborative task manager with Google sign-in, Kanban and list views, task assignment and Gmail notifications when work is assigned or done.</p>
+            <ul><li>React</li><li>Node.js</li><li>Google OAuth</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/taskflow" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
+          <article class="card" data-cat="apps" style="--h:30">
+            <div class="card-art" aria-hidden="true"><span>⚿</span></div>
+            <div class="card-top"><span class="tag">Open source</span><span class="cat">Auth sample</span></div>
+            <h3>react-auth-app</h3>
+            <p>Firebase Google sign-in with a protected dashboard route, a 24-hour local session and clean logout.</p>
+            <ul><li>React</li><li>Firebase</li><li>Tailwind</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/react-auth-app" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
         </div>
         <div class="wrap more-repos reveal">
-          <span>More on GitHub:</span>
-          <a href="https://github.com/KathaPawale/NEXUS" target="_blank" rel="noopener">NEXUS</a>
-          <a href="https://github.com/KathaPawale/taskflow" target="_blank" rel="noopener">taskflow</a>
-          <a href="https://github.com/KathaPawale/Impactful-operations" target="_blank" rel="noopener">Impactful operations</a>
-          <a href="https://github.com/KathaPawale/Roommate-finder" target="_blank" rel="noopener">Roommate finder</a>
-          <a href="https://github.com/KathaPawale/react-auth-app" target="_blank" rel="noopener">react-auth-app</a>
+          <span>Everything on GitHub:</span>
+          <a href="https://github.com/KathaPawale?tab=repositories" target="_blank" rel="noopener">@KathaPawale</a>
+          <a href="https://github.com/KathaZIUai?tab=repositories" target="_blank" rel="noopener">@KathaZIUai</a>
         </div>
       </div>
     </section>
@@ -292,7 +355,7 @@
           <div class="tl-line" aria-hidden="true"><i data-tl-fill></i><img class="tl-rider" src="assets/dot.svg" alt="" width="34" height="34" data-tl-rider /></div>
           <article class="tl-item reveal side-l now">
             <span class="tl-node"></span>
-            <div class="tl-card"><time>Now</time><h3>AI Automation Developer</h3><p class="org">ZIU AI</p><p>Building AI agents, automations and internal platforms: GST Reconciliation (live), 5471 Form, Lead Mining, Talent Mining, UG Task Manager, ZIU HR, ZIU Learn, OKR, and the Dot assistant.</p></div>
+            <div class="tl-card"><time>Now</time><h3>AI Automation Developer</h3><p class="org">ZIU AI</p><p>Building AI agents, automations and internal platforms: GST Reconciliation (live), 5471 Form, Lead Mining, Talent Mining, UG Task Manager, ZIU HR, ZIU Learn, OKR, the Dot assistant, and the DTAXO and Benifacts websites.</p></div>
           </article>
           <article class="tl-item reveal side-r">
             <span class="tl-node"></span>
