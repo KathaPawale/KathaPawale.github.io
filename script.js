@@ -96,7 +96,7 @@
   const rot = $('[data-rotate]');
   if (rot && !reduce) {
     const list = JSON.parse(rot.dataset.rotate), span = $('.rot-text', rot); let i = 0;
-    setInterval(() => { i = (i + 1) % list.length; span.classList.remove('swap'); void span.offsetWidth; span.textContent = list[i]; span.classList.add('swap'); }, 3400);
+    setInterval(() => { i = (i + 1) % list.length; span.classList.remove('swap'); void span.offsetWidth; span.textContent = list[i]; span.classList.add('swap'); }, 2600);
   }
 
   /* ── terminal ── */
@@ -114,10 +114,10 @@
       const segs = runs[r]; let html = '', si = 0, ch = 0;
       const step = () => {
         if (!playing) return;
-        if (si >= segs.length) { term.innerHTML = html + '<span class="cur"></span>'; r = (r + 1) % runs.length; timer = setTimeout(play, 2600); return; }
+        if (si >= segs.length) { term.innerHTML = html + '<span class="cur"></span>'; r = (r + 1) % runs.length; timer = setTimeout(play, 1500); return; }
         const [c, t] = segs[si];
-        if (c === 'n') { html += '\n'; si++; timer = setTimeout(step, 260); }
-        else { ch++; const part = t.slice(0, ch); term.innerHTML = html + `<span class="${c}">${esc(part)}</span><span class="cur"></span>`; if (ch >= t.length) { html += `<span class="${c}">${esc(t)}</span>`; si++; ch = 0; } timer = setTimeout(step, c === 'mu' ? 10 : 22 + Math.random() * 30); }
+        if (c === 'n') { html += '\n'; si++; timer = setTimeout(step, 140); }
+        else { ch++; const part = t.slice(0, ch); term.innerHTML = html + `<span class="${c}">${esc(part)}</span><span class="cur"></span>`; if (ch >= t.length) { html += `<span class="${c}">${esc(t)}</span>`; si++; ch = 0; } timer = setTimeout(step, c === 'mu' ? 8 : 11 + Math.random() * 30); }
       };
       step();
     };
@@ -172,7 +172,7 @@
     const pre = $('[data-code]', stage); clearInterval(bTyping); const full = codeLines.map(([c, t]) => `<span class="${c}">${t.replace(/</g, '&lt;')}</span>`);
     if (reduce) { pre.innerHTML = full.join(''); return; }
     let i = 0, ch = 0, html = '';
-    bTyping = setInterval(() => { const [c, t] = codeLines[i]; ch += 2; pre.innerHTML = html + `<span class="${c}">${t.slice(0, ch).replace(/</g, '&lt;')}</span>`; if (ch >= t.length) { html += full[i]; i++; ch = 0; if (i >= codeLines.length) clearInterval(bTyping); } }, 28);
+    bTyping = setInterval(() => { const [c, t] = codeLines[i]; ch += 4; pre.innerHTML = html + `<span class="${c}">${t.slice(0, ch).replace(/</g, '&lt;')}</span>`; if (ch >= t.length) { html += full[i]; i++; ch = 0; if (i >= codeLines.length) clearInterval(bTyping); } }, 22);
   };
   const setBuild = (k) => {
     if (k === bCur) return; bCur = k;
@@ -188,7 +188,7 @@
     if (k === 3) typeCode(); else clearInterval(bTyping);
   };
   // autoplay while visible (no pinned scrolling): one step every STEP ms, pause on hover, click to jump
-  const STEP = 3400, timerBar = $('[data-bs-timer]');
+  const STEP = 2000, timerBar = $('[data-bs-timer]');
   let bTimer = 0, bVisible = false, bHover = false;
   const restartBar = () => { timerBar.style.transition = 'none'; timerBar.style.width = '0%'; void timerBar.offsetWidth; if (bVisible && !bHover && !reduce) { timerBar.style.transition = `width ${STEP}ms linear`; timerBar.style.width = '100%'; } };
   const loopBuild = () => { clearTimeout(bTimer); restartBar(); if (!bVisible || bHover || reduce) return; bTimer = setTimeout(() => { setBuild((bCur + 1) % N); loopBuild(); }, STEP); };
@@ -305,11 +305,11 @@
       sts.forEach((s, i) => { s.classList.toggle('on', i === step); s.classList.toggle('done', i < step); });
       person.classList.toggle('on', detour);
       fill.style.strokeDashoffset = String(860 * (1 - step / 5));
-      if (detour) { place(xs[3], 110); setTimeout(() => place(672, 210), 500); } else place(xs[step], 110);
+      if (detour) { place(xs[3], 110); setTimeout(() => place(672, 210), 300); } else place(xs[step], 110);
       addLog(it.lines[step], detour ? 'warn' : step === 5 ? 'ok' : '');
       step++;
-      if (step > 5) { step = 0; idx = (idx + 1) % items.length; t = setTimeout(() => { log.innerHTML = ''; fill.style.strokeDashoffset = '860'; place(70, 110); sts.forEach((s) => s.classList.remove('on', 'done')); t = setTimeout(run, 700); }, 2400); }
-      else t = setTimeout(run, detour ? 2300 : 1400);
+      if (step > 5) { step = 0; idx = (idx + 1) % items.length; t = setTimeout(() => { log.innerHTML = ''; fill.style.strokeDashoffset = '860'; place(70, 110); sts.forEach((s) => s.classList.remove('on', 'done')); t = setTimeout(run, 400); }, 1300); }
+      else t = setTimeout(run, detour ? 1400 : 850);
     };
     if (reduce) { sts.forEach((s) => s.classList.add('done')); fill.style.strokeDashoffset = '0'; place(930, 110); items[1].lines.forEach((l, i) => addLog(l, i === 3 ? 'warn' : i === 5 ? 'ok' : '')); }
     else onVisible(pipe, () => { if (!playing) { playing = true; run(); } }, () => { playing = false; clearTimeout(t); });
@@ -322,13 +322,13 @@
     const N = 72, cells = Array.from({ length: N }, () => grid.appendChild(document.createElement('i')));
     const bad = new Set([7, 19, 33, 46, 58]);
     let k = 0, on = false, ft = 0;
-    const paint = (stage) => cells.forEach((c, i) => { c.className = stage >= 2 ? (stage >= 3 && bad.has(i) ? 'x' : 'm') : ''; if (stage === 2 && !reduce) { c.className = ''; setTimeout(() => (c.className = 'm'), i * 14); } });
+    const paint = (stage) => cells.forEach((c, i) => { c.className = stage >= 2 ? (stage >= 3 && bad.has(i) ? 'x' : 'm') : ''; if (stage === 2 && !reduce) { c.className = ''; setTimeout(() => (c.className = 'm'), i * 7); } });
     const go = () => {
       if (!on) return;
       steps.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); });
       bar.style.width = `${(Math.min(k, steps.length - 1) / (steps.length - 1)) * 100}%`;
       paint(k); k++;
-      if (k > steps.length) { k = 0; ft = setTimeout(go, 1800); } else ft = setTimeout(go, k === steps.length ? 2600 : 1400);
+      if (k > steps.length) { k = 0; ft = setTimeout(go, 1000); } else ft = setTimeout(go, k === steps.length ? 1500 : 800);
     };
     if (reduce) { steps.forEach((s) => s.classList.add('done')); bar.style.width = '100%'; paint(4); }
     else onVisible(feat, () => { if (!on) { on = true; go(); } }, () => { on = false; clearTimeout(ft); });
@@ -343,7 +343,7 @@
     const groups = ['ai', 'auto', 'app', 'data', 'host']; let gi = 0, auto = 0, hovering = false;
     const light = (g) => { con.classList.toggle('focus', !!g); stars.forEach((s) => s.classList.toggle('on', s.dataset.g === g)); lines.forEach((l) => l.classList.toggle('on', l.dataset.g === g)); btns.forEach((b) => b.classList.toggle('on', b.dataset.group === g)); };
     btns.forEach((b) => { const g = b.dataset.group; b.addEventListener('mouseenter', () => { hovering = true; light(g); }); b.addEventListener('focus', () => { hovering = true; light(g); }); b.addEventListener('click', () => light(g)); b.addEventListener('mouseleave', () => { hovering = false; }); b.addEventListener('blur', () => { hovering = false; }); });
-    if (!reduce) onVisible(con, () => { if (!auto) auto = setInterval(() => { if (!hovering) { light(groups[gi]); gi = (gi + 1) % groups.length; } }, 2200); }, () => { clearInterval(auto); auto = 0; }, 0.2);
+    if (!reduce) onVisible(con, () => { if (!auto) auto = setInterval(() => { if (!hovering) { light(groups[gi]); gi = (gi + 1) % groups.length; } }, 1600); }, () => { clearInterval(auto); auto = 0; }, 0.2);
   }
 
   /* ── project media: preview on hover / in view, full video in a lightbox ── */
