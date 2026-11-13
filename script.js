@@ -1,133 +1,290 @@
-/* Katha Pawale · portfolio interactions: network background, reveals, counters, rotator, pipeline demo, filters, copy. */
+/* Katha Pawale · animated portfolio
+   loader, split text, reveals, scramble, counters, rotator, terminal, header + scrollspy, progress,
+   cursor, magnetic buttons, network canvas, marquee, tilt, pipeline, GST run, horizontal work,
+   timeline, constellation, copy. Everything respects prefers-reduced-motion. */
 (() => {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const onVisible = (el, start, stop, threshold = 0.3) => new IntersectionObserver((en) => en.forEach((e) => (e.isIntersecting ? start() : stop())), { threshold }).observe(el);
+  $('[data-year]').textContent = new Date().getFullYear();
 
-  // Mobile menu
-  const menu = document.querySelector('[data-menu]'), nav = document.querySelector('.nav');
-  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); });
-  nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+  /* ── split text ── */
+  const title = $('[data-split]');
+  let ci = 0;
+  $$('.line', title).forEach((line) => {
+    const text = line.textContent; line.textContent = '';
+    line.setAttribute('aria-hidden', 'true');
+    text.split(' ').forEach((word, wi, arr) => {
+      const w = document.createElement('span'); w.style.display = 'inline-block'; w.style.whiteSpace = 'nowrap';
+      [...word].forEach((c) => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.setProperty('--i', ci++); w.appendChild(s); });
+      line.appendChild(w); if (wi < arr.length - 1) line.appendChild(document.createTextNode(' '));
+    });
+  });
+  $$('[data-words]').forEach((el) => {
+    const words = el.textContent.trim().split(/\s+/); el.setAttribute('aria-label', el.textContent.trim()); el.textContent = '';
+    words.forEach((w, i) => { const o = document.createElement('span'); o.className = 'wd'; o.setAttribute('aria-hidden', 'true'); const n = document.createElement('span'); n.textContent = w; o.style.setProperty('--i', i); o.appendChild(n); el.appendChild(o); if (i < words.length - 1) el.appendChild(document.createTextNode(' ')); });
+  });
 
-  // Reveal on scroll
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  document.querySelectorAll('.reveal').forEach((el) => { if (el.getBoundingClientRect().top < innerHeight * 0.9) el.classList.add('in'); else io.observe(el); });
-
-  // Counters
-  const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (!en.isIntersecting) return; cio.unobserve(en.target);
-    const el = en.target, target = Number(el.dataset.count), t0 = performance.now();
-    if (reduce) { el.textContent = target; return; }
-    const tick = (t) => { const p = Math.min(1, (t - t0) / 1100), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(target * e); if (p < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }), { threshold: 0.6 });
-  document.querySelectorAll('[data-count]').forEach((el) => cio.observe(el));
-
-  // Rotating phrase
-  const rot = document.querySelector('[data-rotate]');
-  if (rot && !reduce) {
-    const list = JSON.parse(rot.dataset.rotate), span = rot.querySelector('.rot-text'); let i = 0;
-    setInterval(() => { i = (i + 1) % list.length; span.classList.remove('swap'); void span.offsetWidth; span.textContent = list[i]; span.classList.add('swap'); }, 3200);
-  }
-
-  // Cursor glow
-  const glow = document.querySelector('.cursor-glow');
-  if (matchMedia('(pointer: fine)').matches && !reduce) {
-    document.body.classList.add('has-pointer');
-    let gx = innerWidth / 2, gy = innerHeight / 2, tx = gx, ty = gy;
-    addEventListener('pointermove', (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    const loop = () => { gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12; glow.style.left = gx + 'px'; glow.style.top = gy + 'px'; requestAnimationFrame(loop); };
-    loop();
-  }
-
-  // Network background
-  const canvas = document.getElementById('net');
-  if (canvas && !reduce) {
-    const ctx = canvas.getContext('2d');
-    let w, h, nodes = [], packets = [], frame = 0, lastY = scrollY, mx = 0, my = 0, tx = 0, ty = 0;
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    const resize = () => {
-      w = innerWidth; h = innerHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.min(44, Math.round((w * h) / 32000));
-      nodes = Array.from({ length: n }, () => { const z = 0.35 + Math.random() * 0.65; return { x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.16 * z, vy: (Math.random() - 0.5) * 0.16 * z, z, r: 0.9 + z * 1.6, ph: Math.random() * 6.28 }; });
-      packets = [];
+  /* ── loader ── */
+  const loader = $('[data-loader]');
+  const start = () => { document.body.classList.remove('loading'); document.body.classList.add('ready'); startCounters(); startTerm(); };
+  if (reduce || sessionStorage.getItem('kp-seen')) { loader.classList.add('gone'); start(); }
+  else {
+    document.body.classList.add('loading');
+    const bar = $('[data-ld-bar]'), pct = $('[data-ld-pct]'), txt = $('[data-ld-text]');
+    const msgs = ['booting portfolio', 'connecting Claude + GPT', 'loading automations', 'approval gates on', 'ready'];
+    const t0 = performance.now(), dur = 1700;
+    const tick = (t) => {
+      const p = clamp((t - t0) / dur, 0, 1), e = 1 - Math.pow(1 - p, 2.4);
+      bar.style.width = e * 100 + '%'; pct.textContent = Math.round(e * 100); txt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(p * msgs.length))];
+      if (p < 1) requestAnimationFrame(tick);
+      else setTimeout(() => { loader.classList.add('done'); start(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} setTimeout(() => loader.classList.add('gone'), 1000); }, 250);
     };
+    requestAnimationFrame(tick);
+  }
+
+  /* ── reveal + scramble ── */
+  const glyphs = '!<>-_\\/[]{}—=+*^?#01';
+  const scramble = (el) => {
+    const final = el.textContent; let f = 0; const total = 22;
+    const step = () => { f++; el.textContent = [...final].map((c, i) => (c === ' ' || i < (f / total) * final.length ? c : glyphs[(Math.random() * glyphs.length) | 0])).join(''); if (f < total) requestAnimationFrame(step); else el.textContent = final; };
+    step();
+  };
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return; const el = en.target; el.classList.add('in'); io.unobserve(el);
+    if (el.hasAttribute('data-scramble') && !reduce) scramble(el);
+  }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  $$('.reveal').forEach((el) => io.observe(el));
+
+  /* ── counters ── */
+  function startCounters() {
+    const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return; cio.unobserve(en.target);
+      const el = en.target, target = Number(el.dataset.count), t0 = performance.now();
+      if (reduce) { el.textContent = target; return; }
+      const tick = (t) => { const p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(target * e); if (p < 1) requestAnimationFrame(tick); };
+      setTimeout(() => requestAnimationFrame(tick), 1300);
+    }), { threshold: 0.5 });
+    $$('[data-count]').forEach((el) => cio.observe(el));
+  }
+
+  /* ── rotator ── */
+  const rot = $('[data-rotate]');
+  if (rot && !reduce) {
+    const list = JSON.parse(rot.dataset.rotate), span = $('.rot-text', rot); let i = 0;
+    setInterval(() => { i = (i + 1) % list.length; span.classList.remove('swap'); void span.offsetWidth; span.textContent = list[i]; span.classList.add('swap'); }, 3400);
+  }
+
+  /* ── terminal ── */
+  function startTerm() {
+    const term = $('[data-term]'); if (!term) return;
+    const runs = [
+      [['mu', '$ '], ['', 'run invoice-intake'], ['n'], ['k', '→ '], ['', 'trigger: email from supplier'], ['n'], ['k', '→ '], ['', 'AI read 9 fields · confidence '], ['ok', '0.94'], ['n'], ['k', '→ '], ['', 'gate: '], ['ok', 'auto-approved'], ['n'], ['ok', '✓ draft bill created · logged']],
+      [['mu', '$ '], ['', 'run gst-reconcile --month'], ['n'], ['k', '→ '], ['', '412 lines fetched · 384 matched'], ['n'], ['k', '→ '], ['', 'mismatches: '], ['wn', '14 flagged'], ['n'], ['k', '→ '], ['', 'gate: '], ['wn', 'sent to accountant'], ['n'], ['ok', '✓ vendor list ready for review']],
+      [['mu', '$ '], ['', 'run lead-mining'], ['n'], ['k', '→ '], ['', 'enriched 40 companies'], ['n'], ['k', '→ '], ['', 'scored · top 12 '], ['ok', '> 0.8'], ['n'], ['k', '→ '], ['', 'routed to owners'], ['n'], ['ok', '✓ CRM updated · logged']],
+    ];
+    const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    if (reduce) { term.innerHTML = runs[0].map(([c, t]) => (c === 'n' ? '\n' : `<span class="${c}">${esc(t)}</span>`)).join(''); return; }
+    let r = 0, playing = false, timer = 0;
+    const play = () => {
+      const segs = runs[r]; let html = '', si = 0, ch = 0;
+      const step = () => {
+        if (!playing) return;
+        if (si >= segs.length) { term.innerHTML = html + '<span class="cur"></span>'; r = (r + 1) % runs.length; timer = setTimeout(play, 2600); return; }
+        const [c, t] = segs[si];
+        if (c === 'n') { html += '\n'; si++; timer = setTimeout(step, 260); }
+        else { ch++; const part = t.slice(0, ch); term.innerHTML = html + `<span class="${c}">${esc(part)}</span><span class="cur"></span>`; if (ch >= t.length) { html += `<span class="${c}">${esc(t)}</span>`; si++; ch = 0; } timer = setTimeout(step, c === 'mu' ? 10 : 22 + Math.random() * 30); }
+      };
+      step();
+    };
+    onVisible(term, () => { if (!playing) { playing = true; play(); } }, () => { playing = false; clearTimeout(timer); }, 0.2);
+  }
+
+  /* ── header: scrolled, hide on scroll down, scrollspy pill ── */
+  const top = $('[data-top]'), nav = $('.nav'), pill = $('.nav-pill'), menu = $('[data-menu]');
+  const navLinks = $$('.nav a:not(.nav-cta)');
+  const movePill = (a) => { if (!a) { pill.style.opacity = 0; return; } pill.style.left = a.offsetLeft + 'px'; pill.style.width = a.offsetWidth + 'px'; pill.style.opacity = 1; };
+  navLinks.forEach((a) => { a.addEventListener('mouseenter', () => movePill(a)); });
+  nav.addEventListener('mouseleave', () => movePill($('.nav a.active')));
+  const sections = navLinks.map((a) => $(a.getAttribute('href')));
+  menu.addEventListener('click', () => { const open = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; } });
+
+  /* ── scroll-driven pieces share one rAF ── */
+  const progress = $('[data-progress]');
+  const portrait = $('[data-parallax]');
+  const work = $('[data-hscroll]'), track = $('[data-hs-track]'), hsBar = $('[data-hs-bar]'), hsCount = $('[data-hs-count]');
+  const tl = $('[data-timeline]'), tlFill = $('[data-tl-fill]'), rider = $('[data-tl-rider]'), tlItems = $$('.tl-item');
+  let hsOn = false, hsDist = 0, lastY = scrollY;
+  const setupHS = () => {
+    hsOn = !reduce && innerWidth >= 900;
+    work.classList.toggle('hs-on', hsOn);
+    if (!hsOn) { work.style.height = ''; work.style.paddingBlock = ''; track.style.transform = ''; return; }
+    work.style.paddingBlock = '0';
+    hsDist = Math.max(0, track.scrollWidth - innerWidth);
+    work.style.height = innerHeight + hsDist + 'px';
+  };
+  const onScroll = () => {
+    const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+    top.classList.toggle('scrolled', y > 30);
+    if (!nav.classList.contains('open')) top.classList.toggle('hidden', y > lastY + 4 && y > 500);
+    if (y < lastY - 4) top.classList.remove('hidden');
+    lastY = y;
+    // scrollspy
+    let cur = null; sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) cur = navLinks[i]; });
+    navLinks.forEach((a) => a.classList.toggle('active', a === cur));
+    if (fine && !nav.matches(':hover')) movePill(cur);
+    // portrait parallax
+    if (portrait && !reduce) { const r = portrait.getBoundingClientRect(); portrait.style.translate = `0 ${(r.top + r.height / 2 - innerHeight / 2) * -0.08}px`; }
+    // horizontal work
+    if (hsOn) {
+      const r = work.getBoundingClientRect(), p = clamp(-r.top / (hsDist || 1), 0, 1);
+      track.style.transform = `translate3d(${-p * hsDist}px,0,0)`;
+      hsBar.style.width = 11 + p * 89 + '%';
+      hsCount.textContent = String(1 + Math.round(p * 8)).padStart(2, '0');
+    }
+    // timeline
+    if (tl) {
+      const r = tl.getBoundingClientRect(), p = clamp((innerHeight * 0.6 - r.top) / r.height, 0, 1);
+      tlFill.style.transform = `scaleY(${p})`;
+      rider.style.top = p * 100 + '%';
+      const lineY = r.top + p * r.height;
+      tlItems.forEach((it) => { const n = $('.tl-node', it).getBoundingClientRect(); it.classList.toggle('lit', n.top < lineY); });
+    }
+  };
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, { passive: true });
+  addEventListener('resize', () => { setupHS(); onScroll(); });
+  addEventListener('load', () => { setupHS(); onScroll(); });
+  setupHS(); onScroll();
+
+  /* ── cursor + magnetic ── */
+  if (fine && !reduce) {
+    document.body.classList.add('has-pointer');
+    const dot = $('.c-dot'), ring = $('.c-ring'); let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+    addEventListener('pointermove', (e) => { x = e.clientX; y = e.clientY; dot.style.transform = `translate(${x}px,${y}px)`; }, { passive: true });
+    const loop = () => { rx += (x - rx) * 0.18; ry += (y - ry) * 0.18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(loop); }; loop();
+    document.addEventListener('pointerover', (e) => { document.body.classList.toggle('cursor-hover', !!e.target.closest('a, button, .card, .sg')); });
+    $$('.magnetic').forEach((m) => {
+      m.addEventListener('pointermove', (e) => { const r = m.getBoundingClientRect(); m.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`; });
+      m.addEventListener('pointerleave', () => { m.style.transition = 'transform .5s cubic-bezier(.34,1.56,.64,1)'; m.style.transform = ''; setTimeout(() => (m.style.transition = ''), 500); });
+    });
+    // hero 3D tilt
+    const scene = $('[data-tilt-scene] .orbit');
+    addEventListener('pointermove', (e) => { if (scrollY > innerHeight) return; const dx = e.clientX / innerWidth - 0.5, dy = e.clientY / innerHeight - 0.5; scene.style.transform = `rotateY(${dx * 16}deg) rotateX(${-dy * 12}deg)`; }, { passive: true });
+    // card spotlight + tilt
+    $$('.card').forEach((c) => {
+      c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; c.style.setProperty('--mx', px * 100 + '%'); c.style.setProperty('--my', py * 100 + '%'); c.style.transform = `translateY(-8px) rotateX(${(0.5 - py) * 8}deg) rotateY(${(px - 0.5) * 10}deg)`; });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
+  }
+
+  /* ── marquee: speed follows scroll velocity ── */
+  const mq = $('[data-marquee]');
+  if (mq) {
+    mq.innerHTML += mq.innerHTML; // duplicate for seamless loop
+    if (!reduce) {
+      let off = 0, vel = 0, prevY = scrollY, dir = 1;
+      const loop = () => { const dy = scrollY - prevY; prevY = scrollY; if (dy) dir = dy > 0 ? 1 : -1; vel += (Math.abs(dy) * 0.25 - vel) * 0.1; off -= (0.6 + vel) * dir; const half = mq.scrollWidth / 2; if (off <= -half) off += half; if (off > 0) off -= half; mq.style.transform = `translate3d(${off}px,0,0)`; requestAnimationFrame(loop); };
+      loop();
+    }
+  }
+
+  /* ── network background ── */
+  const canvas = $('#net');
+  if (canvas && !reduce) {
+    const ctx = canvas.getContext('2d'); let w, h, nodes = [], packets = [], frame = 0, prevY = scrollY, mx = 0, my = 0, tx = 0, ty = 0, running = true;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const resize = () => { w = innerWidth; h = innerHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); const n = Math.min(46, Math.round((w * h) / 30000)); nodes = Array.from({ length: n }, () => { const z = 0.35 + Math.random() * 0.65; return { x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.18 * z, vy: (Math.random() - 0.5) * 0.18 * z, z, r: 0.9 + z * 1.6, ph: Math.random() * 6.28, c: Math.random() < 0.5 ? '124,58,237' : '59,130,246' }; }); packets = []; };
     resize(); addEventListener('resize', resize);
-    addEventListener('scroll', () => { const dy = scrollY - lastY; lastY = scrollY; nodes.forEach((n) => { n.y -= dy * (0.08 + 0.22 * n.z); }); }, { passive: true });
-    if (matchMedia('(pointer: fine)').matches) addEventListener('pointermove', (e) => { tx = (e.clientX / w - 0.5) * 2; ty = (e.clientY / h - 0.5) * 2; }, { passive: true });
-    const px = (n) => n.x + mx * 20 * n.z, py = (n) => n.y + my * 12 * n.z;
+    addEventListener('scroll', () => { const dy = scrollY - prevY; prevY = scrollY; nodes.forEach((n) => { n.y -= dy * (0.06 + 0.2 * n.z); }); }, { passive: true });
+    if (fine) addEventListener('pointermove', (e) => { tx = (e.clientX / w - 0.5) * 2; ty = (e.clientY / h - 0.5) * 2; }, { passive: true });
+    const px = (n) => n.x + mx * 22 * n.z, py = (n) => n.y + my * 14 * n.z;
     const draw = () => {
-      frame++; ctx.clearRect(0, 0, w, h); mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
-      const link = Math.min(150, Math.max(100, w / 10)); const adj = nodes.map(() => []);
+      if (!running) return; frame++; ctx.clearRect(0, 0, w, h); mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+      const link = clamp(w / 9, 100, 160), adj = nodes.map(() => []);
       for (const n of nodes) { n.x += n.vx; n.y += n.vy + Math.sin(frame * 0.01 + n.ph) * 0.05; if (n.x < -20) n.x = w + 20; else if (n.x > w + 20) n.x = -20; if (n.y < -20) n.y = h + 20; else if (n.y > h + 20) n.y = -20; }
       for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
         const a = nodes[i], b = nodes[j], dx = px(a) - px(b), dy = py(a) - py(b), d2 = dx * dx + dy * dy, L = link * (0.6 + 0.4 * Math.min(a.z, b.z));
-        if (d2 < L * L) { adj[i].push(j); adj[j].push(i); const o = (1 - Math.sqrt(d2) / L) * 0.14 * (0.5 + 0.5 * Math.min(a.z, b.z)); const g = ctx.createLinearGradient(px(a), py(a), px(b), py(b)); g.addColorStop(0, `rgba(59,107,255,${o})`); g.addColorStop(1, `rgba(124,92,255,${o})`); ctx.strokeStyle = g; ctx.lineWidth = 0.7 + Math.min(a.z, b.z) * 0.6; ctx.beginPath(); ctx.moveTo(px(a), py(a)); ctx.lineTo(px(b), py(b)); ctx.stroke(); }
+        if (d2 < L * L) { adj[i].push(j); adj[j].push(i); const o = (1 - Math.sqrt(d2) / L) * 0.2 * (0.5 + 0.5 * Math.min(a.z, b.z)); const g = ctx.createLinearGradient(px(a), py(a), px(b), py(b)); g.addColorStop(0, `rgba(${a.c},${o})`); g.addColorStop(1, `rgba(${b.c},${o})`); ctx.strokeStyle = g; ctx.lineWidth = 0.7 + Math.min(a.z, b.z) * 0.6; ctx.beginPath(); ctx.moveTo(px(a), py(a)); ctx.lineTo(px(b), py(b)); ctx.stroke(); }
       }
-      for (const n of nodes) { const pulse = 0.7 + 0.3 * Math.sin(frame * 0.02 + n.ph); const g = ctx.createRadialGradient(px(n), py(n), 0, px(n), py(n), n.r * 6); g.addColorStop(0, `rgba(111,227,255,${0.14 * pulse * n.z})`); g.addColorStop(1, 'rgba(111,227,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px(n), py(n), n.r * 6, 0, 6.283); ctx.fill(); ctx.fillStyle = `rgba(${n.z > 0.7 ? '111,227,255' : '59,107,255'},${(0.3 + 0.4 * n.z) * pulse})`; ctx.beginPath(); ctx.arc(px(n), py(n), n.r, 0, 6.283); ctx.fill(); }
-      if (packets.length < 6 && frame % 30 === 0) { const i = Math.floor(Math.random() * nodes.length); if (adj[i].length) packets.push({ a: i, b: adj[i][Math.floor(Math.random() * adj[i].length)], t: 0, v: 0.006 + Math.random() * 0.008 }); }
-      packets = packets.filter((k) => { k.t += k.v; if (k.t >= 1 || !adj[k.a].includes(k.b)) return false; const a = nodes[k.a], b = nodes[k.b], x = px(a) + (px(b) - px(a)) * k.t, y = py(a) + (py(b) - py(a)) * k.t; const g = ctx.createRadialGradient(x, y, 0, x, y, 9); g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.35, 'rgba(111,227,255,0.55)'); g.addColorStop(1, 'rgba(111,227,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill(); return true; });
-      if (!document.hidden) requestAnimationFrame(draw);
+      for (const n of nodes) { const pulse = 0.7 + 0.3 * Math.sin(frame * 0.02 + n.ph); ctx.fillStyle = `rgba(${n.z > 0.75 ? '111,227,255' : n.c},${(0.35 + 0.4 * n.z) * pulse})`; ctx.beginPath(); ctx.arc(px(n), py(n), n.r, 0, 6.283); ctx.fill(); }
+      if (packets.length < 7 && frame % 26 === 0) { const i = (Math.random() * nodes.length) | 0; if (adj[i].length) packets.push({ a: i, b: adj[i][(Math.random() * adj[i].length) | 0], t: 0, v: 0.006 + Math.random() * 0.008 }); }
+      packets = packets.filter((k) => { k.t += k.v; if (k.t >= 1 || !adj[k.a].includes(k.b)) return false; const a = nodes[k.a], b = nodes[k.b], x = px(a) + (px(b) - px(a)) * k.t, y = py(a) + (py(b) - py(a)) * k.t; const g = ctx.createRadialGradient(x, y, 0, x, y, 9); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(0.35, 'rgba(111,227,255,.55)'); g.addColorStop(1, 'rgba(111,227,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 9, 0, 6.283); ctx.fill(); return true; });
+      requestAnimationFrame(draw);
     };
     draw();
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(draw); });
+    document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(draw); });
   }
 
-  // Pipeline demo: two items, one routine, one that needs a person
-  const pipe = document.querySelector('[data-pipe]');
+  /* ── method pipeline ── */
+  const pipe = $('[data-pipe]');
   if (pipe) {
-    const sts = [...pipe.querySelectorAll('[data-st]')], person = pipe.querySelector('.person'), packet = pipe.querySelector('[data-packet]'), fill = pipe.querySelector('[data-fill]'), log = pipe.querySelector('[data-log]');
+    const sts = $$('[data-st]', pipe), person = $('.person', pipe), packet = $('[data-packet]', pipe), fill = $('[data-fill]', pipe), log = $('[data-log]', pipe);
     const xs = [70, 243, 416, 590, 763, 930];
     const items = [
       { low: false, lines: ['Invoice 1042 arrives from a known supplier', 'Rules: PDF, within limit, no duplicate', 'AI: 9 fields read, matches the order (0.94)', 'Gate: confident, continue', 'Action: draft bill created in accounting', 'Logged · 14 seconds end to end'] },
       { low: true, lines: ['Invoice 1043 arrives from a new supplier', 'Rules: new supplier, extra checks', 'AI: amount is 3× the usual order (0.61)', 'Gate: unsure, sent to a person', 'Person approved with a note · action done', 'Logged with the approval trail'] },
     ];
     let idx = 0, step = 0, playing = false, t = 0;
-    const addLog = (txt, cls) => { const li = document.createElement('li'); li.textContent = txt; if (cls) li.className = cls; log.appendChild(li); while (log.children.length > 4) log.removeChild(log.firstChild); };
+    const addLog = (txt, cls) => { const li = document.createElement('li'); li.textContent = txt; if (cls) li.className = cls; log.appendChild(li); while (log.children.length > 5) log.removeChild(log.firstChild); };
     const place = (x, y) => { packet.setAttribute('cx', x); packet.setAttribute('cy', y); };
     const run = () => {
       if (!playing) return;
-      const it = items[idx];
+      const it = items[idx], detour = it.low && step === 3;
       sts.forEach((s, i) => { s.classList.toggle('on', i === step); s.classList.toggle('done', i < step); });
-      person.classList.toggle('on', it.low && step === 3);
+      person.classList.toggle('on', detour);
       fill.style.strokeDashoffset = String(860 * (1 - step / 5));
-      place(xs[step], it.low && step === 3 ? 170 : 110);
-      if (it.low && step === 3) place(710, 170);
-      addLog(it.lines[step], step === 3 && it.low ? 'warn' : step === 5 ? 'ok' : '');
+      if (detour) { place(xs[3], 110); setTimeout(() => place(672, 210), 500); } else place(xs[step], 110);
+      addLog(it.lines[step], detour ? 'warn' : step === 5 ? 'ok' : '');
       step++;
-      if (step > 5) { step = 0; idx = (idx + 1) % items.length; t = setTimeout(() => { log.innerHTML = ''; fill.style.strokeDashoffset = '860'; run(); }, 2600); }
-      else t = setTimeout(run, step === 4 && it.low ? 2200 : 1400);
+      if (step > 5) { step = 0; idx = (idx + 1) % items.length; t = setTimeout(() => { log.innerHTML = ''; fill.style.strokeDashoffset = '860'; place(70, 110); sts.forEach((s) => s.classList.remove('on', 'done')); t = setTimeout(run, 700); }, 2400); }
+      else t = setTimeout(run, detour ? 2300 : 1400);
     };
-    if (reduce) { sts.forEach((s) => s.classList.add('done')); fill.style.strokeDashoffset = '0'; items[1].lines.forEach((l, i) => addLog(l, i === 3 ? 'warn' : i === 5 ? 'ok' : '')); }
-    else new IntersectionObserver((en) => { const vis = en.some((e) => e.isIntersecting); if (vis && !playing) { playing = true; run(); } else if (!vis) { playing = false; clearTimeout(t); } }, { threshold: 0.3 }).observe(pipe);
+    if (reduce) { sts.forEach((s) => s.classList.add('done')); fill.style.strokeDashoffset = '0'; place(930, 110); items[1].lines.forEach((l, i) => addLog(l, i === 3 ? 'warn' : i === 5 ? 'ok' : '')); }
+    else onVisible(pipe, () => { if (!playing) { playing = true; run(); } }, () => { playing = false; clearTimeout(t); });
   }
 
-  // Featured case: cycle the GST run
-  const feat = document.querySelector('[data-feature]');
+  /* ── featured GST run ── */
+  const feat = $('[data-feature]');
   if (feat) {
-    const steps = [...feat.querySelectorAll('[data-fs]')], bar = feat.querySelector('[data-fs-bar]'); let k = 0, on = false, ft = 0;
-    const go = () => { if (!on) return; steps.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); }); bar.style.width = `${(k / (steps.length - 1)) * 100}%`; k++; if (k > steps.length) { k = 0; ft = setTimeout(go, 1800); } else ft = setTimeout(go, k === steps.length ? 2400 : 1300); };
-    if (reduce) { steps.forEach((s) => s.classList.add('done')); bar.style.width = '100%'; }
-    else new IntersectionObserver((en) => { const vis = en.some((e) => e.isIntersecting); if (vis && !on) { on = true; go(); } else if (!vis) { on = false; clearTimeout(ft); } }, { threshold: 0.3 }).observe(feat);
+    const steps = $$('[data-fs]', feat), bar = $('[data-fs-bar]', feat), grid = $('[data-match]', feat);
+    const N = 72, cells = Array.from({ length: N }, () => grid.appendChild(document.createElement('i')));
+    const bad = new Set([7, 19, 33, 46, 58]);
+    let k = 0, on = false, ft = 0;
+    const paint = (stage) => cells.forEach((c, i) => { c.className = stage >= 2 ? (stage >= 3 && bad.has(i) ? 'x' : 'm') : ''; if (stage === 2 && !reduce) { c.className = ''; setTimeout(() => (c.className = 'm'), i * 14); } });
+    const go = () => {
+      if (!on) return;
+      steps.forEach((s, i) => { s.classList.toggle('on', i === k); s.classList.toggle('done', i < k); });
+      bar.style.width = `${(Math.min(k, steps.length - 1) / (steps.length - 1)) * 100}%`;
+      paint(k); k++;
+      if (k > steps.length) { k = 0; ft = setTimeout(go, 1800); } else ft = setTimeout(go, k === steps.length ? 2600 : 1400);
+    };
+    if (reduce) { steps.forEach((s) => s.classList.add('done')); bar.style.width = '100%'; paint(4); }
+    else onVisible(feat, () => { if (!on) { on = true; go(); } }, () => { on = false; clearTimeout(ft); });
   }
 
-  // Project filters
-  const filters = document.querySelectorAll('[data-filter]'), cards = document.querySelectorAll('[data-grid] .card');
-  filters.forEach((b) => b.addEventListener('click', () => {
-    filters.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    const f = b.dataset.filter; cards.forEach((c) => { c.classList.toggle('hide', f !== 'all' && !c.dataset.tags.includes(f)); });
-  }));
+  /* ── constellation ── */
+  const con = $('[data-constellation]');
+  if (con) {
+    const svg = $('[data-con-lines]', con), stars = $$('span', con), btns = $$('[data-group]');
+    const NS = 'http://www.w3.org/2000/svg';
+    const lines = stars.map((s) => { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', '50%'); l.setAttribute('y1', '50%'); l.setAttribute('x2', s.style.getPropertyValue('--x')); l.setAttribute('y2', s.style.getPropertyValue('--y')); l.dataset.g = s.dataset.g; svg.appendChild(l); return l; });
+    const groups = ['ai', 'auto', 'app', 'data']; let gi = 0, auto = 0, hovering = false;
+    const light = (g) => { con.classList.toggle('focus', !!g); stars.forEach((s) => s.classList.toggle('on', s.dataset.g === g)); lines.forEach((l) => l.classList.toggle('on', l.dataset.g === g)); btns.forEach((b) => b.classList.toggle('on', b.dataset.group === g)); };
+    btns.forEach((b) => { const g = b.dataset.group; b.addEventListener('mouseenter', () => { hovering = true; light(g); }); b.addEventListener('focus', () => { hovering = true; light(g); }); b.addEventListener('click', () => light(g)); b.addEventListener('mouseleave', () => { hovering = false; }); b.addEventListener('blur', () => { hovering = false; }); });
+    if (!reduce) onVisible(con, () => { if (!auto) auto = setInterval(() => { if (!hovering) { light(groups[gi]); gi = (gi + 1) % groups.length; } }, 2200); }, () => { clearInterval(auto); auto = 0; }, 0.2);
+  }
 
-  // Card tilt (desktop)
-  if (matchMedia('(pointer: fine)').matches && !reduce) cards.forEach((c) => {
-    c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; c.style.transform = `translateY(-6px) rotateX(${-y * 6}deg) rotateY(${x * 8}deg)`; });
-    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-  });
-
-  // Copy email
-  const copyBtn = document.querySelector('[data-copy-btn]');
+  /* ── copy email ── */
+  const copyBtn = $('[data-copy]');
   copyBtn?.addEventListener('click', async (e) => {
     e.preventDefault(); e.stopPropagation();
-    const text = document.querySelector('[data-copy]').dataset.copy;
-    try { await navigator.clipboard.writeText(text); copyBtn.textContent = 'Copied'; copyBtn.classList.add('done'); setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('done'); }, 1600); } catch { location.href = 'mailto:' + text; }
+    try { await navigator.clipboard.writeText(copyBtn.dataset.copy); copyBtn.textContent = 'Copied'; copyBtn.classList.add('done'); setTimeout(() => { copyBtn.textContent = 'Copy'; copyBtn.classList.remove('done'); }, 1600); }
+    catch { location.href = 'mailto:' + copyBtn.dataset.copy; }
   });
 })();
