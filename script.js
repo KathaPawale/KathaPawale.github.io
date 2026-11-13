@@ -126,6 +126,7 @@
     $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
     const f = btn.dataset.filter; let k = 0;
     $$('.card', track).forEach((c) => { const show = f === 'all' || c.dataset.cat === f; c.classList.toggle('hide', !show); c.classList.remove('pop'); if (show && !reduce) { void c.offsetWidth; c.style.setProperty('--k', Math.min(k++, 6)); c.classList.add('pop'); } });
+    $$('.group-label', track).forEach((g) => g.classList.toggle('hide', f !== 'all' && g.dataset.gl !== f));
     hsTotal = $$('.card:not(.hide)', track).length; $('[data-hs-total]').textContent = String(hsTotal).padStart(2, '0');
     track.parentElement.scrollLeft = 0; track.scrollLeft = 0;
     setupHS();
@@ -140,7 +141,42 @@
     hsDist = Math.max(0, track.scrollWidth - innerWidth);
     work.style.height = innerHeight + hsDist + 'px';
   };
+  /* ── build story: scroll position picks the step ── */
+  const build = $('[data-build]'), stage = $('[data-stage]'), bsteps = $$('[data-bs]');
+  const N = bsteps.length, layerAt = { 0: '.ly-notes', 2: '.ly-db', 3: '.ly-code', 4: '.ly-ai', 5: '.ly-test', 6: '.ly-deploy', 7: '.ly-run' };
+  const urls = ['notes · current process', 'figma · wireframes', 'supabase · schema', 'localhost:3000', 'localhost:3000/automations', 'localhost:3000 · test run', 'vercel.com · deploying…', 'your-product.vercel.app'];
+  const codeLines = [['c', '// app/api/invoices/route.ts\n'], ['k', 'export async function '], ['', 'POST(req) {\n'], ['', '  const doc = '], ['k', 'await '], ['', 'extract(req)\n'], ['', '  const check = '], ['k', 'await '], ['', 'rules(doc)\n'], ['', '  '], ['k', 'if '], ['', '(check.ok) '], ['k', 'await '], ['', 'db.insert(doc)\n'], ['', '  '], ['k', 'return '], ['', 'Response.json({ '], ['s', 'status: "saved"'], ['', ' })\n}']];
+  let bCur = -1, bTyping = 0, bDist = 0, bOn = false;
+  const typeCode = () => {
+    const pre = $('[data-code]', stage); clearInterval(bTyping); const full = codeLines.map(([c, t]) => `<span class="${c}">${t.replace(/</g, '&lt;')}</span>`);
+    if (reduce) { pre.innerHTML = full.join(''); return; }
+    let i = 0, ch = 0, html = '';
+    bTyping = setInterval(() => { const [c, t] = codeLines[i]; ch += 2; pre.innerHTML = html + `<span class="${c}">${t.slice(0, ch).replace(/</g, '&lt;')}</span>`; if (ch >= t.length) { html += full[i]; i++; ch = 0; if (i >= codeLines.length) clearInterval(bTyping); } }, 28);
+  };
+  const setBuild = (k) => {
+    if (k === bCur) return; bCur = k;
+    for (let i = 0; i < N; i++) stage.classList.toggle('s-' + i, i <= k);
+    Object.entries(layerAt).forEach(([i, sel]) => $(sel, stage).classList.toggle('on', Number(i) === k));
+    bsteps.forEach((li, i) => { li.classList.toggle('on', i === k); li.classList.toggle('done', i < k); });
+    const u = $('[data-bs-url]', stage); u.textContent = urls[k]; $('[data-bs-lock]', stage).textContent = k === 7 ? '🔒' : '⌕';
+    u.parentElement.classList.remove('flash'); void u.offsetWidth; u.parentElement.classList.add('flash');
+    $('[data-bs-num]', stage).textContent = String(k + 1).padStart(2, '0');
+    $$('[data-fill]', stage).forEach((b) => (b.textContent = k >= 3 ? b.dataset.fill : '—'));
+    if (k === 3) typeCode(); else clearInterval(bTyping);
+  };
+  const setupBuild = () => {
+    bOn = !reduce; build.classList.toggle('st-on', bOn);
+    if (!bOn) { build.style.height = ''; bsteps.forEach((li) => li.classList.add('on')); setBuild(N - 1); bsteps.forEach((li) => li.classList.add('on')); return; }
+    const per = innerWidth < 860 ? 0.55 : 0.6; bDist = Math.round(N * innerHeight * per);
+    build.style.height = innerHeight + bDist + 'px';
+  };
+  const buildTick = () => { if (!bOn) return; const p = clamp(-build.getBoundingClientRect().top / bDist, 0, 0.9999); setBuild(Math.floor(p * N)); };
+  bsteps.forEach((li, i) => li.addEventListener('click', () => { if (bOn) scrollTo({ top: build.offsetTop + ((i + 0.5) / N) * bDist, behavior: 'smooth' }); }));
+  setupBuild(); setBuild(reduce ? N - 1 : 0);
+  addEventListener('resize', setupBuild);
+
   const onScroll = () => {
+    buildTick();
     const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
     top.classList.toggle('scrolled', y > 30);
