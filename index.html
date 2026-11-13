@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Katha Pawale · AI Automation Developer</title>
+  <title>Katha Pawale · AI Automation &amp; Full-Stack Developer</title>
   <meta name="description" content="Katha Pawale builds AI agents, automations and full-stack AI tools for finance, HR and operations teams, with a person approving what matters. Vadodara, India." />
   <meta name="theme-color" content="#070b1f" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -21,15 +21,31 @@
 <body>
   <a class="skip" href="#work">Skip to work</a>
 
-  <!-- Intro loader -->
-  <div class="loader" aria-hidden="true" data-loader>
-    <div class="ld-inner">
-      <img class="ld-dot" src="assets/dot.svg" alt="" width="84" height="84" />
-      <p class="ld-line"><span data-ld-text>booting portfolio</span><i class="ld-caret"></i></p>
-      <div class="ld-bar"><i data-ld-bar></i></div>
-      <p class="ld-pct"><span data-ld-pct>0</span>%</p>
+  <!-- Game-style intro -->
+  <div class="intro" data-loader role="dialog" aria-label="Intro">
+    <canvas class="in-fx" data-in-fx aria-hidden="true"></canvas>
+    <div class="in-grid" aria-hidden="true"></div>
+    <div class="in-scan" aria-hidden="true"></div>
+    <div class="in-hud" aria-hidden="true"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i><span class="hl">SYS://KATHA.PORTFOLIO</span><span class="hr">LVL 01 · AUTOMATION</span></div>
+    <div class="in-core">
+      <div class="in-emblem" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="ing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#6fe3ff"/></linearGradient></defs>
+          <polygon class="hx1" points="60,4 108,32 108,88 60,116 12,88 12,32"/><polygon class="hx2" points="60,16 98,38 98,82 60,104 22,82 22,38"/></svg>
+        <img src="assets/dot.svg" alt="" width="84" height="84" />
+        <span class="in-wave"></span><span class="in-wave w2"></span>
+      </div>
+      <h1 class="in-name" data-in-name>KATHA PAWALE</h1>
+      <p class="in-sub"><span data-in-sub></span><i class="in-caret"></i></p>
+      <div class="in-load">
+        <div class="in-bar"><i data-ld-bar></i></div>
+        <div class="in-meta"><span data-ld-text>POWERING UP</span><span><b data-ld-pct>0</b>%</span></div>
+        <p class="in-tip" data-in-tip>TIP: every automation has an approval gate.</p>
+      </div>
+      <button type="button" class="in-start" data-in-start>PRESS START</button>
+      <p class="in-hint">click · tap · or press Enter</p>
     </div>
-    <div class="ld-curtain c1"></div><div class="ld-curtain c2"></div>
+    <button type="button" class="in-skip" data-in-skip>Skip intro ⏭</button>
+    <div class="in-flash" aria-hidden="true"></div>
   </div>
 
   <div class="progress" aria-hidden="true"><i data-progress></i></div>
@@ -98,7 +114,7 @@
     <!-- MARQUEE -->
     <div class="marquee" aria-label="Tools I work with">
       <div class="track" data-marquee>
-        <span>Claude</span><b>✦</b><span>GPT</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>Next.js</span><b>✦</b><span>Node.js</span><b>✦</b><span>Python</span><b>✦</b><span>Supabase</span><b>✦</b><span>Firebase</span><b>✦</b><span>Astro</span><b>✦</b><span>Zapier</span><b>✦</b><span>Make</span><b>✦</b><span>n8n</span><b>✦</b><span>Vercel</span><b>✦</b><span>Railway</span><b>✦</b><span>Replit</span><b>✦</b><span>Hostinger</span><b>✦</b>
+        <span>Claude</span><b>✦</b><span>GPT</span><b>✦</b><span>TypeScript</span><b>✦</b><span>React</span><b>✦</b><span>Next.js</span><b>✦</b><span>Node.js</span><b>✦</b><span>Python</span><b>✦</b><span>Supabase</span><b>✦</b><span>Firebase</span><b>✦</b><span>Astro</span><b>✦</b><span>Zapier</span><b>✦</b><span>Make</span><b>✦</b><span>n8n</span><b>✦</b><span>Tailwind</span><b>✦</b><span>Express</span><b>✦</b><span>MongoDB</span><b>✦</b><span>MySQL</span><b>✦</b><span>PHP</span><b>✦</b><span>Laravel</span><b>✦</b><span>Flask</span><b>✦</b><span>Vercel</span><b>✦</b><span>Railway</span><b>✦</b><span>Replit</span><b>✦</b><span>Hostinger</span><b>✦</b>
       </div>
     </div>
 
@@ -289,13 +305,13 @@
             <ul><li>Website</li><li>SaaS marketing</li><li>Responsive</li></ul>
             <div class="card-links"><a class="card-link" href="https://dtaxo.com" target="_blank" rel="noopener">Live site ↗</a></div>
           </article>
-          <article class="card" data-cat="live" style="--h:220">
-            <div class="card-media" data-video="assets/projects/dot-website.mp4"><img src="assets/projects/dot-website.jpg" alt="The ZIU AI website with Dot, scrolling from the hero down" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The ZIU AI website with Dot, scrolling from the hero down"><i>▶</i>Watch intro</button></div>
-            <div class="card-top"><span class="tag live">Live</span><span class="cat">Website + assistant</span></div>
-            <h3>Dot and the ZIU AI website</h3>
-            <p>Animated site with Dot, a voice and document chatbot.</p>
-            <ul><li>Astro</li><li>TypeScript</li><li>Claude API</li></ul>
-            <div class="card-links"><a class="card-link" href="https://ziu-dot-website.vercel.app" target="_blank" rel="noopener">Live site ↗</a></div>
+          <article class="card" data-cat="oss" style="--h:190">
+            <div class="card-art" aria-hidden="true"><span>☰</span></div>
+            <div class="card-top"><span class="tag">Open source</span><span class="cat">★ Resume project</span></div>
+            <h3>TaskFlow</h3>
+            <p>Kanban tasks with Google OAuth and email alerts. Front end on Vercel, back end on Railway.</p>
+            <ul><li>React</li><li>Node.js</li><li>Google OAuth</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/taskflow" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
           <article class="card" data-cat="live" style="--h:250">
             <div class="card-media" data-video="assets/projects/impactful-pitch.mp4"><img src="assets/projects/impactful-pitch.jpg" alt="The Impactful Pitch website, scrolling through its sections" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The Impactful Pitch website, scrolling through its sections"><i>▶</i>Watch intro</button></div>
@@ -305,6 +321,30 @@
             <ul><li>TypeScript</li><li>Responsive</li><li>Vercel</li></ul>
             <div class="card-links"><a class="card-link" href="https://influencer-tracking-system.vercel.app" target="_blank" rel="noopener">Live site ↗</a><a class="card-link" href="https://github.com/KathaPawale/Influencer-Tracking-System" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
+          <article class="card" data-cat="live" style="--h:220">
+            <div class="card-media" data-video="assets/projects/dot-website.mp4"><img src="assets/projects/dot-website.jpg" alt="The ZIU AI website with Dot, scrolling from the hero down" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The ZIU AI website with Dot, scrolling from the hero down"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag live">Live</span><span class="cat">Website + assistant</span></div>
+            <h3>Dot and the ZIU AI website</h3>
+            <p>Animated site with Dot, a voice and document chatbot.</p>
+            <ul><li>Astro</li><li>TypeScript</li><li>Claude API</li></ul>
+            <div class="card-links"><a class="card-link" href="https://ziu-dot-website.vercel.app" target="_blank" rel="noopener">Live site ↗</a></div>
+          </article>
+          <article class="card" data-cat="oss" style="--h:30">
+            <div class="card-art" aria-hidden="true"><span>⚿</span></div>
+            <div class="card-top"><span class="tag">Open source</span><span class="cat">★ Resume project</span></div>
+            <h3>react-auth-app</h3>
+            <p>Firebase Google sign-in, protected routes and 24-hour sessions, on Vercel.</p>
+            <ul><li>React</li><li>Firebase</li><li>Tailwind</li></ul>
+            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/react-auth-app" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
+          <article class="card" data-cat="live" style="--h:140">
+            <div class="card-media" data-video="assets/projects/gst-calculator.mp4"><img src="assets/projects/gst-calculator.jpg" alt="GST calculator: calculating 18% GST and building an invoice" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: GST calculator: calculating 18% GST and building an invoice"><i>▶</i>Watch intro</button></div>
+            <div class="card-top"><span class="tag live">Live</span><span class="cat">★ Resume project</span></div>
+            <h3>GST calculator</h3>
+            <p>Instant GST across tax slabs, in one file, deployed on Vercel.</p>
+            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            <div class="card-links"><a class="card-link" href="https://gst-calculator-alpha-three.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/KathaPawale/-gst-calculator" target="_blank" rel="noopener">Repository ↗</a></div>
+          </article>
           <article class="card" data-cat="live" style="--h:215">
             <div class="card-media" data-video="assets/projects/management-report.mp4"><img src="assets/projects/management-report.jpg" alt="Unison Direct management report: uploads, data, statements and report preview" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: Unison Direct management report: uploads, data, statements and report preview"><i>▶</i>Watch intro</button></div>
             <div class="card-top"><span class="tag internal">In use internally</span><span class="cat">Internal tool</span></div>
@@ -312,14 +352,6 @@
             <p>Turns a workbook into the monthly management report. Used internally.</p>
             <ul><li>JavaScript</li><li>xlsx</li><li>jsPDF</li><li>Groq AI</li></ul>
             <div class="card-links"><a class="card-link" href="https://unison-direct-management-report.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/ziuai/unison-direct-management-report" target="_blank" rel="noopener">Repository ↗</a></div>
-          </article>
-          <article class="card" data-cat="live" style="--h:140">
-            <div class="card-media" data-video="assets/projects/gst-calculator.mp4"><img src="assets/projects/gst-calculator.jpg" alt="GST calculator: calculating 18% GST and building an invoice" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: GST calculator: calculating 18% GST and building an invoice"><i>▶</i>Watch intro</button></div>
-            <div class="card-top"><span class="tag live">Live</span><span class="cat">Tool</span></div>
-            <h3>GST calculator</h3>
-            <p>GST maths and printable invoices, in the browser.</p>
-            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-            <div class="card-links"><a class="card-link" href="https://gst-calculator-alpha-three.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/KathaPawale/-gst-calculator" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
           <article class="card" data-cat="soon" style="--h:280">
             <div class="card-media" data-video="assets/projects/candidatemine.mp4"><img src="assets/projects/candidatemine.jpg" alt="CandidateMine: building a candidate search" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: CandidateMine: building a candidate search"><i>▶</i>Watch intro</button></div>
@@ -393,22 +425,6 @@
             <ul><li>React</li><li>TypeScript</li><li>Excel export</li></ul>
             <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/Impactful-operations" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
-          <article class="card" data-cat="oss" style="--h:190">
-            <div class="card-art" aria-hidden="true"><span>☰</span></div>
-            <div class="card-top"><span class="tag">Open source</span><span class="cat">Full-stack app</span></div>
-            <h3>TaskFlow</h3>
-            <p>Kanban tasks with Google sign-in and Gmail alerts.</p>
-            <ul><li>React</li><li>Node.js</li><li>Google OAuth</li></ul>
-            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/taskflow" target="_blank" rel="noopener">Repository ↗</a></div>
-          </article>
-          <article class="card" data-cat="oss" style="--h:30">
-            <div class="card-art" aria-hidden="true"><span>⚿</span></div>
-            <div class="card-top"><span class="tag">Open source</span><span class="cat">Auth sample</span></div>
-            <h3>react-auth-app</h3>
-            <p>Google sign-in with a protected dashboard.</p>
-            <ul><li>React</li><li>Firebase</li><li>Tailwind</li></ul>
-            <div class="card-links"><a class="card-link" href="https://github.com/KathaPawale/react-auth-app" target="_blank" rel="noopener">Repository ↗</a></div>
-          </article>
         </div>
         <div class="wrap more-row"><button type="button" class="more-btn" data-more aria-expanded="false"><span>Show all</span><i>↓</i></button></div>
         <div class="wrap more-repos reveal">
@@ -431,71 +447,95 @@
           </article>
           <article class="tl-item reveal side-r">
             <span class="tl-node"></span>
-            <div class="tl-card"><time>Jan – Mar 2026</time><h3>Intern</h3><p class="org">Impactful Pitch</p></div>
+            <div class="tl-card"><time>Jan – Mar 2026</time><h3>Frontend Developer Intern</h3><p class="org">Impactful Pitch</p><p>Built 2 company websites and live features with React, Next.js and Tailwind, plus Node.js, Express, MongoDB and Supabase APIs.</p></div>
           </article>
           <article class="tl-item reveal side-l edu">
             <span class="tl-node"></span>
-            <div class="tl-card"><time>2023 – 2026</time><h3>B.Tech, Computer Engineering</h3><p class="org">BVM (Birla Vishvakarma Mahavidyalaya)</p><p>CSI Team Head. Vadodara Hackathon 2.0 &amp; Tech Expo, 2nd runner-up. SSIP 2.0.</p></div>
+            <div class="tl-card"><time>2023 – 2026</time><h3>B.Tech, Computer Engineering</h3><p class="org">Birla Vishvakarma Mahavidyalaya, Anand</p><p>CSI Team Head · SSIP 2.0 team member</p></div>
           </article>
           <article class="tl-item reveal side-r">
             <span class="tl-node"></span>
-            <div class="tl-card"><time>Dec 2023 – Jan 2024</time><h3>Intern</h3><p class="org">Code Phonix</p></div>
+            <div class="tl-card"><time>Dec 2023 – Jan 2024</time><h3>Frontend Developer Intern</h3><p class="org">Code Phonix</p><p>Built a portfolio resume and a responsive login form in HTML, CSS and React.</p></div>
           </article>
           <article class="tl-item reveal side-l">
             <span class="tl-node"></span>
-            <div class="tl-card"><time>Apr – May 2022</time><h3>Intern</h3><p class="org">Arth Technology</p></div>
+            <div class="tl-card"><time>Apr – May 2022</time><h3>Python Developer Intern</h3><p class="org">Arth Technology</p><p>Found, connected and analysed datasets with Python and PyCharm.</p></div>
           </article>
           <article class="tl-item reveal side-r edu">
             <span class="tl-node"></span>
-            <div class="tl-card"><time>2020 – 2023</time><h3>Diploma, Information Technology</h3><p class="org">Parul University</p></div>
+            <div class="tl-card"><time>2020 – 2023</time><h3>Diploma, Information Technology</h3><p class="org">Parul University, Vadodara</p></div>
           </article>
         </div>
 
         <div class="awards">
-          <div class="award reveal"><span class="trophy" aria-hidden="true">🏆</span><h3>2nd runner-up</h3><p>Vadodara Hackathon 2.0 &amp; Tech Expo</p></div>
-          <div class="award reveal" style="--d:.1s"><span class="trophy" aria-hidden="true">🧭</span><h3>Team Head</h3><p>CSI (Computer Society of India) student chapter</p></div>
-          <div class="award reveal" style="--d:.2s"><span class="trophy" aria-hidden="true">🚀</span><h3>SSIP 2.0</h3><p>Student Startup and Innovation Policy, Gujarat</p></div>
+          <div class="award reveal"><span class="trophy" aria-hidden="true">🏆</span><h3>2nd Runner-up</h3><p>Vadodara Hackathon 2.0</p></div>
+          <div class="award reveal" style="--d:.08s"><span class="trophy" aria-hidden="true">🥈</span><h3>2nd Runner-up</h3><p>Tech Expo</p></div>
+          <div class="award reveal" style="--d:.16s"><span class="trophy" aria-hidden="true">🧭</span><h3>CSI Team Head</h3><p>BVM · Oct 2023 – now</p></div>
+          <div class="award reveal" style="--d:.24s"><span class="trophy" aria-hidden="true">🚀</span><h3>SSIP 2.0</h3><p>Team member · Sep 2024 – now</p></div>
         </div>
       </div>
     </section>
 
     <!-- STACK -->
     <section id="stack" class="section light">
-      <div class="wrap stack">
-        <div>
-          <p class="kicker reveal" data-scramble>Stack</p>
-          <h2 class="reveal" data-words>What I reach for.</h2>
-          <p class="sub reveal">Hover a group to light up its tools in the constellation.</p>
-          <div class="stack-groups">
-            <button class="sg reveal" data-group="ai"><b>Models and AI</b><span>Claude · GPT · grounding · confidence checks · agent design</span></button>
-            <button class="sg reveal" style="--d:.05s" data-group="auto"><b>Automation</b><span>Zapier · Make · n8n · custom pipelines · approval gates</span></button>
-            <button class="sg reveal" style="--d:.1s" data-group="app"><b>Applications</b><span>React · Next.js · Node.js · TypeScript · Python · Astro</span></button>
-            <button class="sg reveal" style="--d:.2s" data-group="host"><b>Hosting</b><span>Vercel · Railway · Replit · Hostinger · domains and HTTPS</span></button>
-            <button class="sg reveal" style="--d:.15s" data-group="data"><b>Data and documents</b><span>Supabase · Firebase · Excel · PDF · accounting and CRM APIs</span></button>
-          </div>
+      <div class="wrap">
+        <div class="head split">
+          <div><p class="kicker reveal" data-scramble>Stack</p><h2 class="reveal" data-words>My skill inventory.</h2></div>
+          <p class="sub reveal">39 skills in 6 classes. Pick one.</p>
         </div>
-        <div class="constellation reveal" style="--d:.1s" data-constellation aria-hidden="true">
-          <svg class="con-lines" data-con-lines></svg>
-          <img class="con-core" src="assets/dot.svg" alt="" width="84" height="84" />
-          <span data-g="ai" style="--x:20%;--y:16%">Claude</span>
-          <span data-g="ai" style="--x:46%;--y:8%">GPT</span>
-          <span data-g="ai" style="--x:10%;--y:40%">Prompts</span>
-          <span data-g="auto" style="--x:78%;--y:14%">n8n</span>
-          <span data-g="auto" style="--x:90%;--y:38%">Zapier</span>
-          <span data-g="auto" style="--x:70%;--y:30%">Make</span>
-          <span data-g="app" style="--x:14%;--y:72%">React</span>
-          <span data-g="app" style="--x:32%;--y:88%">Next.js</span>
-          <span data-g="app" style="--x:13%;--y:56%">TypeScript</span>
-          <span data-g="app" style="--x:52%;--y:92%">Node.js</span>
-          <span data-g="app" style="--x:28%;--y:28%">Python</span>
-          <span data-g="data" style="--x:76%;--y:84%">Supabase</span>
-          <span data-g="data" style="--x:90%;--y:64%">Firebase</span>
-          <span data-g="data" style="--x:66%;--y:70%">Excel</span>
-          <span data-g="data" style="--x:88%;--y:88%">PDF</span>
-          <span data-g="host" style="--x:74%;--y:48%">Vercel</span>
-          <span data-g="host" style="--x:27%;--y:46%">Railway</span>
-          <span data-g="host" style="--x:40%;--y:74%">Replit</span>
-          <span data-g="host" style="--x:60%;--y:21%">Hostinger</span>
+        <div class="inv reveal" data-inv style="--max:9">
+          <div class="inv-tabs" role="tablist" aria-label="Skill classes">
+              <button type="button" role="tab" class="inv-tab" data-inv-tab="ai" data-title="AI &amp; Automation" data-n="8" aria-selected="true"><i>✦</i><span>AI &amp; Automation</span><b>8</b></button>
+              <button type="button" role="tab" class="inv-tab" data-inv-tab="lang" data-title="Languages" data-n="6" aria-selected="false"><i>{}</i><span>Languages</span><b>6</b></button>
+              <button type="button" role="tab" class="inv-tab" data-inv-tab="fw" data-title="Frameworks" data-n="9" aria-selected="false"><i>⚛</i><span>Frameworks</span><b>9</b></button>
+              <button type="button" role="tab" class="inv-tab" data-inv-tab="db" data-title="Databases" data-n="4" aria-selected="false"><i>⛁</i><span>Databases</span><b>4</b></button>
+              <button type="button" role="tab" class="inv-tab" data-inv-tab="tools" data-title="Tools &amp; APIs" data-n="8" aria-selected="false"><i>⚙</i><span>Tools &amp; APIs</span><b>8</b></button>
+              <button type="button" role="tab" class="inv-tab" data-inv-tab="host" data-title="Hosting" data-n="4" aria-selected="false"><i>⇪</i><span>Hosting</span><b>4</b></button>
+          </div>
+          <div class="inv-panel" role="tabpanel">
+            <div class="inv-head"><img src="assets/dot.svg" alt="" width="44" height="44" /><div><b data-inv-title>AI &amp; Automation</b><span><span data-inv-n>8</span> skills unlocked</span></div><div class="inv-xp" aria-hidden="true"><i data-inv-xp></i></div></div>
+            <ul class="inv-grid" data-inv-grid>
+              <li data-g="ai" style="--h:265"><i>Cl</i><span>Claude</span></li>
+              <li data-g="ai" style="--h:265"><i>AI</i><span>GPT</span></li>
+              <li data-g="ai" style="--h:265"><i>Gq</i><span>Groq</span></li>
+              <li data-g="ai" style="--h:265"><i>n8</i><span>n8n</span></li>
+              <li data-g="ai" style="--h:265"><i>Za</i><span>Zapier</span></li>
+              <li data-g="ai" style="--h:265"><i>Mk</i><span>Make</span></li>
+              <li data-g="ai" style="--h:265"><i>Ag</i><span>AI agents</span></li>
+              <li data-g="ai" style="--h:265"><i>Pr</i><span>Prompt design</span></li>
+              <li data-g="lang" style="--h:220"><i>JS</i><span>JavaScript</span></li>
+              <li data-g="lang" style="--h:220"><i>TS</i><span>TypeScript</span></li>
+              <li data-g="lang" style="--h:220"><i>Py</i><span>Python</span></li>
+              <li data-g="lang" style="--h:220"><i>PHP</i><span>PHP</span></li>
+              <li data-g="lang" style="--h:220"><i>H5</i><span>HTML5</span></li>
+              <li data-g="lang" style="--h:220"><i>C3</i><span>CSS3</span></li>
+              <li data-g="fw" style="--h:195"><i>Re</i><span>React.js</span></li>
+              <li data-g="fw" style="--h:195"><i>Nx</i><span>Next.js</span></li>
+              <li data-g="fw" style="--h:195"><i>No</i><span>Node.js</span></li>
+              <li data-g="fw" style="--h:195"><i>Ex</i><span>Express.js</span></li>
+              <li data-g="fw" style="--h:195"><i>Tw</i><span>Tailwind CSS</span></li>
+              <li data-g="fw" style="--h:195"><i>sh</i><span>ShadCN UI</span></li>
+              <li data-g="fw" style="--h:195"><i>Fl</i><span>Flask</span></li>
+              <li data-g="fw" style="--h:195"><i>La</i><span>Laravel</span></li>
+              <li data-g="fw" style="--h:195"><i>As</i><span>Astro</span></li>
+              <li data-g="db" style="--h:160"><i>Sb</i><span>Supabase · PostgreSQL</span></li>
+              <li data-g="db" style="--h:160"><i>Mg</i><span>MongoDB</span></li>
+              <li data-g="db" style="--h:160"><i>My</i><span>MySQL</span></li>
+              <li data-g="db" style="--h:160"><i>Fb</i><span>Firebase</span></li>
+              <li data-g="tools" style="--h:290"><i>Gt</i><span>Git</span></li>
+              <li data-g="tools" style="--h:290"><i>GH</i><span>GitHub</span></li>
+              <li data-g="tools" style="--h:290"><i>API</i><span>REST APIs</span></li>
+              <li data-g="tools" style="--h:290"><i>JWT</i><span>JWT auth</span></li>
+              <li data-g="tools" style="--h:290"><i>OA</i><span>Google OAuth 2.0</span></li>
+              <li data-g="tools" style="--h:290"><i>SM</i><span>Gmail SMTP</span></li>
+              <li data-g="tools" style="--h:290"><i>WP</i><span>WordPress</span></li>
+              <li data-g="tools" style="--h:290"><i>WB</i><span>WPBakery</span></li>
+              <li data-g="host" style="--h:140"><i>▲</i><span>Vercel</span></li>
+              <li data-g="host" style="--h:140"><i>Rw</i><span>Railway</span></li>
+              <li data-g="host" style="--h:140"><i>Rp</i><span>Replit</span></li>
+              <li data-g="host" style="--h:140"><i>Hs</i><span>Hostinger</span></li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>

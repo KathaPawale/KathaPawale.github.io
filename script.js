@@ -46,25 +46,65 @@
   const imgs = $$('img');
   imgs.forEach((im) => { const done = () => im.classList.add('ld'); if (im.complete && im.naturalWidth) done(); else { im.addEventListener('load', done, { once: true }); im.addEventListener('error', done, { once: true }); } });
 
-  /* ── loader: progress follows real image + font loading ── */
+  /* ── game-style intro: emblem → burst → name slam → power-up bar → PRESS START → warp ── */
   const loader = $('[data-loader]');
   const start = () => { document.body.classList.remove('loading'); document.body.classList.add('ready'); lenis?.start(); startCounters(); startTerm(); };
   if (reduce || sessionStorage.getItem('kp-seen')) { loader.classList.add('gone'); start(); }
   else {
     document.body.classList.add('loading'); lenis?.stop();
-    const bar = $('[data-ld-bar]'), pct = $('[data-ld-pct]'), txt = $('[data-ld-text]');
-    const msgs = ['booting portfolio', 'loading fonts', 'loading projects', 'connecting the automations', 'ready'];
-    let fontsOk = false; (document.fonts?.ready || Promise.resolve()).then(() => (fontsOk = true));
-    const t0 = performance.now(); let shown = 0;
-    const tick = (t) => {
-      const loaded = imgs.filter((im) => im.complete).length, real = (loaded + (fontsOk ? 1 : 0)) / (imgs.length + 1);
-      const el = t - t0, target = el > 5000 ? 1 : Math.min(real, el / 1200);
-      shown += (target - shown) * 0.12; if (target >= 1 && shown > 0.995) shown = 1;
-      bar.style.width = shown * 100 + '%'; pct.textContent = Math.round(shown * 100); txt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(shown * (msgs.length - 1)))];
-      if (shown < 1) requestAnimationFrame(tick);
-      else setTimeout(() => { loader.classList.add('done'); start(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} setTimeout(() => loader.classList.add('gone'), 1000); }, 200);
+    const bar = $('[data-ld-bar]'), pct = $('[data-ld-pct]'), txt = $('[data-ld-text]'), tip = $('[data-in-tip]'), sub = $('[data-in-sub]');
+    const name = $('[data-in-name]'); const label = name.textContent; name.setAttribute('aria-label', label); name.textContent = '';
+    [...label].forEach((ch, i) => { const s = document.createElement('span'); s.className = 'l'; s.textContent = ch === ' ' ? ' ' : ch; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); name.appendChild(s); });
+    const phase = (p) => loader.classList.add(p);
+    // canvas: drifting stars, a particle burst, then a warp on exit
+    const cv = $('[data-in-fx]'), cx = cv.getContext('2d'); let W = 0, H = 0, warp = 0, alive = true; const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const size = () => { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    size(); addEventListener('resize', size);
+    const stars = Array.from({ length: 160 }, () => ({ x: (Math.random() - 0.5) * 2, y: (Math.random() - 0.5) * 2, z: Math.random() }));
+    let sparks = [];
+    const burst = () => { for (let i = 0; i < 90; i++) { const a = Math.random() * 6.283, v = 2 + Math.random() * 7; sparks.push({ x: W / 2, y: H * 0.36, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: Math.random() < 0.5 ? '111,227,255' : Math.random() < 0.5 ? '124,58,237' : '59,130,246' }); } };
+    const draw = () => {
+      if (!alive) return; cx.fillStyle = `rgba(3,4,13,${warp ? 0.25 : 0.35})`; cx.fillRect(0, 0, W, H);
+      const sp = 0.0025 + warp * 0.06;
+      for (const s of stars) {
+        const px = W / 2 + (s.x / s.z) * W * 0.35, py = H / 2 + (s.y / s.z) * H * 0.35; s.z -= sp; if (s.z <= 0.02) { s.z = 1; s.x = (Math.random() - 0.5) * 2; s.y = (Math.random() - 0.5) * 2; continue; }
+        const nx = W / 2 + (s.x / s.z) * W * 0.35, ny = H / 2 + (s.y / s.z) * H * 0.35, a = Math.min(1, (1 - s.z) * 1.4);
+        cx.strokeStyle = `rgba(165,180,252,${a})`; cx.lineWidth = warp ? 2 : 1.2; cx.beginPath(); cx.moveTo(px, py); cx.lineTo(nx + (nx - px) * warp * 4, ny + (ny - py) * warp * 4); cx.stroke();
+      }
+      sparks = sparks.filter((p) => { p.x += p.vx; p.y += p.vy; p.vx *= 0.96; p.vy *= 0.96; p.l -= 0.018; cx.fillStyle = `rgba(${p.c},${p.l})`; cx.fillRect(p.x, p.y, 3, 3); return p.l > 0; });
+      requestAnimationFrame(draw);
     };
-    requestAnimationFrame(tick);
+    draw();
+    // real loading progress drives the power-up bar
+    let fontsOk = false; (document.fonts?.ready || Promise.resolve()).then(() => (fontsOk = true));
+    const tips = ['TIP: every automation has an approval gate.', 'TIP: hover a project to watch it run.', 'TIP: the Process section builds a product in 8 steps.', 'TIP: press Enter to start.'];
+    const msgs = ['POWERING UP', 'LOADING SKILLS', 'LOADING PROJECTS', 'CONNECTING AGENTS', 'READY'];
+    let shown = 0, t0 = 0, ready = false, done = false, ti = 0, tipTimer = 0, autoT = 0;
+    const tick = (t) => {
+      if (!t0) t0 = t; const loaded = imgs.filter((im) => im.complete).length, real = (loaded + (fontsOk ? 1 : 0)) / (imgs.length + 1);
+      const el = t - t0, target = el > 4500 ? 1 : Math.min(real, el / 1100);
+      shown += (target - shown) * 0.14; if (target >= 1 && shown > 0.995) shown = 1;
+      bar.style.width = shown * 100 + '%'; pct.textContent = Math.round(shown * 100); txt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(shown * (msgs.length - 1)))];
+      if (shown < 1) requestAnimationFrame(tick); else setTimeout(onReady, 250);
+    };
+    const typeSub = (text) => { let i = 0; const go = () => { sub.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(go, 32); }; go(); };
+    const onReady = () => { if (ready) return; ready = true; clearInterval(tipTimer); phase('p5'); autoT = setTimeout(exit, 1200); };
+    const exit = (fast) => {
+      if (done) return; done = true; clearTimeout(autoT); clearInterval(tipTimer); warp = fast ? 1 : 0.2;
+      const ramp = () => { if (warp < 1) { warp = Math.min(1, warp + 0.06); requestAnimationFrame(ramp); } }; ramp();
+      setTimeout(() => { phase('go'); document.body.classList.add('intro-enter'); start(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} }, fast ? 60 : 420);
+      setTimeout(() => { alive = false; loader.classList.add('gone'); document.body.classList.remove('intro-enter'); removeEventListener('keydown', onKey); }, fast ? 900 : 1400);
+    };
+    const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ready ? exit() : exit(true); } if (e.key === 'Escape') exit(true); };
+    addEventListener('keydown', onKey);
+    $('[data-in-start]').addEventListener('click', () => exit());
+    $('[data-in-skip]').addEventListener('click', () => exit(true));
+    loader.addEventListener('click', (e) => { if (ready && !e.target.closest('button')) exit(); });
+    // timeline
+    setTimeout(() => phase('p1'), 60);
+    setTimeout(() => { phase('p2'); burst(); loader.classList.add('shake'); setTimeout(() => loader.classList.remove('shake'), 460); }, 800);
+    setTimeout(() => { phase('p3'); typeSub('AI AUTOMATION · AGENTS · FULL-STACK'); }, 1000);
+    setTimeout(() => { phase('p4'); requestAnimationFrame(tick); tipTimer = setInterval(() => { ti = (ti + 1) % tips.length; tip.textContent = tips[ti]; tip.classList.remove('swap'); void tip.offsetWidth; tip.classList.add('swap'); }, 1300); }, 1700);
   }
 
   /* ── reveal + scramble ── */
@@ -368,6 +408,23 @@
   // preload every intro video in the background once the page has loaded, so hover previews start instantly
   const preloadVideos = () => { let i = 0; const nextV = () => { const m = medias[i++]; if (!m) return; const v = ensureVideo(m); let fired = false; const go = () => { if (!fired) { fired = true; nextV(); } }; v.preload = 'auto'; v.addEventListener('canplaythrough', go, { once: true }); v.addEventListener('error', go, { once: true }); v.load(); setTimeout(go, 4000); }; nextV(); };
   if (document.readyState === 'complete') setTimeout(preloadVideos, 800); else addEventListener('load', () => setTimeout(preloadVideos, 800));
+
+  /* ── skill inventory: tabs, tiles pop in, XP bar; auto-cycles until the visitor picks a class ── */
+  const inv = $('[data-inv]');
+  if (inv) {
+    const tabsI = $$('[data-inv-tab]', inv), tiles = $$('[data-inv-grid] li', inv), xp = $('[data-inv-xp]', inv), mx = Number(getComputedStyle(inv).getPropertyValue('--max')) || 9;
+    let cur = -1, autoI = 0, touched = false;
+    const show = (i) => {
+      if (i === cur) return; cur = i; const t = tabsI[i], g = t.dataset.invTab; let k = 0;
+      tabsI.forEach((b) => b.setAttribute('aria-selected', String(b === t)));
+      tiles.forEach((li) => { const on = li.dataset.g === g; li.classList.toggle('off', !on); li.classList.remove('pop'); if (on && !reduce) { void li.offsetWidth; li.style.setProperty('--k', k++); li.classList.add('pop'); } });
+      $('[data-inv-title]', inv).textContent = t.dataset.title; $('[data-inv-n]', inv).textContent = t.dataset.n;
+      xp.style.width = (Number(t.dataset.n) / mx) * 100 + '%';
+    };
+    tabsI.forEach((b, i) => { b.addEventListener('click', () => { touched = true; clearInterval(autoI); show(i); }); b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); tabsI[(i + 1) % tabsI.length].focus(); tabsI[(i + 1) % tabsI.length].click(); } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const j = (i - 1 + tabsI.length) % tabsI.length; tabsI[j].focus(); tabsI[j].click(); } }); });
+    show(0);
+    if (!reduce) onVisible(inv, () => { if (!touched && !autoI) autoI = setInterval(() => show((cur + 1) % tabsI.length), 2400); }, () => { clearInterval(autoI); autoI = 0; }, 0.35);
+  }
 
   /* ── copy email ── */
   $('[data-wa]')?.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); window.open('https://wa.me/' + e.currentTarget.dataset.wa, '_blank', 'noopener'); });
