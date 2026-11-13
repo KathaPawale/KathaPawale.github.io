@@ -82,7 +82,7 @@
     let shown = 0, t0 = 0, ready = false, done = false, ti = 0, tipTimer = 0, autoT = 0;
     const tick = (t) => {
       if (!t0) t0 = t; const loaded = imgs.filter((im) => im.complete).length, real = (loaded + (fontsOk ? 1 : 0)) / (imgs.length + 1);
-      const el = t - t0, target = el > 4500 ? 1 : Math.min(real, el / 1100);
+      const el = t - t0, target = el > 2000 ? 1 : Math.min(Math.max(real, el / 2000), el / 1000);
       shown += (target - shown) * 0.14; if (target >= 1 && shown > 0.995) shown = 1;
       bar.style.width = shown * 100 + '%'; pct.textContent = Math.round(shown * 100); txt.textContent = msgs[Math.min(msgs.length - 1, Math.floor(shown * (msgs.length - 1)))];
       if (shown < 1) requestAnimationFrame(tick); else setTimeout(onReady, 250);
