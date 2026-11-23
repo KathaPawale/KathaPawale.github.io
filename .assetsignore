@@ -1,0 +1,11 @@
+.git
+.github
+.vercel
+.wrangler
+node_modules
+wrangler.jsonc
+.assetsignore
+.vercelignore
+.env*
+*.md
+.DS_Store
