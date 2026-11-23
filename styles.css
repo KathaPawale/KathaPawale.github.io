@@ -838,3 +838,5 @@ body.loading { overflow: hidden; }
   .st-move { animation: none; flex-wrap: wrap; width: auto; }
   .st-track { mask-image: none; -webkit-mask-image: none; }
 }
+.card-private { color: var(--text-2); cursor: default; }
+.card-private:hover { background-size: 0 2px; }
