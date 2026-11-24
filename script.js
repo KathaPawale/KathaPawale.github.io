@@ -92,8 +92,11 @@
     const exit = (fast) => {
       if (done) return; done = true; clearTimeout(autoT); clearInterval(tipTimer); warp = fast ? 1 : 0.2;
       const ramp = () => { if (warp < 1) { warp = Math.min(1, warp + 0.06); requestAnimationFrame(ramp); } }; ramp();
-      setTimeout(() => { phase('go'); document.body.classList.add('intro-enter'); start(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} }, fast ? 60 : 420);
-      setTimeout(() => { alive = false; loader.classList.add('gone'); document.body.classList.remove('intro-enter'); removeEventListener('keydown', onKey); }, fast ? 900 : 1400);
+      // battle-royale lobby (game.js) takes over after PRESS START; Skip goes straight in
+      const lobby = !fast && window.kpLobby;
+      const enter = () => { document.body.classList.add('intro-enter'); start(); setTimeout(() => document.body.classList.remove('intro-enter'), 1000); };
+      setTimeout(() => { phase('go'); if (lobby) window.kpLobby(enter); else enter(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} }, fast ? 60 : 420);
+      setTimeout(() => { alive = false; loader.classList.add('gone'); removeEventListener('keydown', onKey); }, fast ? 900 : 1400);
     };
     const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ready ? exit() : exit(true); } if (e.key === 'Escape') exit(true); };
     addEventListener('keydown', onKey);
