@@ -49,7 +49,7 @@
   /* ── game-style intro: emblem → burst → name slam → power-up bar → PRESS START → warp ── */
   const loader = $('[data-loader]');
   const start = () => { document.body.classList.remove('loading'); document.body.classList.add('ready'); lenis?.start(); startCounters(); startTerm(); };
-  if (reduce || sessionStorage.getItem('kp-seen')) { loader.classList.add('gone'); start(); }
+  if (reduce) { loader.classList.add('gone'); start(); }
   else {
     document.body.classList.add('loading'); lenis?.stop();
     const bar = $('[data-ld-bar]'), pct = $('[data-ld-pct]'), txt = $('[data-ld-text]'), tip = $('[data-in-tip]'), sub = $('[data-in-sub]');

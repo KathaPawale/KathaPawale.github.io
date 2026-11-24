@@ -16,6 +16,7 @@
   <link rel="preload" as="image" href="assets/dot.svg" />
   <link rel="preload" as="image" href="assets/katha.png" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="game.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -254,7 +255,7 @@
         </div>
         <div class="sc-grid reveal">
           <ol class="sc-list" role="list">
-            <li><button type="button" class="sc-item" data-h="352" data-status="In use at ZIU AI" data-st="internal" data-url="internal · founder dashboard" data-img="assets/projects/ziuai-tracker.jpg" data-vid="" data-desc="Privacy-first team activity tracker: live status, day reports and alerts for the founder, plus a Mac app and a browser extension." data-chips="React|Flask|PostgreSQL|Redis|Docker|Cloudflare" data-link="" aria-pressed="true"><span class="sc-n">01</span><span class="sc-t"><b>ZIUAI Tracker</b><small>In use at ZIU AI</small></span><span class="sc-prog" aria-hidden="true"><i></i></span></button></li>
+            <li><button type="button" class="sc-item" data-h="352" data-status="Live" data-st="live" data-url="ziuai-tracker.pages.dev" data-img="assets/projects/ziuai-tracker.jpg" data-vid="" data-desc="Analytics for AI teams: live status, work mix, focus time, AI-tool usage and day reports for the founder, with a Mac app and a browser extension." data-chips="React|Flask|PostgreSQL|Analytics|Docker|Cloudflare" data-link="https://ziuai-tracker.pages.dev" aria-pressed="true"><span class="sc-n">01</span><span class="sc-t"><b>ZIUAI Tracker</b><small>Live</small></span><span class="sc-prog" aria-hidden="true"><i></i></span></button></li>
             <li><button type="button" class="sc-item" data-h="250" data-status="Live" data-st="live" data-url="ziu-dot-website.vercel.app" data-img="assets/projects/dot-website.jpg" data-vid="assets/projects/dot-website.mp4" data-desc="Animated company site with Dot, a robot assistant that takes voice and documents and streams its answers." data-chips="Astro|TypeScript|Claude API|Voice|Vercel" data-link="https://ziu-dot-website.vercel.app" aria-pressed="false"><span class="sc-n">02</span><span class="sc-t"><b>Dot and the ZIU AI website</b><small>Live</small></span><span class="sc-prog" aria-hidden="true"><i></i></span></button></li>
             <li><button type="button" class="sc-item" data-h="160" data-status="Live" data-st="live" data-url="dtaxo.com" data-img="assets/projects/dtaxo-website.jpg" data-vid="assets/projects/dtaxo-website.mp4" data-desc="Website for an AI tax-preparation platform built for CPA firms: hero, features and security, fully responsive." data-chips="Website|SaaS marketing|Motion|Responsive" data-link="https://dtaxo.com" aria-pressed="false"><span class="sc-n">03</span><span class="sc-t"><b>DTAXO website</b><small>Live</small></span><span class="sc-prog" aria-hidden="true"><i></i></span></button></li>
             <li><button type="button" class="sc-item" data-h="215" data-status="In use internally" data-st="internal" data-url="unison-direct-management-report.vercel.app" data-img="assets/projects/management-report.jpg" data-vid="assets/projects/management-report.mp4" data-desc="Upload a workbook, review the dashboard, edit values with impact analysis and export the monthly report as PDF or Excel." data-chips="JavaScript|xlsx|jsPDF|Groq AI" data-link="https://unison-direct-management-report.vercel.app" aria-pressed="false"><span class="sc-n">04</span><span class="sc-t"><b>Unison Direct management report</b><small>In use internally</small></span><span class="sc-prog" aria-hidden="true"><i></i></span></button></li>
@@ -294,12 +295,12 @@
         </div>
         <div class="wrap work-grid" data-hs-track>
           <article class="card" data-cat="live" style="--h:352">
-            <div class="card-media"><img src="assets/projects/ziuai-tracker.jpg" alt="ZIUAI Tracker sign-in page with animated ruby background" width="960" height="600" /><span class="media-tag">Screenshot</span></div>
-            <div class="card-top"><span class="tag internal">In use internally</span><span class="cat">Internal tool</span></div>
+            <div class="card-media"><img src="assets/projects/ziuai-tracker.jpg" alt="ZIUAI Tracker sign-in page" width="960" height="600" /><span class="media-tag">Screenshot</span></div>
+            <div class="card-top"><span class="tag live">Live</span><span class="cat">AI-team analytics</span></div>
             <h3>ZIUAI Tracker</h3>
-            <p>Privacy-first team activity tracker used at ZIU AI: live status, day reports and alerts for the founder.</p>
-            <ul><li>React + Flask</li><li>Postgres</li><li>Mac app</li><li>Chrome extension</li><li>Docker</li></ul>
-            <div class="card-links"><span class="card-link card-private">🔒 Private · internal tool</span></div>
+            <p>Analytics for AI teams used at ZIU AI: live status, work mix, focus time, AI-tool usage and day reports for the founder.</p>
+            <ul><li>React + Flask</li><li>Postgres</li><li>Analytics</li><li>Mac app</li><li>Chrome extension</li></ul>
+            <div class="card-links"><a class="card-link" href="https://ziuai-tracker.pages.dev" target="_blank" rel="noopener">Live app ↗</a></div>
           </article>
           <article class="card" data-cat="live" style="--h:160">
             <div class="card-media" data-video="assets/projects/dtaxo-website.mp4"><img src="assets/projects/dtaxo-website.jpg" alt="The DTAXO website, scrolling from the hero through features and security" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: The DTAXO website, scrolling from the hero through features and security"><i>▶</i>Watch intro</button></div>
@@ -546,5 +547,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="game.js" defer></script>
 </body>
 </html>
