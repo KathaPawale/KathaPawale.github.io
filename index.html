@@ -16,7 +16,6 @@
   <link rel="preload" as="image" href="assets/dot.svg" />
   <link rel="preload" as="image" href="assets/katha.png" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="game.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -53,6 +52,11 @@
   <canvas id="net" class="net" aria-hidden="true"></canvas>
   <div class="cursor" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"></i></div>
 
+  <nav class="run" aria-label="Page stages" data-run>
+    <span class="run-line" aria-hidden="true"><i data-run-fill></i></span>
+    <ol data-run-list></ol>
+  </nav>
+
   <header class="top" data-top>
     <a class="brand" href="#top" aria-label="Katha Pawale, home">
       <img src="assets/dot.svg" alt="" width="34" height="34" />
@@ -60,10 +64,10 @@
     </a>
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
+      <a href="#principles">Rules</a>
       <a href="#build">Process</a>
-      <a href="#work">Work</a>
       <a href="#journey">Journey</a>
-      <a href="#stack">Stack</a>
+      <a href="#showcase">Work</a>
       <a href="#contact" class="nav-cta magnetic">Let’s talk</a>
       <span class="nav-pill" aria-hidden="true"></span>
     </nav>
@@ -72,22 +76,22 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" data-stage-n="00" data-stage-l="Trigger">
       <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow fx" style="--d:.1s"><span class="pulse"></span>AI Automation Intern at Unison Globus · Vadodara, India</p>
-          <h1 class="title" data-split aria-label="Efficient automation, made easy.">
-            <span class="line">Efficient automation,</span>
-            <span class="line grad">made easy.</span>
+          <h1 class="title" data-split aria-label="AI does the busywork. You make the call.">
+            <span class="line">AI does the busywork.</span>
+            <span class="line grad">You make the call.</span>
           </h1>
           <p class="lead fx" style="--d:.9s">I’m Katha. I build <span class="rotator" data-rotate='["AI agents that read, decide and act","automations that move work between tools","AI tools that draft, score and reconcile","workflows with a person approving what matters"]'><span class="rot-text">AI agents that read, decide and act</span></span> for finance, HR and operations teams.</p>
           <div class="actions fx" style="--d:1.1s">
-            <a class="btn primary magnetic" href="#work"><span>See my work</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn primary magnetic" href="#idea"><span>Start the run</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="btn ghost magnetic" href="#contact"><span>Get in touch</span></a>
           </div>
           <ul class="facts fx" style="--d:1.3s">
-            <li><strong data-count="16">0</strong><span>projects built, end to end</span></li>
+            <li><strong data-count="17">0</strong><span>projects built, end to end</span></li>
             <li><strong data-count="6">0</strong><span>live or in use today</span></li>
             <li><strong data-count="4">0</strong><span>internships, including now</span></li>
           </ul>
@@ -109,7 +113,7 @@
           </div>
         </div>
       </div>
-      <a class="scroll-cue" href="#about"><span>Scroll</span><i></i></a>
+      <a class="scroll-cue" href="#idea"><span>Scroll</span><i></i></a>
     </section>
 
     <!-- MARQUEE -->
@@ -119,8 +123,17 @@
       </div>
     </div>
 
+    <!-- MANIFESTO: words light up as you scroll -->
+    <section id="idea" class="section dark manifesto" data-manifesto data-stage-n="01" data-stage-l="Input">
+      <div class="wrap">
+        <p class="kicker reveal" data-scramble>01 · Input</p>
+        <p class="run-note reveal">This page runs like one of my automations. <b>You’re the input.</b></p>
+        <p class="mf-text" data-mf>Most teams lose hours every week to copy, paste, check and chase. I find that work, build the tool that does it, put a <em>person at the approval gate</em>, and <em>ship it live.</em> Not a demo. A product someone opens on Monday.</p>
+      </div>
+    </section>
+
     <!-- ABOUT -->
-    <section id="about" class="section light">
+    <section id="about" class="section light" data-stage-n="02" data-stage-l="Operator">
       <div class="wrap about">
         <div class="portrait reveal" data-parallax="0.06">
           <div class="portrait-ring" aria-hidden="true"></div>
@@ -130,7 +143,7 @@
           <div class="badge-float b3">🎨 UI/UX</div>
         </div>
         <div class="about-copy">
-          <p class="kicker reveal" data-scramble>About</p>
+          <p class="kicker reveal" data-scramble>02 · Operator</p>
           <h2 class="reveal" data-words>I turn manual work into tools that run themselves.</h2>
           <p class="reveal" style="--d:.1s">AI Automation intern at Unison Globus. I build AI tools, agents and workflows end to end: design, database, code, integrations and hosting.</p>
           <p class="reveal" style="--d:.15s">Automation is my background, so I animated this whole portfolio myself.</p>
@@ -141,11 +154,30 @@
       </div>
     </section>
 
+    <!-- PRINCIPLES -->
+    <section id="principles" class="section mist principles" data-stage-n="03" data-stage-l="Rules">
+      <div class="wrap pr-grid">
+        <div class="pr-head">
+          <p class="kicker reveal" data-scramble>03 · Rules</p>
+          <h2 class="reveal" data-words>Six rules every build follows.</h2>
+          <p class="sub reveal" style="--d:.1s">Anyone can wire up a demo. These are what make a tool people can depend on.</p>
+        </div>
+        <ol class="pr-list" role="list">
+          <li class="pr reveal"><span class="pr-n">01</span><div><h3>Map before code</h3><p>I write down every manual step first. If the process is unclear, the automation will be too.</p></div></li>
+          <li class="pr reveal" style="--d:.05s"><span class="pr-n">02</span><div><h3>A person at the gate</h3><p>Confident cases run on their own. Unsure ones wait for someone to approve. Nothing risky goes out unseen.</p></div></li>
+          <li class="pr reveal" style="--d:.1s"><span class="pr-n">03</span><div><h3>Every step logged</h3><p>Each run leaves a trail, so when something looks off you can see exactly what happened and why.</p></div></li>
+          <li class="pr reveal" style="--d:.15s"><span class="pr-n">04</span><div><h3>Designed, not just wired</h3><p>Tools people don’t enjoy using get abandoned. The interface gets as much care as the logic.</p></div></li>
+          <li class="pr reveal" style="--d:.2s"><span class="pr-n">05</span><div><h3>Live, not a demo</h3><p>Real data, real hosting, real users. A build counts when a team relies on it.</p></div></li>
+          <li class="pr reveal" style="--d:.25s"><span class="pr-n">06</span><div><h3>Start small, then grow</h3><p>Automate the most painful step, prove it works, then take the next one.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
     <!-- BUILD PROCESS: connected workflow, autoplays -->
-    <section id="build" class="section dark build" data-build>
+    <section id="build" class="section dark build" data-build data-stage-n="04" data-stage-l="Process">
       <div class="wrap">
         <div class="head split">
-          <div><p class="kicker reveal" data-scramble>Process</p><h2 class="reveal" data-words>From manual work to a live product.</h2></div>
+          <div><p class="kicker reveal" data-scramble>04 · Process</p><h2 class="reveal" data-words>From manual work to a live product.</h2></div>
           <p class="sub reveal">One person, end to end. Tap a step.</p>
         </div>
 
@@ -221,7 +253,7 @@
     <section id="how" class="section dark">
       <div class="wrap">
         <div class="head split">
-          <div><p class="kicker reveal" data-scramble>Method</p><h2 class="reveal" data-words>Trigger, rules, AI, approval, action, log.</h2></div>
+          <div><p class="kicker reveal" data-scramble>04 · Process · the engine</p><h2 class="reveal" data-words>Trigger, rules, AI, approval, action, log.</h2></div>
           <p class="sub reveal" style="--d:.1s">Two invoices, one path: one runs alone, one waits for a person.</p>
         </div>
         <div class="pipe reveal" data-pipe>
@@ -246,11 +278,52 @@
       </div>
     </section>
 
+    <!-- JOURNEY -->
+    <section id="journey" class="section dark journey" data-stage-n="05" data-stage-l="Approval">
+      <div class="wrap">
+        <div class="head"><p class="kicker reveal" data-scramble>05 · Approval</p><h2 class="reveal" data-words>Checked by teams, judges and real work.</h2></div>
+        <div class="timeline" data-timeline>
+          <div class="tl-line" aria-hidden="true"><i data-tl-fill></i><img class="tl-rider" src="assets/dot.svg" alt="" width="34" height="34" data-tl-rider /></div>
+          <article class="tl-item reveal side-l now">
+            <span class="tl-node"></span>
+            <div class="tl-card"><time>Now</time><h3>AI Automation Intern</h3><p class="org">Unison Globus</p><p>AI tools, agents and workflows, end to end: design, database, code, integrations and hosting.</p></div>
+          </article>
+          <article class="tl-item reveal side-r">
+            <span class="tl-node"></span>
+            <div class="tl-card"><time>Jan – Mar 2026</time><h3>Frontend Developer Intern</h3><p class="org">Impactful Pitch</p><p>Built 2 company websites and live features with React, Next.js and Tailwind, plus Node.js, Express, MongoDB and Supabase APIs.</p></div>
+          </article>
+          <article class="tl-item reveal side-l edu">
+            <span class="tl-node"></span>
+            <div class="tl-card"><time>2023 – 2026</time><h3>B.Tech, Computer Engineering</h3><p class="org">Birla Vishvakarma Mahavidyalaya, Anand</p><p>CSI Team Head · SSIP 2.0 team member</p></div>
+          </article>
+          <article class="tl-item reveal side-r">
+            <span class="tl-node"></span>
+            <div class="tl-card"><time>Dec 2023 – Jan 2024</time><h3>Frontend Developer Intern</h3><p class="org">Code Phonix</p><p>Built a portfolio resume and a responsive login form in HTML, CSS and React.</p></div>
+          </article>
+          <article class="tl-item reveal side-l">
+            <span class="tl-node"></span>
+            <div class="tl-card"><time>Apr – May 2022</time><h3>Python Developer Intern</h3><p class="org">Arth Technology</p><p>Found, connected and analysed datasets with Python and PyCharm.</p></div>
+          </article>
+          <article class="tl-item reveal side-r edu">
+            <span class="tl-node"></span>
+            <div class="tl-card"><time>2020 – 2023</time><h3>Diploma, Information Technology</h3><p class="org">Parul University, Vadodara</p></div>
+          </article>
+        </div>
+
+        <div class="awards">
+          <div class="award reveal"><span class="trophy" aria-hidden="true">🏆</span><h3>2nd Runner-up</h3><p>Vadodara Hackathon 2.0</p></div>
+          <div class="award reveal" style="--d:.08s"><span class="trophy" aria-hidden="true">🥈</span><h3>2nd Runner-up</h3><p>Tech Expo</p></div>
+          <div class="award reveal" style="--d:.16s"><span class="trophy" aria-hidden="true">🧭</span><h3>CSI Team Head</h3><p>BVM · Oct 2023 – now</p></div>
+          <div class="award reveal" style="--d:.24s"><span class="trophy" aria-hidden="true">🚀</span><h3>SSIP 2.0</h3><p>Team member · Sep 2024 – now</p></div>
+        </div>
+      </div>
+    </section>
+
     <!-- WORK: horizontal scroll on desktop -->
-    <section id="showcase" class="section dark showcase" data-showcase>
+    <section id="showcase" class="section dark showcase" data-showcase data-stage-n="06" data-stage-l="Action">
       <div class="wrap">
         <div class="head split">
-          <div><p class="kicker reveal" data-scramble>Selected work</p><h2 class="reveal" data-words>Five products, shipped end to end.</h2></div>
+          <div><p class="kicker reveal" data-scramble>06 · Action</p><h2 class="reveal" data-words>Five products, shipped end to end.</h2></div>
           <p class="sub reveal" style="--d:.1s">Design, build, data and hosting. Hover to pause.</p>
         </div>
         <div class="sc-grid reveal">
@@ -280,15 +353,15 @@
       </div>
     </section>
 
-    <section id="work" class="section light work" data-hscroll>
+    <section id="work" class="section light work" data-hscroll data-stage-n="07" data-stage-l="Log">
       <div class="hs-sticky">
         <div class="wrap head split">
-          <div><p class="kicker reveal" data-scramble>Work</p><h2 class="reveal" data-words>Things I’ve built.</h2></div>
+          <div><p class="kicker reveal" data-scramble>07 · Log · every build</p><h2 class="reveal" data-words>Seventeen builds. Six in real use.</h2></div>
           <div class="work-tools reveal">
             <div class="filters" role="group" aria-label="Filter projects">
-              <button type="button" aria-pressed="true" data-filter="all">All <b>16</b></button>
+              <button type="button" aria-pressed="true" data-filter="all">All <b>17</b></button>
               <button type="button" aria-pressed="false" data-filter="live"><i class="dot-live"></i>Live &amp; in use <b>6</b></button>
-              <button type="button" aria-pressed="false" data-filter="soon">Coming soon <b>7</b></button>
+              <button type="button" aria-pressed="false" data-filter="soon">Coming soon <b>8</b></button>
               <button type="button" aria-pressed="false" data-filter="oss">Open source <b>3</b></button>
             </div>
           </div>
@@ -374,6 +447,13 @@
             <ul><li>Hiring signals</li><li>Company leads</li><li>Google sign-in</li></ul>
             <div class="card-links"><a class="card-link" href="https://talentmine.vercel.app" target="_blank" rel="noopener">Live app ↗</a><a class="card-link" href="https://github.com/ziuai/Talentmine" target="_blank" rel="noopener">Repository ↗</a></div>
           </article>
+          <article class="card" data-cat="soon" style="--h:165">
+            <div class="card-media"><img src="assets/projects/leadmeridian.jpg" alt="LeadMeridian sign-in page" width="960" height="600" /><span class="media-tag">Screenshot</span></div>
+            <div class="card-top"><span class="tag soon">In build · coming soon</span><span class="cat">Lead finder</span></div>
+            <h3>LeadMeridian</h3>
+            <p>Finds every shop, clinic or CPA firm in a town or a whole state, with phone, email, website and map, then confirms emails and scores each lead.</p>
+            <ul><li>Python + FastAPI</li><li>Open map data</li><li>Google Places</li><li>Email checks</li><li>Analytics</li></ul>
+          </article>
           <article class="card" data-cat="soon" style="--h:250">
             <div class="card-media" data-video="assets/projects/nexus.mp4"><img src="assets/projects/nexus.jpg" alt="NEXUS: typing a prompt, then switching to Compare and Fusion modes" width="960" height="600" /><span class="media-tag">Screen recording</span><button type="button" class="play" data-play aria-label="Watch the intro video: NEXUS: typing a prompt, then switching to Compare and Fusion modes"><i>▶</i>Watch intro</button></div>
             <div class="card-top"><span class="tag soon">Coming soon</span><span class="cat">AI app</span></div>
@@ -432,52 +512,11 @@
       </div>
     </section>
 
-    <!-- JOURNEY -->
-    <section id="journey" class="section dark journey">
-      <div class="wrap">
-        <div class="head"><p class="kicker reveal" data-scramble>Journey</p><h2 class="reveal" data-words>Where I’ve learned and worked.</h2></div>
-        <div class="timeline" data-timeline>
-          <div class="tl-line" aria-hidden="true"><i data-tl-fill></i><img class="tl-rider" src="assets/dot.svg" alt="" width="34" height="34" data-tl-rider /></div>
-          <article class="tl-item reveal side-l now">
-            <span class="tl-node"></span>
-            <div class="tl-card"><time>Now</time><h3>AI Automation Intern</h3><p class="org">Unison Globus</p><p>AI tools, agents and workflows, end to end: design, database, code, integrations and hosting.</p></div>
-          </article>
-          <article class="tl-item reveal side-r">
-            <span class="tl-node"></span>
-            <div class="tl-card"><time>Jan – Mar 2026</time><h3>Frontend Developer Intern</h3><p class="org">Impactful Pitch</p><p>Built 2 company websites and live features with React, Next.js and Tailwind, plus Node.js, Express, MongoDB and Supabase APIs.</p></div>
-          </article>
-          <article class="tl-item reveal side-l edu">
-            <span class="tl-node"></span>
-            <div class="tl-card"><time>2023 – 2026</time><h3>B.Tech, Computer Engineering</h3><p class="org">Birla Vishvakarma Mahavidyalaya, Anand</p><p>CSI Team Head · SSIP 2.0 team member</p></div>
-          </article>
-          <article class="tl-item reveal side-r">
-            <span class="tl-node"></span>
-            <div class="tl-card"><time>Dec 2023 – Jan 2024</time><h3>Frontend Developer Intern</h3><p class="org">Code Phonix</p><p>Built a portfolio resume and a responsive login form in HTML, CSS and React.</p></div>
-          </article>
-          <article class="tl-item reveal side-l">
-            <span class="tl-node"></span>
-            <div class="tl-card"><time>Apr – May 2022</time><h3>Python Developer Intern</h3><p class="org">Arth Technology</p><p>Found, connected and analysed datasets with Python and PyCharm.</p></div>
-          </article>
-          <article class="tl-item reveal side-r edu">
-            <span class="tl-node"></span>
-            <div class="tl-card"><time>2020 – 2023</time><h3>Diploma, Information Technology</h3><p class="org">Parul University, Vadodara</p></div>
-          </article>
-        </div>
-
-        <div class="awards">
-          <div class="award reveal"><span class="trophy" aria-hidden="true">🏆</span><h3>2nd Runner-up</h3><p>Vadodara Hackathon 2.0</p></div>
-          <div class="award reveal" style="--d:.08s"><span class="trophy" aria-hidden="true">🥈</span><h3>2nd Runner-up</h3><p>Tech Expo</p></div>
-          <div class="award reveal" style="--d:.16s"><span class="trophy" aria-hidden="true">🧭</span><h3>CSI Team Head</h3><p>BVM · Oct 2023 – now</p></div>
-          <div class="award reveal" style="--d:.24s"><span class="trophy" aria-hidden="true">🚀</span><h3>SSIP 2.0</h3><p>Team member · Sep 2024 – now</p></div>
-        </div>
-      </div>
-    </section>
-
     <!-- STACK -->
-    <section id="stack" class="section light">
+    <section id="stack" class="section mist">
       <div class="wrap">
         <div class="head split">
-          <div><p class="kicker reveal" data-scramble>Stack</p><h2 class="reveal" data-words>Everything I build with.</h2></div>
+          <div><p class="kicker reveal" data-scramble>07 · Log · the toolbox</p><h2 class="reveal" data-words>Everything I build with.</h2></div>
           <p class="sub reveal">46 skills in 7 classes, always moving. Hover or tap a row to pause it.</p>
         </div>
         <div class="streams">
@@ -514,13 +553,13 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section dark contact-sec">
+    <section id="contact" class="section dark contact-sec" data-stage-n="08" data-stage-l="Output">
       <div class="big-marquee" aria-hidden="true"><div class="bm-track"><span>Let’s automate something</span><span>✦</span><span>Let’s automate something</span><span>✦</span><span>Let’s automate something</span><span>✦</span><span>Let’s automate something</span><span>✦</span></div></div>
       <div class="wrap contact">
         <div>
-          <p class="kicker reveal" data-scramble>Contact</p>
-          <h2 class="reveal" data-words>Have a process that eats your week?</h2>
-          <p class="sub reveal">Tell me what it is. I’ll say honestly if it’s worth automating.</p>
+          <p class="kicker reveal" data-scramble>08 · Output</p>
+          <h2 class="reveal" data-words>Your turn. Send me the busywork.</h2>
+          <p class="sub reveal">Tell me the process that eats your week. I’ll say honestly if it’s worth automating.</p>
         </div>
         <div class="contact-cards">
           <a class="ccard reveal magnetic" href="mailto:kathapawale321@gmail.com"><span class="ico">✉</span><div><strong>Email</strong><span>kathapawale321@gmail.com</span></div><button type="button" class="copy" data-copy="kathapawale321@gmail.com" aria-label="Copy email address">Copy</button></a>
@@ -534,7 +573,7 @@
 
   <footer class="foot">
     <div class="wrap foot-grid">
-      <div class="foot-brand"><img src="assets/dot.svg" alt="" width="40" height="40" /><div><strong>Katha Pawale</strong><span>Efficient automation, made easy.</span></div></div>
+      <div class="foot-brand"><img src="assets/dot.svg" alt="" width="40" height="40" /><div><strong>Katha Pawale</strong><span><i class="ok-tick">✓</i> Run complete · efficient automation, made easy.</span></div></div>
       <p>© <span data-year></span> Katha Pawale · Vadodara, India</p>
       <a href="#top" class="to-top magnetic" aria-label="Back to top">↑</a>
     </div>
@@ -547,6 +586,5 @@
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="script.js" defer></script>
-  <script src="game.js" defer></script>
 </body>
 </html>

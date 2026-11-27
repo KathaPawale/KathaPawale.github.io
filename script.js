@@ -49,7 +49,7 @@
   /* ── game-style intro: emblem → burst → name slam → power-up bar → PRESS START → warp ── */
   const loader = $('[data-loader]');
   const start = () => { document.body.classList.remove('loading'); document.body.classList.add('ready'); lenis?.start(); startCounters(); startTerm(); };
-  if (reduce) { loader.classList.add('gone'); start(); }
+  if (reduce || sessionStorage.getItem('kp-seen')) { loader.classList.add('gone'); start(); }
   else {
     document.body.classList.add('loading'); lenis?.stop();
     const bar = $('[data-ld-bar]'), pct = $('[data-ld-pct]'), txt = $('[data-ld-text]'), tip = $('[data-in-tip]'), sub = $('[data-in-sub]');
@@ -92,11 +92,8 @@
     const exit = (fast) => {
       if (done) return; done = true; clearTimeout(autoT); clearInterval(tipTimer); warp = fast ? 1 : 0.2;
       const ramp = () => { if (warp < 1) { warp = Math.min(1, warp + 0.06); requestAnimationFrame(ramp); } }; ramp();
-      // battle-royale lobby (game.js) takes over after PRESS START; Skip goes straight in
-      const lobby = !fast && window.kpLobby;
-      const enter = () => { document.body.classList.add('intro-enter'); start(); setTimeout(() => document.body.classList.remove('intro-enter'), 1000); };
-      setTimeout(() => { phase('go'); if (lobby) window.kpLobby(enter); else enter(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} }, fast ? 60 : 420);
-      setTimeout(() => { alive = false; loader.classList.add('gone'); removeEventListener('keydown', onKey); }, fast ? 900 : 1400);
+      setTimeout(() => { phase('go'); document.body.classList.add('intro-enter'); start(); try { sessionStorage.setItem('kp-seen', '1'); } catch {} }, fast ? 60 : 420);
+      setTimeout(() => { alive = false; loader.classList.add('gone'); document.body.classList.remove('intro-enter'); removeEventListener('keydown', onKey); }, fast ? 900 : 1400);
     };
     const onKey = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ready ? exit() : exit(true); } if (e.key === 'Escape') exit(true); };
     addEventListener('keydown', onKey);
@@ -122,6 +119,52 @@
     if (el.hasAttribute('data-scramble') && !reduce) scramble(el);
   }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
   $$('.reveal').forEach((el) => io.observe(el));
+
+  /* ── run tracker: the page is one automation run, stage by stage ── */
+  const run = $('[data-run]');
+  if (run) {
+    const stages = $$('[data-stage-n]'), list = $('[data-run-list]', run), fill = $('[data-run-fill]', run);
+    const items = stages.map((sec) => {
+      const li = document.createElement('li'), a = document.createElement('a');
+      a.href = sec.id ? '#' + sec.id : '#top';
+      a.innerHTML = `<b>${sec.dataset.stageN}</b><span>${sec.dataset.stageL}</span>`;
+      li.appendChild(a); list.appendChild(li); return li;
+    });
+    let cur = -1;
+    const track = () => {
+      const mid = innerHeight * 0.5; let i = 0;
+      stages.forEach((sec, k) => { if (sec.getBoundingClientRect().top <= mid) i = k; });
+      const r = stages[i].getBoundingClientRect(), next = stages[i + 1];
+      const span = next ? next.getBoundingClientRect().top - r.top : r.height;
+      const part = clamp((mid - r.top) / Math.max(span, 1), 0, 1);
+      fill.style.transform = `scaleY(${(i + (next ? part : 1)) / (stages.length - 1)})`;
+      if (i !== cur) { items.forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('done', k < i); }); cur = i; }
+    };
+    addEventListener('scroll', track, { passive: true }); addEventListener('resize', track); track();
+  }
+
+  /* ── manifesto: words light up with scroll ── */
+  const mf = $('[data-mf]');
+  if (mf) {
+    mf.setAttribute('aria-label', mf.textContent.replace(/\s+/g, ' ').trim());
+    const words = [];
+    const wrap = (text, hl, parent) => text.split(/(\s+)/).forEach((part) => {
+      if (!part) return; if (/^\s+$/.test(part)) { parent.appendChild(document.createTextNode(' ')); return; }
+      const s = document.createElement('span'); s.className = 'mw' + (hl ? ' hl' : ''); s.textContent = part; s.setAttribute('aria-hidden', 'true'); parent.appendChild(s); words.push(s);
+    });
+    [...mf.childNodes].forEach((n) => { const hl = n.nodeType === 1; const text = n.textContent; n.remove(); wrap(text, hl, mf); });
+    if (reduce) words.forEach((w) => w.classList.add('lit'));
+    else {
+      let last = -1;
+      const paint = () => {
+        const r = mf.getBoundingClientRect(), vh = innerHeight;
+        const p = clamp((vh * 0.82 - r.top) / (r.height + vh * 0.32), 0, 1);
+        const n = Math.round(p * words.length);
+        if (n !== last) { words.forEach((w, i) => w.classList.toggle('lit', i < n)); last = n; }
+      };
+      addEventListener('scroll', paint, { passive: true }); addEventListener('resize', paint); paint();
+    }
+  }
 
   /* ── counters ── */
   function startCounters() {
