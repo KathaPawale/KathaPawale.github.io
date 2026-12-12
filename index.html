@@ -12,7 +12,7 @@
   <meta property="og:image" content="assets/projects/candlelit.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -23,9 +23,9 @@
     <div class="wrap nav-in">
       <a class="brand" href="#top" aria-label="Katha Pawale, home"><span class="brand-mark">K</span><span>Katha Pawale</span></a>
       <nav class="nav-links" aria-label="Main">
+        <a href="#line">The line</a>
         <a href="#work">Work</a>
         <a href="#projects">All projects</a>
-        <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
       </nav>
@@ -34,47 +34,211 @@
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="wrap hero-in">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>AI Automation Intern at Unison Globus · Vadodara, India</p>
-          <h1>AI does the busywork.<br /><em>You make the call.</em></h1>
-          <p class="lead">I’m Katha. I build AI agents, automations and AI tools for finance, HR and operations teams, end to end, with a person approving what matters.</p>
-          <div class="hero-ctas">
-            <a class="btn btn-dark" href="#work">See my work <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#contact">Get in touch</a>
-          </div>
-          <ul class="stats" aria-label="At a glance">
-            <li><strong>20</strong><span>projects built</span></li>
-            <li><strong>8</strong><span>live or in use</span></li>
-            <li><strong>4</strong><span>internships</span></li>
-          </ul>
-        </div>
-        <div class="hero-art">
-          <div class="portrait">
-            <img src="assets/katha.png" alt="Illustrated portrait of Katha at a laptop" width="400" height="400" />
-          </div>
-          <div class="float f1"><b>🏆 2nd runner-up</b><span>Vadodara Hackathon 2.0</span></div>
-          <div class="float f2"><b>Live now</b><span>Candlelit · ZIUAI Tracker</span></div>
-        </div>
-      </div>
-      <div class="ticker" aria-hidden="true">
-        <div class="ticker-track">
-          <span>Claude</span><span>GPT</span><span>n8n</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Python</span><span>Supabase</span><span>Three.js</span><span>Astro</span><span>Flask</span><span>Tailwind</span><span>WordPress</span><span>Figma</span><span>Vercel</span><span>Cloudflare</span>
-          <span>Claude</span><span>GPT</span><span>n8n</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Node.js</span><span>Python</span><span>Supabase</span><span>Three.js</span><span>Astro</span><span>Flask</span><span>Tailwind</span><span>WordPress</span><span>Figma</span><span>Vercel</span><span>Cloudflare</span>
-        </div>
-      </div>
-    </section>
+  <main id="top" class="has-story">
+    <!-- The line: the story -->
+    <section class="story" id="line" data-story aria-label="The line: how I build">
+      <div class="scene" data-scene data-ch="platform" aria-hidden="true">
+        <div class="sky sky-platform"></div>
+        <div class="sky sky-yard"></div>
+        <div class="sky sky-track"></div>
+        <div class="sky sky-signal"></div>
+        <div class="sky sky-mainline"></div>
+        <div class="sun"></div>
+        <svg class="world" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" data-world>
+          <path class="hill-far" d="M0 640 C 200 560 380 610 560 585 S 900 520 1100 570 S 1450 540 1600 585 V900 H0Z"/>
+          <path class="hill-near" d="M0 705 C 240 655 420 695 640 672 S 1000 632 1240 682 S 1500 662 1600 690 V900 H0Z"/>
+          <rect class="ground" x="0" y="748" width="1600" height="152"/>
 
+          <!-- station -->
+          <g class="station">
+            <rect class="platform-slab" x="0" y="716" width="760" height="22" rx="3"/>
+            <rect class="sign-post" x="214" y="600" width="6" height="116"/>
+            <rect class="sign-post" x="326" y="600" width="6" height="116"/>
+            <rect class="sign" x="186" y="576" width="174" height="50" rx="6"/>
+            <text class="sign-text" x="273" y="609" text-anchor="middle">KATHA JN.</text>
+          </g>
+
+          <!-- track -->
+          <g data-sleepers></g>
+          <line class="rail" x1="0" y1="744" x2="780" y2="744"/>
+          <line class="rail rail-new" x1="780" y1="744" x2="1600" y2="744"/>
+
+          <!-- build-only pieces -->
+          <g class="build">
+            <g class="flag"><rect x="896" y="672" width="4" height="72"/><path d="M900 672 l46 12 -46 12z"/></g>
+            <g class="lever"><rect x="1066" y="732" width="30" height="12" rx="3"/><rect x="1078" y="696" width="5" height="40" transform="rotate(-20 1080 736)"/></g>
+            <g class="hut">
+              <rect x="1420" y="664" width="96" height="80" rx="4"/>
+              <path d="M1408 668 L1468 628 L1528 668Z"/>
+              <rect class="hut-window" x="1440" y="682" width="56" height="26" rx="3"/>
+            </g>
+            <g class="signal">
+              <rect class="sig-pole" x="1296" y="560" width="8" height="184"/>
+              <rect class="sig-head" x="1276" y="526" width="48" height="96" rx="12"/>
+              <circle class="lamp lamp-red" cx="1300" cy="552" r="13"/>
+              <circle class="lamp lamp-green" cx="1300" cy="596" r="13"/>
+            </g>
+          </g>
+
+          <!-- pins for the six parts -->
+          <g class="pins">
+            <g class="pin" data-pin="1" transform="translate(922 650)"><circle r="17"/><text y="6">1</text></g>
+            <g class="pin" data-pin="2" transform="translate(1084 676)"><circle r="17"/><text y="6">2</text></g>
+            <g class="pin" data-pin="3" transform="translate(640 584)"><circle r="17"/><text y="6">3</text></g>
+            <g class="pin" data-pin="4" transform="translate(1350 540)"><circle r="17"/><text y="6">4</text></g>
+            <g class="pin" data-pin="5" transform="translate(273 548)"><circle r="17"/><text y="6">5</text></g>
+            <g class="pin" data-pin="6" transform="translate(1468 600)"><circle r="17"/><text y="6">6</text></g>
+          </g>
+
+          <!-- the quick train that runs straight through -->
+          <g class="train2" data-train2>
+            <rect class="wagon" x="0" y="658" width="150" height="66" rx="8"/>
+            <text class="w-label" x="75" y="697" text-anchor="middle">Inv. 1041 ✓</text>
+            <rect class="loco" x="160" y="648" width="170" height="76" rx="10"/>
+            <rect class="cab" x="160" y="614" width="80" height="50" rx="6"/>
+            <circle class="wheel" cx="40" cy="732" r="13"/><circle class="wheel" cx="110" cy="732" r="13"/>
+            <circle class="wheel" cx="200" cy="732" r="15"/><circle class="wheel" cx="290" cy="732" r="15"/>
+          </g>
+
+          <!-- the main train -->
+          <g class="train" data-train>
+            <g class="smoke"><circle cx="630" cy="600" r="12"/><circle cx="640" cy="590" r="16"/><circle cx="652" cy="578" r="20"/></g>
+            <rect class="wagon" x="0" y="658" width="150" height="66" rx="8"/>
+            <rect class="wagon" x="160" y="658" width="150" height="66" rx="8"/>
+            <rect class="wagon" x="320" y="658" width="150" height="66" rx="8"/>
+            <text class="w-label" x="75" y="697" text-anchor="middle" data-w="2">Reports</text>
+            <text class="w-label" x="235" y="697" text-anchor="middle" data-w="1">Forms</text>
+            <text class="w-label" x="395" y="697" text-anchor="middle" data-w="0">Invoices</text>
+            <rect class="loco" x="480" y="648" width="190" height="76" rx="10"/>
+            <rect class="cab" x="480" y="610" width="86" height="56" rx="6"/>
+            <rect class="cab-window" x="496" y="622" width="54" height="26" rx="4"/>
+            <rect class="chimney" x="616" y="612" width="20" height="38" rx="3"/>
+            <rect class="lamp-front" x="664" y="676" width="10" height="16" rx="3"/>
+            <circle class="wheel" cx="40" cy="732" r="13"/><circle class="wheel" cx="110" cy="732" r="13"/>
+            <circle class="wheel" cx="200" cy="732" r="13"/><circle class="wheel" cx="270" cy="732" r="13"/>
+            <circle class="wheel" cx="360" cy="732" r="13"/><circle class="wheel" cx="430" cy="732" r="13"/>
+            <circle class="wheel" cx="520" cy="730" r="16"/><circle class="wheel" cx="580" cy="730" r="16"/><circle class="wheel" cx="640" cy="730" r="16"/>
+          </g>
+        </svg>
+      </div>
+
+      <nav class="rail-nav" aria-label="Chapters of the story">
+        <a href="#ch-platform" data-rail="platform"><span>Platform</span></a>
+        <a href="#ch-yard" data-rail="yard"><span>Yard</span></a>
+        <a href="#ch-track" data-rail="track"><span>Track</span></a>
+        <a href="#ch-signal" data-rail="signal"><span>Signal</span></a>
+        <a href="#ch-mainline" data-rail="mainline"><span>Mainline</span></a>
+      </nav>
+
+      <!-- 0 · Platform -->
+      <article class="chapter ch-hero" id="ch-platform" data-chapter="platform">
+        <div class="wrap">
+          <div class="copy">
+            <p class="byline"><b>Katha Pawale</b><span></span>AI Automation Developer · Vadodara, India</p>
+            <h1>AI lays the track.<br /><em>You hold the signal.</em></h1>
+            <p>Busywork is freight: invoices, forms, follow-ups and reports, moved by hand every day. I build the railway that carries it: AI agents and automations that run on their own, with a signal wherever a person should decide.</p>
+            <p class="keyline">The work is the freight. The automation is the track. You are the signal.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-dark" href="#ch-yard">Board the line <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-ghost" href="#work">Skip to the work</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 1 · Yard -->
+      <article class="chapter" id="ch-yard" data-chapter="yard">
+        <div class="wrap">
+          <div class="copy">
+            <p class="chap-label">The yard: work done by hand</p>
+            <h2>Most work never<br />leaves the yard.</h2>
+            <p>An invoice arrives by email. Someone copies it into Excel, checks the GSTIN, emails the vendor, chases approval on WhatsApp and updates the tracker. Nothing is broken. Nothing moves on its own either.</p>
+            <p>The track ends under the train.</p>
+            <div class="act">
+              <button type="button" class="btn btn-dark btn-sm" data-push>Push it by hand</button>
+              <span class="act-note" data-push-note aria-live="polite">Every step needs a person to push it.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 · Track -->
+      <article class="chapter" id="ch-track" data-chapter="track">
+        <div class="wrap">
+          <div class="copy">
+            <p class="chap-label">The track: an automation</p>
+            <h2>A railway is laid<br />one sleeper at a time.</h2>
+            <p>Before any code, I walk the route and write down every manual step. Then I lay the line, end to end, myself.</p>
+            <ol class="parts" data-parts>
+              <li data-part="1"><b>1</b><span><strong>Map</strong> <i>the survey</i><small>Every manual step written down first.</small></span></li>
+              <li data-part="2"><b>2</b><span><strong>Rules</strong> <i>the points</i><small>Formats, limits and duplicates, sent the right way.</small></span></li>
+              <li data-part="3"><b>3</b><span><strong>AI</strong> <i>the engine</i><small>Reads, extracts, scores and drafts.</small></span></li>
+              <li data-part="4"><b>4</b><span><strong>Approval</strong> <i>the signal</i><small>Sure cases run. Unsure ones stop for a person.</small></span></li>
+              <li data-part="5"><b>5</b><span><strong>Integrations</strong> <i>the stations</i><small>Gmail, Sheets, CRM, WhatsApp, accounting.</small></span></li>
+              <li data-part="6"><b>6</b><span><strong>Logs</strong> <i>the signal box</i><small>Every run recorded: what happened, and why.</small></span></li>
+            </ol>
+            <p class="keyline">The AI is only the engine. The railway is everything around it.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 · Signal -->
+      <article class="chapter ch-signal" id="ch-signal" data-chapter="signal">
+        <div class="wrap">
+          <div class="copy">
+            <p class="chap-label">The signal: a person at the gate</p>
+            <h2>Then comes<br />the signal.</h2>
+            <p>Two invoices leave the same station. One is clean: the signal turns green and it runs straight through. The other has a GSTIN that does not match the vendor. The signal holds it at red, and it waits for you.</p>
+            <ul class="log" data-log aria-live="polite">
+              <li data-log1><time>08:41</time>Invoice 1041 · every check passed · <b class="ok">ran through</b></li>
+              <li data-log2><time>08:42</time>Invoice 1042 · GSTIN does not match · <b class="wait">waiting for you</b></li>
+            </ul>
+            <div class="act" data-decide>
+              <button type="button" class="btn btn-green btn-sm" data-approve>Approve</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-sendback>Send back</button>
+              <span class="act-note" data-decide-note aria-live="polite">Your call.</span>
+            </div>
+            <p class="keyline">AI does the busywork. You make the call.</p>
+            <p class="small-note">Illustration of how my automations route work.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 · Mainline -->
+      <article class="chapter ch-mainline" id="ch-mainline" data-chapter="mainline">
+        <div class="wrap mainline">
+          <div class="copy">
+            <p class="chap-label">The mainline: people relying on it</p>
+            <h2>Built to run<br />on the timetable.</h2>
+            <p>A build counts when someone relies on it. ZIUAI Tracker reports the day to a founder. The Unison Direct report closes the month. Verilane checks our tools before they ship. Candlelit seats two people at one table, a city apart.</p>
+            <ul class="stats" aria-label="At a glance">
+              <li><strong>20</strong><span>lines built</span></li>
+              <li><strong>8</strong><span>running today</span></li>
+              <li><strong>4</strong><span>internships</span></li>
+            </ul>
+          </div>
+          <div class="board" role="table" aria-label="Departures: my projects and their status">
+            <div class="board-head" role="row"><span role="columnheader">Line</span><span role="columnheader">Carries</span><span role="columnheader">Status</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>ZIUAI Tracker</span><span role="cell">Founder’s day report</span><span role="cell" class="st run">Running</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>Unison Direct report</span><span role="cell">Month-end close</span><span role="cell" class="st run">Running</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>Verilane</span><span role="cell">Every release, tested</span><span role="cell" class="st run">Running</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>Candlelit</span><span role="cell">A table for two</span><span role="cell" class="st run">Running</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>Dot · ZIU AI</span><span role="cell">Visitors’ questions</span><span role="cell" class="st run">Running</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>DTAXO website</span><span role="cell">CPA firms</span><span role="cell" class="st run">Running</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>Taxworkspace UK</span><span role="cell">Self Assessment returns</span><span role="cell" class="st board-soon">Boarding</span></div>
+            <div class="board-row" role="row"><span role="cell" data-flap>LeadMeridian</span><span role="cell">Local business leads</span><span role="cell" class="st board-soon">Boarding</span></div>
+            <a class="board-foot" href="#work">See every line ↓</a>
+          </div>
+        </div>
+      </article>
+    </section>
     <!-- Selected work -->
     <section id="work" class="section">
       <div class="wrap">
         <div class="sec-head">
-          <p class="kicker">Selected work</p>
+          <p class="kicker">Selected lines</p>
           <h2>Products people <em>actually open.</em></h2>
-          <p class="sec-sub">Six recent builds, each designed, coded, connected and hosted by me.</p>
+          <p class="sec-sub">Six recent builds. I designed, coded, connected and hosted each one.</p>
         </div>
 
         <article class="feature reveal">
@@ -167,8 +331,8 @@
       <div class="wrap">
         <div class="sec-head row">
           <div>
-            <p class="kicker">Every build</p>
-            <h2>Twenty projects. <em>Eight in real use.</em></h2>
+            <p class="kicker">The full timetable</p>
+            <h2>Twenty lines. <em>Eight running today.</em></h2>
           </div>
           <div class="filters" role="group" aria-label="Filter projects">
             <button type="button" aria-pressed="true" data-filter="all">All <b>20</b></button>
@@ -404,36 +568,16 @@
       </div>
     </section>
 
-    <!-- About -->
-    <section id="about" class="section">
-      <div class="wrap about">
-        <div>
-          <p class="kicker">About</p>
-          <h2>I turn manual work into <em>tools that run themselves.</em></h2>
-        </div>
-        <div class="about-copy">
-          <p>Most teams lose hours every week to copy, paste, check and chase. I find that work, build the tool that does it, put a person at the approval gate, and ship it live. Not a demo: a product someone opens on Monday.</p>
-          <p>As an AI Automation intern at Unison Globus I build AI tools, agents and workflows end to end: design, database, code, integrations and hosting.</p>
-        </div>
-      </div>
-      <div class="wrap">
-        <ol class="rules">
-          <li><b>01</b><h3>Map before code</h3><p>I write down every manual step first. If the process is unclear, the automation will be too.</p></li>
-          <li><b>02</b><h3>A person at the gate</h3><p>Confident cases run on their own. Unsure ones wait for someone to approve.</p></li>
-          <li><b>03</b><h3>Every step logged</h3><p>Each run leaves a trail, so you can see exactly what happened and why.</p></li>
-          <li><b>04</b><h3>Designed, not just wired</h3><p>Tools people don’t enjoy using get abandoned. The interface gets as much care as the logic.</p></li>
-          <li><b>05</b><h3>Live, not a demo</h3><p>Real data, real hosting, real users. A build counts when a team relies on it.</p></li>
-          <li><b>06</b><h3>Start small, then grow</h3><p>Automate the most painful step, prove it works, then take the next one.</p></li>
-        </ol>
-      </div>
-    </section>
-
     <!-- Experience -->
     <section id="experience" class="section dark">
       <div class="wrap exp">
         <div class="sec-head">
-          <p class="kicker">Experience</p>
+          <p class="kicker">The engineer</p>
           <h2>Checked by teams, judges <em>and real work.</em></h2>
+          <div class="me">
+            <img src="assets/katha.png" alt="Illustrated portrait of Katha at a laptop" width="400" height="400" loading="lazy" />
+            <p>I’m Katha, an AI Automation intern at Unison Globus. Automation is my background, so I build the whole line myself: design, database, code, integrations and hosting.</p>
+          </div>
         </div>
         <ol class="timeline">
           <li><span class="when">Now</span><div><h3>AI Automation Intern</h3><p class="org">Unison Globus</p><p>AI tools, agents and workflows, end to end: design, database, code, integrations and hosting.</p></div></li>
@@ -474,9 +618,9 @@
     <!-- Contact -->
     <section id="contact" class="section contact">
       <div class="wrap">
-        <p class="kicker">Contact</p>
-        <h2>Send me <em>the busywork.</em></h2>
-        <p class="sec-sub">Tell me the process that eats your week. I’ll say honestly if it’s worth automating.</p>
+        <p class="kicker">Next departure</p>
+        <h2>Where is your work <em>stuck?</em></h2>
+        <p class="sec-sub">Tell me the process that eats your week. I’ll say honestly whether it’s worth laying track for.</p>
         <div class="contact-grid">
           <a class="c-card" href="mailto:kathapawale321@gmail.com"><span>Email</span><b>kathapawale321@gmail.com</b></a>
           <a class="c-card" href="tel:+919913050853"><span>Phone</span><b>+91 99130 50853</b></a>
