@@ -3,3 +3,7 @@
 .vercel
 .env*
 *.md
+.vercel-ziu-team-backup
+wrangler.jsonc
+.wrangler
+.nojekyll
