@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Verilane illustration: one engine running many kinds of tests and returning a release decision">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f2a24"/>
+      <stop offset="1" stop-color="#123b33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#2fd3a5" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#2fd3a5" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <rect width="960" height="600" fill="url(#glow)"/>
+  <g fill="none" stroke="#ffffff" stroke-opacity=".06">
+    <path d="M0 100H960M0 200H960M0 300H960M0 400H960M0 500H960M120 0V600M240 0V600M360 0V600M480 0V600M600 0V600M720 0V600M840 0V600"/>
+  </g>
+  <g font-family="Inter, Helvetica, Arial, sans-serif">
+    <text x="72" y="118" fill="#ffffff" font-size="54" font-weight="700" letter-spacing="-1.5">Verilane</text>
+    <text x="74" y="156" fill="#9fe7cf" font-size="20" font-weight="500">QA for all our tools</text>
+
+    <g transform="translate(72 214)" font-size="18" fill="#e8fff7">
+      <g><rect width="380" height="52" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="28" cy="26" r="11" fill="#2fd3a5"/><path d="M22 26l4 4 8-8" stroke="#0f2a24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="32">Functional and end-to-end</text></g>
+      <g transform="translate(0 64)"><rect width="380" height="52" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="28" cy="26" r="11" fill="#2fd3a5"/><path d="M22 26l4 4 8-8" stroke="#0f2a24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="32">API and roles</text></g>
+      <g transform="translate(0 128)"><rect width="380" height="52" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="28" cy="26" r="11" fill="#f2b84b"/><path d="M28 20v8M28 32v1" stroke="#0f2a24" stroke-width="3" stroke-linecap="round"/><text x="54" y="32">Accessibility and performance</text></g>
+      <g transform="translate(0 192)"><rect width="380" height="52" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="28" cy="26" r="11" fill="#2fd3a5"/><path d="M22 26l4 4 8-8" stroke="#0f2a24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="32">Security: black, grey, white box</text></g>
+      <g transform="translate(0 256)"><rect width="380" height="52" rx="12" fill="#ffffff" fill-opacity=".07"/><circle cx="28" cy="26" r="11" fill="#2fd3a5"/><path d="M22 26l4 4 8-8" stroke="#0f2a24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="32">Live monitor</text></g>
+    </g>
+
+    <g transform="translate(540 214)">
+      <rect width="348" height="308" rx="22" fill="#ffffff"/>
+      <text x="32" y="56" fill="#5b6b66" font-size="16" font-weight="600" letter-spacing="1.2">RELEASE SIGN-OFF</text>
+      <rect x="32" y="84" width="284" height="92" rx="16" fill="#e6f7f1"/>
+      <text x="56" y="142" fill="#0b6b52" font-size="40" font-weight="800" letter-spacing="-1">GO</text>
+      <text x="130" y="126" fill="#0b6b52" font-size="15" font-weight="600">or GO WITH RISK</text>
+      <text x="130" y="148" fill="#0b6b52" font-size="15" font-weight="600">or NO-GO</text>
+      <text x="32" y="218" fill="#1d2a26" font-size="16" font-weight="600">Each failure explained:</text>
+      <text x="32" y="246" fill="#5b6b66" font-size="15">what happened · what it means</text>
+      <text x="32" y="270" fill="#5b6b66" font-size="15">what to do · what it couldn’t check</text>
+    </g>
+  </g>
+</svg>
