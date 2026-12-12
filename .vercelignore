@@ -7,3 +7,4 @@
 wrangler.jsonc
 .wrangler
 .nojekyll
+_build

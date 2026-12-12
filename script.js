@@ -58,11 +58,11 @@
 
   // Project filters
   const buttons = document.querySelectorAll('[data-filter]');
-  const cards = document.querySelectorAll('[data-grid] .card');
+  const groups = document.querySelectorAll('[data-group]');
   buttons.forEach(b => b.addEventListener('click', () => {
     buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
     const f = b.dataset.filter;
-    cards.forEach(c => { c.hidden = f !== 'all' && c.dataset.cat !== f; });
+    groups.forEach(g => { g.hidden = f !== 'all' && g.dataset.group !== f; });
   }));
 })();
 
@@ -74,7 +74,8 @@
   const $ = s => story.querySelector(s);
   const scene = $('[data-scene]'), world = $('[data-world]');
   const train = $('[data-train]'), train2 = $('[data-train2]');
-  const railNav = story.querySelector('.rail-nav');
+  const railNav = story.querySelector('.linemap');
+  const ORDER = ['platform', 'yard', 'track', 'signal', 'mainline'];
   const railLinks = [...story.querySelectorAll('[data-rail]')];
   const SVGNS = 'http://www.w3.org/2000/svg';
   const LABELS = {
@@ -244,8 +245,10 @@
     ch = name;
     scene.dataset.ch = name;
     scene.classList.toggle('built', !['platform', 'yard'].includes(name));
-    railLinks.forEach(a => a.classList.toggle('active', a.dataset.rail === name));
-    railNav.classList.toggle('night', name === 'signal');
+    railLinks.forEach(a => {
+      a.classList.toggle('active', a.dataset.rail === name);
+      a.classList.toggle('passed', ORDER.indexOf(a.dataset.rail) < ORDER.indexOf(name));
+    });
     clearInterval(cycle);
     if (prev === 'signal' && autoState === 'running') { clearTimers(); autoState = 'idle'; train2.classList.remove('run'); }
 
