@@ -26,21 +26,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('kp-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Katha Pawale","jobTitle":"AI Automation Developer","address":{"@type":"PostalAddress","addressLocality":"Vadodara","addressCountry":"IN"},"url":"https://kathapawale.github.io/","sameAs":["https://www.linkedin.com/in/katha-pawale-3954302a7","https://github.com/KathaPawale"]}</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
+
+  <!-- Opening: launch sequence -->
+  <div class="intro" data-intro role="dialog" aria-modal="true" aria-label="Intro">
+    <canvas class="intro-stars" data-intro-stars aria-hidden="true"></canvas>
+    <div class="intro-grid" aria-hidden="true"></div>
+    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+    <p class="intro-sys">MISSION CONTROL · KATHA.PORTFOLIO</p>
+    <p class="intro-lvl" data-intro-clock>T−00:00:10 · LAUNCH SEQUENCE</p>
+    <div class="intro-in">
+      <div class="intro-mark" aria-hidden="true"><span>KP</span><i></i></div>
+      <h1 class="intro-name">KATHA PAWALE</h1>
+      <p class="intro-sub"><span data-intro-sub></span><i class="caret"></i></p>
+      <div class="intro-check">
+        <ul data-intro-checks>
+          <li>Guidance · map the process</li>
+          <li>Engines · AI agents</li>
+          <li>Flight computer · human approval</li>
+          <li>Telemetry · every step logged</li>
+        </ul>
+        <div class="intro-bar"><i data-intro-bar></i></div>
+        <p class="intro-meta"><span data-intro-text>SYSTEMS CHECK</span><span><b data-intro-pct>0</b>%</span></p>
+      </div>
+      <button type="button" class="intro-start" data-intro-start disabled>START THE MISSION</button>
+      <p class="intro-hint">click · tap · or press Enter</p>
+    </div>
+    <button type="button" class="intro-skip" data-intro-skip>Skip intro ⏭</button>
+  </div>
+
 
   <header class="nav" data-nav>
     <div class="wrap nav-in">
       <a class="brand" href="#top" aria-label="Katha Pawale, home"><span class="brand-mark" aria-hidden="true">KP</span><span>Katha Pawale</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="#mission">The mission</a>
-        <a href="#work">Case studies</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
+        <a href="#work">Projects</a>
+        <a href="#experience">Journey</a>
         <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </nav>
       <a class="btn btn-light btn-sm nav-cta" href="#contact">Get in touch</a>
       <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" data-menu><span></span><span></span></button>
@@ -83,7 +111,8 @@
           <div class="copy">
             <p class="eyebrow">Katha Pawale <span></span> AI Automation Developer · Vadodara, India</p>
             <h1>AI does the heavy lifting.<br /><strong>You give the go.</strong></h1>
-            <p class="lede">I build AI agents and automations for finance, HR and operations teams. Scroll to watch one get built: assembled stage by stage, fired on the ground, and cleared by a person before it flies.</p>
+            <p class="lede">I build AI agents and automations for finance, HR and operations teams. Every one is built like a launch: assembled stage by stage, tested on the ground, and cleared by a person before it flies. Scroll to watch one go up.</p>
+            <p class="keyline">Your process is the payload. The automation is the rocket. You are mission control.</p>
             <div class="ctas">
               <a class="btn btn-accent" href="#ch-ground">Start the build <span aria-hidden="true">↓</span></a>
               <a class="btn btn-outline" href="#projects">See all 20 projects</a>
@@ -104,6 +133,7 @@
             <p class="label"><b>01</b>Parts · work done by hand</p>
             <h2>Most work is still pieces on the ground.</h2>
             <p>An invoice arrives by email. Someone copies it into Excel, checks the GSTIN, emails the vendor, chases approval on WhatsApp and updates the tracker. Every piece is real. None of them moves on its own.</p>
+            <p class="maps"><b>In your work</b>Your process today: useful steps, all done by hand.</p>
             <ul class="manual" aria-label="A typical manual process">
               <li><span>Copy into Excel</span><em>by hand</em></li>
               <li><span>Check the GSTIN</span><em>by hand</em></li>
@@ -122,6 +152,7 @@
             <p class="label"><b>02</b>Assembly · built stage by stage</p>
             <h2>A rocket is a set of decisions, stacked.</h2>
             <p>I map the process first, then build every stage myself.</p>
+            <p class="maps"><b>In your work</b>How I build it: six parts, each with one job.</p>
             <ol class="stages" data-stages>
               <li data-stage-n="1"><b>1</b><span><strong>Map</strong> <i>the launch mount</i><small>Everything stands on the plan: every manual step, written down first.</small></span></li>
               <li data-stage-n="2"><b>2</b><span><strong>Rules</strong> <i>the first stage</i><small>Formats, limits and duplicates, handled the same way every time.</small></span></li>
@@ -141,6 +172,7 @@
             <p class="label"><b>03</b>Static fire · tested on the ground</p>
             <h2>Every engine is fired before it flies.</h2>
             <p>Before anything goes live, it runs on real cases with the team watching. If a check fails on the ground, it never fails in front of a customer.</p>
+            <p class="maps"><b>In your work</b>Testing on real cases before anyone relies on it.</p>
             <ul class="checks" data-checks>
               <li><span>Real invoices read correctly</span><b>Pass</b></li>
               <li><span>Duplicates blocked</span><b>Pass</b></li>
@@ -159,6 +191,7 @@
             <p class="label"><b>04</b>Go / No-Go · a person gives the go</p>
             <h2 data-go-title>Then comes the poll.</h2>
             <p data-go-text>Before launch, every console reports GO or NO-GO. My automations work the same way: each check reports in, and anything unsure waits for the flight director. That’s you.</p>
+            <p class="maps"><b>In your work</b>Human approval: unsure cases wait for a person.</p>
             <div class="console" data-console>
               <p class="console-head"><span>Invoice 1042 · ₹48,200</span><span data-poll-state>Polling…</span></p>
               <ul data-poll>
@@ -184,6 +217,7 @@
             <p class="label"><b>05</b>Liftoff · approved work goes out</p>
             <h2>Liftoff.</h2>
             <p>Once a person clears it, the work goes out on its own: the invoice is paid, the vendor is updated, and every step is logged, so you can always see what happened and why.</p>
+            <p class="maps"><b>In your work</b>It runs by itself, and you can always see why.</p>
             <div class="telemetry" aria-label="Flight telemetry">
               <div><span>Altitude</span><b><em data-alt>0.00</em> km</b></div>
               <div><span>Velocity</span><b><em data-vel>0</em> km/h</b></div>
@@ -210,6 +244,7 @@
             <p class="label"><b>06</b>Orbit · people relying on it</p>
             <h2>Payload deployed. Built to stay up there.</h2>
             <p>A build counts when someone relies on it. ZIUAI Tracker reports the day to a founder. The Unison Direct report closes the month. Verilane checks our tools before they ship. Candlelit seats two people at one table, a city apart.</p>
+            <p class="maps"><b>In your work</b>In daily use: tools people rely on.</p>
             <ol class="events">
               <li data-event="6.15">Fairing separation</li>
               <li data-event="6.4">Payload deployed</li>
@@ -233,410 +268,137 @@
       </article>
     </section>
 
-    <!-- Case studies -->
+    <!-- Projects: main missions -->
     <section id="work" class="section">
       <div class="wrap">
         <div class="sec-head">
-          <p class="label"><b>06</b>Case studies</p>
-          <h2>Six builds, explained properly.</h2>
-          <p class="sec-sub">The problem, what I built, and what it’s built with.</p>
+          <p class="label"><b>07</b>Projects</p>
+          <h2>Six missions, flown for real.</h2>
+          <p class="sec-sub">The builds I’d show first. Pick one to see the problem, what I built, the decisions that made it work, and how it’s doing now.</p>
         </div>
-
-        <article class="case reveal">
-          <a class="frame" href="https://candlelit-date.pages.dev" target="_blank" rel="noopener"><div class="frame-bar"><i></i><i></i><i></i><span>candlelit-date.pages.dev</span></div><img src="assets/projects/candlelit.jpg" alt="Candlelit screenshot" width="1440" height="900" loading="lazy" /></a>
-          <div class="case-copy">
-            <p class="case-meta"><span class="case-n">01</span><span class="status ok">Live</span><span>Web app · 3D</span></p>
+        <div class="mtabs" role="tablist" aria-label="Main projects"><button type="button" role="tab" id="tab-candlelit" aria-controls="m-candlelit" aria-selected="true" data-mtab="candlelit"><span class="mt-n">No. 01</span><span class="mt-t">Candlelit</span><span class="mt-s status ok">Live</span></button><button type="button" role="tab" id="tab-taxworkspace" aria-controls="m-taxworkspace" aria-selected="false" data-mtab="taxworkspace"><span class="mt-n">No. 02</span><span class="mt-t">Taxworkspace (UK)</span><span class="mt-s status wait">In build</span></button><button type="button" role="tab" id="tab-verilane" aria-controls="m-verilane" aria-selected="false" data-mtab="verilane"><span class="mt-n">No. 03</span><span class="mt-t">Verilane</span><span class="mt-s status ok">In use</span></button><button type="button" role="tab" id="tab-leadmeridian" aria-controls="m-leadmeridian" aria-selected="false" data-mtab="leadmeridian"><span class="mt-n">No. 04</span><span class="mt-t">LeadMeridian</span><span class="mt-s status wait">In build</span></button><button type="button" role="tab" id="tab-tracker" aria-controls="m-tracker" aria-selected="false" data-mtab="tracker"><span class="mt-n">No. 05</span><span class="mt-t">ZIUAI Tracker</span><span class="mt-s status ok">Live</span></button><button type="button" role="tab" id="tab-unison" aria-controls="m-unison" aria-selected="false" data-mtab="unison"><span class="mt-n">No. 06</span><span class="mt-t">Unison Direct management report</span><span class="mt-s status ok">In use</span></button></div>
+        <article class="mpanel" role="tabpanel" id="m-candlelit" aria-labelledby="tab-candlelit" data-mpanel="candlelit">
+          <div class="mp-copy">
+            <p class="mp-meta"><span>Personal project</span><span class="status ok">Live</span><span>2026</span></p>
             <h3>Candlelit</h3>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Couples in different cities get a video call, not a date.</dd></div>
-              <div><dt>What I built</dt><dd>A shared candlelit table. Reserve a venue, send one link, then sit together at a photoreal restaurant with voice, optional video, a waiter, a printed menu and an invitation made for the occasion.</dd></div>
-              <div><dt>Built with</dt><dd><ul class="chips"><li>Next.js</li><li>Three.js</li><li>WebSockets</li><li>Cloudflare</li></ul></dd></div>
-            </dl>
-            <a class="cta-link" href="https://candlelit-date.pages.dev" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
+            <p class="mp-tag">A video call is not a date.</p>
+            <div class="mp-block"><h4>The problem</h4><p>Couples in different cities end up on a video call: two faces in boxes, nothing to share. It doesn’t feel like going out.</p></div>
+            <div class="mp-block"><h4>What I built</h4><p>A shared candlelit table. One person reserves a venue and sends a single link; both arrive at the same photoreal restaurant, order from a printed menu, and a waiter brings the food while they talk.</p></div>
+            <div class="mp-block"><h4>Key decisions</h4><dl class="decisions"><div class="dec"><dt>Voice first, video by consent</dt><dd>The two people talk by voice; video turns on only when both agree.</dd></div><div class="dec"><dt>A real photo, not a cartoon</dt><dd>Each venue is a real photographic view with your date seated across the table; the 3D room is there to look around.</dd></div><div class="dec"><dt>One decision per page</dt><dd>Booking is split into steps: table, time and light, invitation, send, each on its own page.</dd></div><div class="dec"><dt>Silence by default</dt><dd>Music stays off until someone presses play.</dd></div></dl></div>
+            <div class="mp-block"><h4>The result</h4><p>Live on Cloudflare. 100 server tests and 21 end-to-end tests pass.</p></div>
+            <div class="mp-foot"><ul class="chips"><li>Next.js</li><li>Three.js</li><li>WebSockets</li><li>Cloudflare</li></ul><div class="mp-links"><a href="https://candlelit-date.pages.dev" target="_blank" rel="noopener">candlelit-date.pages.dev<span aria-hidden="true"> ↗</span></a></div></div>
           </div>
+          <div class="mp-shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>candlelit-date.pages.dev</span></div><img src="assets/projects/candlelit.jpg" alt="Candlelit screenshot" loading="lazy" width="960" height="600" /></div></div>
         </article>
-
-        <article class="case flip reveal">
-          <a class="frame" href="https://ziuai-tracker.pages.dev" target="_blank" rel="noopener"><div class="frame-bar"><i></i><i></i><i></i><span>ziuai-tracker.pages.dev</span></div><img src="assets/projects/ziuai-tracker.jpg" alt="ZIUAI Tracker screenshot" width="960" height="600" loading="lazy" /></a>
-          <div class="case-copy">
-            <p class="case-meta"><span class="case-n">02</span><span class="status ok">Live</span><span>AI-team analytics</span></p>
-            <h3>ZIUAI Tracker</h3>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>A founder could not see what an AI team was working on, or how much it used AI tools, without asking.</dd></div>
-              <div><dt>What I built</dt><dd>Live status, work mix, focus time, AI-tool usage and day reports, fed by a Mac app and a browser extension. Used at ZIU AI.</dd></div>
-              <div><dt>Built with</dt><dd><ul class="chips"><li>React</li><li>Flask</li><li>PostgreSQL</li><li>Mac app</li><li>Chrome extension</li></ul></dd></div>
-            </dl>
-            <a class="cta-link" href="https://ziuai-tracker.pages.dev" target="_blank" rel="noopener">Visit live app <span aria-hidden="true">↗</span></a>
+        <article class="mpanel" role="tabpanel" id="m-taxworkspace" aria-labelledby="tab-taxworkspace" data-mpanel="taxworkspace" hidden>
+          <div class="mp-copy">
+            <p class="mp-meta"><span>Team project with a UK firm</span><span class="status wait">In build</span><span>2026</span></p>
+            <h3>Taxworkspace (UK)</h3>
+            <p class="mp-tag">Every figure should be able to say where it came from.</p>
+            <div class="mp-block"><h4>The problem</h4><p>Preparing a UK Self Assessment return means reading every client document, re-checking last year’s return and chasing missing papers, all by hand.</p></div>
+            <div class="mp-block"><h4>What I built</h4><p>A workspace for accountants. It reads and sorts each client’s documents, analyses last year’s return, works out what is needed this year, drafts questions for the client and prepares a reviewed draft tax computation with the SA100 entries.</p></div>
+            <div class="mp-block"><h4>Key decisions</h4><dl class="decisions"><div class="dec"><dt>Every figure keeps its source</dt><dd>Each number links back to the page, worksheet cell or text it came from.</dd></div><div class="dec"><dt>A reviewer at every step</dt><dd>The system prepares; a person approves each stage before the next one runs.</dd></div><div class="dec"><dt>Drafts only</dt><dd>It never files with HMRC or emails clients. Outputs are working papers for HMRC-recognised software.</dd></div><div class="dec"><dt>Only verified tax years</dt><dd>2024–25 and 2025–26 use that year’s HMRC forms; years without verified rules are blocked.</dd></div></dl></div>
+            <div class="mp-block"><h4>The result</h4><p>In build with the UK team, tested on synthetic sample clients. The screenshot shows sample data only.</p></div>
+            <div class="mp-foot"><ul class="chips"><li>React</li><li>TypeScript</li><li>Node.js</li><li>OCR</li><li>Human review</li></ul><div class="mp-links"><span class="muted">Private · no public link</span></div></div>
           </div>
+          <div class="mp-shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Sample clients</span></div><img src="assets/projects/uk-tax.jpg" alt="Taxworkspace (UK) screenshot" loading="lazy" width="960" height="600" /></div></div>
         </article>
-
-        <article class="case reveal">
-          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>Sample clients</span></div><img src="assets/projects/uk-tax.jpg" alt="Taxworkspace for UK Self Assessment screenshot" width="1440" height="900" loading="lazy" /></div>
-          <div class="case-copy">
-            <p class="case-meta"><span class="case-n">03</span><span class="status wait">In build</span><span>UK tax · team project</span></p>
-            <h3>Taxworkspace for UK Self Assessment</h3>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Preparing a UK return means reading every client document and re-checking last year’s return by hand.</dd></div>
-              <div><dt>What I built</dt><dd>Built with a UK team: it reads and sorts each client’s documents, analyses last year’s return, drafts client questions and a reviewed tax computation. Every figure links back to its source, and a reviewer approves each step.</dd></div>
-              <div><dt>Built with</dt><dd><ul class="chips"><li>React</li><li>TypeScript</li><li>Node.js</li><li>OCR</li><li>Human review</li></ul></dd></div>
-            </dl>
-            <span class="cta-note">Private client project · screenshot uses sample data</span>
-          </div>
-        </article>
-
-        <article class="case flip reveal">
-          <div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>LeadMeridian</span></div><img src="assets/projects/leadmeridian.jpg" alt="LeadMeridian screenshot" width="960" height="600" loading="lazy" /></div>
-          <div class="case-copy">
-            <p class="case-meta"><span class="case-n">04</span><span class="status wait">In build</span><span>Lead finder</span></p>
-            <h3>LeadMeridian</h3>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Sales teams either buy stale lead lists or search maps one business at a time.</dd></div>
-              <div><dt>What I built</dt><dd>Pick an industry and a place, from one town to a whole state. It finds every shop, clinic or CPA firm with phone, email, website and map, checks the emails, scores each lead and exports to a CRM. Industries are settings, not code.</dd></div>
-              <div><dt>Built with</dt><dd><ul class="chips"><li>Python</li><li>FastAPI</li><li>Open map data</li><li>DuckDB</li><li>Email checks</li></ul></dd></div>
-            </dl>
-            <span class="cta-note">Coming soon</span>
-          </div>
-        </article>
-
-        <article class="case reveal">
-          <div class="frame bare"><img src="assets/projects/verilane.svg" alt="Verilane screenshot" width="960" height="600" loading="lazy" /></div>
-          <div class="case-copy">
-            <p class="case-meta"><span class="case-n">05</span><span class="status ok">In use internally</span><span>QA testing tool</span></p>
+        <article class="mpanel" role="tabpanel" id="m-verilane" aria-labelledby="tab-verilane" data-mpanel="verilane" hidden>
+          <div class="mp-copy">
+            <p class="mp-meta"><span>Internal QA tool</span><span class="status ok">In use</span><span>2026</span></p>
             <h3>Verilane</h3>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Every tool we ship needs testing, and manual checks miss things.</dd></div>
-              <div><dt>What I built</dt><dd>Point it at a website, app, API or codebase. It works out what to test, runs the checks like a manual tester, watches live sites, and reports what broke, why, and what it could not check, ending in GO, GO WITH RISK or NO-GO.</dd></div>
-              <div><dt>Built with</dt><dd><ul class="chips"><li>Node.js</li><li>Next.js</li><li>Lighthouse</li><li>axe-core</li><li>Security testing</li></ul></dd></div>
-            </dl>
-            <span class="cta-note">Internal tool</span>
+            <p class="mp-tag">A test report should also say what it couldn’t check.</p>
+            <div class="mp-block"><h4>The problem</h4><p>Every tool we ship needs testing, and manual checks miss things: a total that doesn’t add up, a button only admins should see.</p></div>
+            <div class="mp-block"><h4>What I built</h4><p>A QA hub for all our tools. Point it at a website, app, API or codebase; it works out what to test, runs the checks like a manual tester, watches live sites, and ends with GO, GO WITH RISK or NO-GO.</p></div>
+            <div class="mp-block"><h4>Key decisions</h4><dl class="decisions"><div class="dec"><dt>No AI-only bugs</dt><dd>A bug found by the AI tester counts only after it fails 3 of 3 fresh replays without AI and passes a separate review.</dd></div><div class="dec"><dt>Safe on production</dt><dd>It stays read-only on live systems unless a run is confirmed by name.</dd></div><div class="dec"><dt>Answers in plain words</dt><dd>Every failure says what happened, what it means and what to do.</dd></div><div class="dec"><dt>Say what wasn’t checked</dt><dd>Each report lists what it could not test, so a pass is never assumed.</dd></div></dl></div>
+            <div class="mp-block"><h4>The result</h4><p>On its benchmark it finds 21 of 21 planted defects with 0 false positives across 318 checks.</p></div>
+            <div class="mp-foot"><ul class="chips"><li>Node.js</li><li>Next.js</li><li>Lighthouse</li><li>axe-core</li><li>Security testing</li></ul><div class="mp-links"><span class="muted">Private · no public link</span></div></div>
           </div>
+          <div class="mp-shot"><div class="frame bare"><img class="contain" src="assets/projects/verilane.svg" alt="Verilane screenshot" loading="lazy" width="960" height="600" /></div></div>
         </article>
-
-        <article class="case flip reveal">
-          <a class="frame" href="https://ziu-dot-website.vercel.app" target="_blank" rel="noopener"><div class="frame-bar"><i></i><i></i><i></i><span>ziu-dot-website.vercel.app</span></div><video src="assets/projects/dot-website.mp4" poster="assets/projects/dot-website.jpg" muted loop playsinline preload="none" data-autoplay aria-label="Dot and the ZIU AI website screen recording"></video></a>
-          <div class="case-copy">
-            <p class="case-meta"><span class="case-n">06</span><span class="status ok">Live</span><span>Website + assistant</span></p>
-            <h3>Dot and the ZIU AI website</h3>
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>Visitors have questions about the company when nobody is around to answer.</dd></div>
-              <div><dt>What I built</dt><dd>An animated company site with Dot, an assistant that takes voice and documents and streams its answers.</dd></div>
-              <div><dt>Built with</dt><dd><ul class="chips"><li>Astro</li><li>TypeScript</li><li>Claude API</li><li>Voice</li></ul></dd></div>
-            </dl>
-            <a class="cta-link" href="https://ziu-dot-website.vercel.app" target="_blank" rel="noopener">Visit live site <span aria-hidden="true">↗</span></a>
+        <article class="mpanel" role="tabpanel" id="m-leadmeridian" aria-labelledby="tab-leadmeridian" data-mpanel="leadmeridian" hidden>
+          <div class="mp-copy">
+            <p class="mp-meta"><span>Lead finder</span><span class="status wait">In build</span><span>2026</span></p>
+            <h3>LeadMeridian</h3>
+            <p class="mp-tag">Good leads start with the whole map, not a bought list.</p>
+            <div class="mp-block"><h4>The problem</h4><p>Sales teams either buy stale lead lists or search maps one business at a time.</p></div>
+            <div class="mp-block"><h4>What I built</h4><p>Pick an industry and a place, from one town to a whole state. It finds every shop, clinic or CPA firm with phone, email, website and map, checks the details, scores each lead and exports it.</p></div>
+            <div class="mp-block"><h4>Key decisions</h4><dl class="decisions"><div class="dec"><dt>Industries are settings</dt><dd>Retail, doctors, CPA firms or water: choose from a list you can edit, with no code changes.</dd></div><div class="dec"><dt>Open data first</dt><dd>Listings come from free open map data: OpenStreetMap and Overture Maps.</dd></div><div class="dec"><dt>Follow the source’s rules</dt><dd>Google is used only to find a business’s website, because its terms forbid copying listings.</dd></div><div class="dec"><dt>Check before scoring</dt><dd>Emails and website ownership are checked before a lead is scored.</dd></div></dl></div>
+            <div class="mp-block"><h4>The result</h4><p>In build. Exports to CRM, Excel and map files.</p></div>
+            <div class="mp-foot"><ul class="chips"><li>Python</li><li>FastAPI</li><li>Open map data</li><li>DuckDB</li></ul><div class="mp-links"><span class="muted">Private · no public link</span></div></div>
           </div>
+          <div class="mp-shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>LeadMeridian</span></div><img src="assets/projects/leadmeridian.jpg" alt="LeadMeridian screenshot" loading="lazy" width="960" height="600" /></div></div>
+        </article>
+        <article class="mpanel" role="tabpanel" id="m-tracker" aria-labelledby="tab-tracker" data-mpanel="tracker" hidden>
+          <div class="mp-copy">
+            <p class="mp-meta"><span>ZIU AI</span><span class="status ok">Live</span><span>2026</span></p>
+            <h3>ZIUAI Tracker</h3>
+            <p class="mp-tag">A founder shouldn’t have to ask what the team did today.</p>
+            <div class="mp-block"><h4>The problem</h4><p>A founder could not see what an AI team was working on, or how much it used AI tools, without asking each person.</p></div>
+            <div class="mp-block"><h4>What I built</h4><p>Analytics for an AI team: live status, work mix, focus time, AI-tool usage and a report for each day.</p></div>
+            <div class="mp-block"><h4>Key decisions</h4><dl class="decisions"><div class="dec"><dt>Collected where work happens</dt><dd>A Mac app and a browser extension feed it automatically.</dd></div><div class="dec"><dt>One page for the founder</dt><dd>Status, work mix, focus time and AI-tool usage in one view, with a daily report.</dd></div></dl></div>
+            <div class="mp-block"><h4>The result</h4><p>Live and used at ZIU AI.</p></div>
+            <div class="mp-foot"><ul class="chips"><li>React</li><li>Flask</li><li>PostgreSQL</li><li>Mac app</li><li>Chrome extension</li></ul><div class="mp-links"><a href="https://ziuai-tracker.pages.dev" target="_blank" rel="noopener">ziuai-tracker.pages.dev<span aria-hidden="true"> ↗</span></a></div></div>
+          </div>
+          <div class="mp-shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>ziuai-tracker.pages.dev</span></div><img src="assets/projects/ziuai-tracker.jpg" alt="ZIUAI Tracker screenshot" loading="lazy" width="960" height="600" /></div></div>
+        </article>
+        <article class="mpanel" role="tabpanel" id="m-unison" aria-labelledby="tab-unison" data-mpanel="unison" hidden>
+          <div class="mp-copy">
+            <p class="mp-meta"><span>Internal tool</span><span class="status ok">In use</span><span>2026</span></p>
+            <h3>Unison Direct management report</h3>
+            <p class="mp-tag">Month-end should start with an upload.</p>
+            <div class="mp-block"><h4>The problem</h4><p>The monthly management report was put together by hand from a workbook.</p></div>
+            <div class="mp-block"><h4>What I built</h4><p>Upload the workbook, review the dashboard, adjust values and export the finished report as PDF or Excel.</p></div>
+            <div class="mp-block"><h4>Key decisions</h4><dl class="decisions"><div class="dec"><dt>See the impact first</dt><dd>Changing a value shows its impact before the report goes out.</dd></div><div class="dec"><dt>Two formats</dt><dd>The same report exports as PDF for reading and Excel for working.</dd></div><div class="dec"><dt>AI for the words</dt><dd>Groq writes the narrative summaries; the numbers come from the workbook.</dd></div></dl></div>
+            <div class="mp-block"><h4>The result</h4><p>Used internally for the monthly report.</p></div>
+            <div class="mp-foot"><ul class="chips"><li>JavaScript</li><li>xlsx</li><li>jsPDF</li><li>Groq AI</li></ul><div class="mp-links"><a href="https://unison-direct-management-report.vercel.app" target="_blank" rel="noopener">Live app<span aria-hidden="true"> ↗</span></a><a href="https://github.com/ziuai/unison-direct-management-report" target="_blank" rel="noopener">Code<span aria-hidden="true"> ↗</span></a></div></div>
+          </div>
+          <div class="mp-shot"><div class="frame"><div class="frame-bar"><i></i><i></i><i></i><span>unison-direct-management-report.vercel.app</span></div><img src="assets/projects/management-report.jpg" alt="Unison Direct management report screenshot" loading="lazy" width="960" height="600" /></div></div>
         </article>
       </div>
     </section>
 
-    <!-- All projects -->
+    <!-- Projects: everything else -->
     <section id="projects" class="section alt">
       <div class="wrap">
-        <div class="sec-head row">
-          <div>
-            <p class="label"><b>07</b>Project index</p>
-            <h2>All 20 projects.</h2>
-          </div>
-          <div class="filters" role="group" aria-label="Show projects">
-            <button type="button" aria-pressed="true" data-filter="all">All <b>20</b></button>
-            <button type="button" aria-pressed="false" data-filter="live">Live &amp; in use <b>8</b></button>
-            <button type="button" aria-pressed="false" data-filter="build">In build <b>9</b></button>
-            <button type="button" aria-pressed="false" data-filter="oss">Open source <b>3</b></button>
-          </div>
+        <div class="sec-head">
+          <p class="label"><b>08</b>More launches</p>
+          <h2>14 more, from websites to AI agents.</h2>
+          <p class="sec-sub">Each one solves a single problem. Some are live, some are on the pad, and three are open source.</p>
         </div>
-
-        <div class="group" data-group="live">
-          <div class="group-head">
-            <h3><span class="dot ok" aria-hidden="true"></span>Live & in use<b>8</b></h3>
-            <p>Running in production, or used every day by a team.</p>
-          </div>
-          <div class="index-head" aria-hidden="true"><span>#</span><span></span><span>Project</span><span>What it does</span><span>Built with</span><span>Status</span><span>Links</span></div>
-          <ul class="index">
-            <li class="row">
-              <span class="row-n">01</span>
-              <div class="thumb"><img src="assets/projects/candlelit.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Candlelit<span class="new">New</span></h4>
-                <p class="row-type">Web app · 3D</p>
-              </div>
-              <p class="row-desc">A virtual date night for two people in different cities: reserve a table, send one link, then sit together at a photoreal venue.</p>
-              <div class="row-stack"><ul class="chips"><li>Next.js</li><li>Three.js</li><li>WebSockets</li><li>Cloudflare</li></ul></div>
-              <div class="row-status"><span class="status ok">Live</span></div>
-              <div class="row-links"><a href="https://candlelit-date.pages.dev" target="_blank" rel="noopener">Live site<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">02</span>
-              <div class="thumb"><img src="assets/projects/ziuai-tracker.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>ZIUAI Tracker</h4>
-                <p class="row-type">AI-team analytics</p>
-              </div>
-              <p class="row-desc">Live status, work mix, focus time, AI-tool usage and day reports for the founder, with a Mac app and a browser extension.</p>
-              <div class="row-stack"><ul class="chips"><li>React</li><li>Flask</li><li>PostgreSQL</li><li>Mac app</li></ul></div>
-              <div class="row-status"><span class="status ok">Live</span></div>
-              <div class="row-links"><a href="https://ziuai-tracker.pages.dev" target="_blank" rel="noopener">Live app<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">03</span>
-              <div class="thumb contain"><img src="assets/projects/verilane.svg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Verilane<span class="new">New</span></h4>
-                <p class="row-type">QA testing tool · internal</p>
-              </div>
-              <p class="row-desc">Works out what to test in a website, app, API or codebase, runs the checks, watches live sites and ends with GO or NO-GO.</p>
-              <div class="row-stack"><ul class="chips"><li>Node.js</li><li>Next.js</li><li>Lighthouse</li><li>axe-core</li></ul></div>
-              <div class="row-status"><span class="status ok">In use</span></div>
-              <div class="row-links"><span class="muted">Internal tool</span></div>
-            </li>
-            <li class="row">
-              <span class="row-n">04</span>
-              <div class="thumb"><img src="assets/projects/management-report.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Unison Direct management report</h4>
-                <p class="row-type">Internal tool</p>
-              </div>
-              <p class="row-desc">Turns an Excel workbook into the monthly management report, as PDF or Excel, with AI summaries.</p>
-              <div class="row-stack"><ul class="chips"><li>JavaScript</li><li>xlsx</li><li>jsPDF</li><li>Groq AI</li></ul></div>
-              <div class="row-status"><span class="status ok">In use</span></div>
-              <div class="row-links"><a href="https://unison-direct-management-report.vercel.app" target="_blank" rel="noopener">Live app<span aria-hidden="true">↗</span></a><a href="https://github.com/ziuai/unison-direct-management-report" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">05</span>
-              <div class="thumb"><img src="assets/projects/dot-website.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Dot and the ZIU AI website</h4>
-                <p class="row-type">Website + assistant</p>
-              </div>
-              <p class="row-desc">Company site with Dot, an assistant that takes voice and documents and streams its answers.</p>
-              <div class="row-stack"><ul class="chips"><li>Astro</li><li>TypeScript</li><li>Claude API</li></ul></div>
-              <div class="row-status"><span class="status ok">Live</span></div>
-              <div class="row-links"><a href="https://ziu-dot-website.vercel.app" target="_blank" rel="noopener">Live site<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">06</span>
-              <div class="thumb"><img src="assets/projects/dtaxo-website.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>DTAXO website</h4>
-                <p class="row-type">Website</p>
-              </div>
-              <p class="row-desc">Website for an AI tax-preparation platform for CPA firms: hero, features and security, fully responsive.</p>
-              <div class="row-stack"><ul class="chips"><li>Website</li><li>Motion</li><li>Responsive</li></ul></div>
-              <div class="row-status"><span class="status ok">Live</span></div>
-              <div class="row-links"><a href="https://dtaxo.com" target="_blank" rel="noopener">Live site<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">07</span>
-              <div class="thumb"><img src="assets/projects/impactful-pitch.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Impactful Pitch website</h4>
-                <p class="row-type">Website</p>
-              </div>
-              <p class="row-desc">Marketing site for a fundraising-support company.</p>
-              <div class="row-stack"><ul class="chips"><li>TypeScript</li><li>Responsive</li><li>Vercel</li></ul></div>
-              <div class="row-status"><span class="status ok">Live</span></div>
-              <div class="row-links"><a href="https://influencer-tracking-system.vercel.app" target="_blank" rel="noopener">Live site<span aria-hidden="true">↗</span></a><a href="https://github.com/KathaPawale/Influencer-Tracking-System" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">08</span>
-              <div class="thumb"><img src="assets/projects/gst-calculator.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>GST calculator</h4>
-                <p class="row-type">Tool</p>
-              </div>
-              <p class="row-desc">Instant GST across tax slabs, with an invoice builder, in a single file.</p>
-              <div class="row-stack"><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul></div>
-              <div class="row-status"><span class="status ok">Live</span></div>
-              <div class="row-links"><a href="https://gst-calculator-alpha-three.vercel.app" target="_blank" rel="noopener">Live app<span aria-hidden="true">↗</span></a><a href="https://github.com/KathaPawale/-gst-calculator" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-          </ul>
+        <div class="more">
+        <div class="more-group"><h3><span class="dot ok" aria-hidden="true"></span>Live & in use <b>4</b></h3><ul class="more-list"><li><h4><a href="https://ziu-dot-website.vercel.app" target="_blank" rel="noopener">Dot and the ZIU AI website</a><span class="status ok">Live</span></h4><p>Company site with Dot, an assistant that takes voice and documents and streams its answers.</p><p class="more-meta">Astro · TypeScript · Claude API</p></li><li><h4><a href="https://dtaxo.com" target="_blank" rel="noopener">DTAXO website</a><span class="status ok">Live</span></h4><p>Website for an AI tax-preparation platform for CPA firms: hero, features and security, fully responsive.</p><p class="more-meta">Website · Motion · Responsive</p></li><li><h4><a href="https://influencer-tracking-system.vercel.app" target="_blank" rel="noopener">Impactful Pitch website</a><span class="status ok">Live</span></h4><p>Marketing site for a fundraising-support company.</p><p class="more-meta">TypeScript · Responsive · Vercel · <a href="https://github.com/KathaPawale/Influencer-Tracking-System" target="_blank" rel="noopener">Code</a></p></li><li><h4><a href="https://gst-calculator-alpha-three.vercel.app" target="_blank" rel="noopener">GST calculator</a><span class="status ok">Live</span></h4><p>Instant GST across tax slabs, with an invoice builder, in a single file.</p><p class="more-meta">HTML · CSS · JavaScript · <a href="https://github.com/KathaPawale/-gst-calculator" target="_blank" rel="noopener">Code</a></p></li></ul></div>
+        <div class="more-group"><h3><span class="dot wait" aria-hidden="true"></span>In build <b>7</b></h3><ul class="more-list"><li><h4><a href="https://candidate-mine.vercel.app" target="_blank" rel="noopener">Talent Mining</a><span class="status wait">Final demo soon</span></h4><p>Describe a role; the agent sources, scores and shortlists LinkedIn candidates.</p><p class="more-meta">AI agent · Sourcing · Scoring · <a href="https://github.com/ziuai/candidate-mine" target="_blank" rel="noopener">Code</a></p></li><li><h4><a href="https://talentmine.vercel.app" target="_blank" rel="noopener">Lead Mining</a><span class="status wait">In build</span></h4><p>Finds companies hiring for your roles: warm leads, not cold lists.</p><p class="more-meta">Hiring signals · Company leads · Google sign-in · <a href="https://github.com/ziuai/Talentmine" target="_blank" rel="noopener">Code</a></p></li><li><h4><a href="https://github.com/KathaPawale/NEXUS" target="_blank" rel="noopener">NEXUS</a><span class="status wait">Coming soon</span></h4><p>One prompt, many models: chat with them, compare them, or fuse their answers.</p><p class="more-meta">Multi-model · Web search · Compare · Fusion</p></li><li><h4><a href="https://github.com/ziuai/Benifacts" target="_blank" rel="noopener">Benifacts website</a><span class="status wait">Coming soon</span></h4><p>Homepage redesign for a UK and US accountancy firm.</p><p class="more-meta">React · TanStack Start · GitHub Actions</p></li><li><h4><a href="https://github.com/KathaZIUai/ziu-learn" target="_blank" rel="noopener">ZIU Learn</a><span class="status wait">In build</span></h4><p>Security training: seven video lessons and a final test.</p><p class="more-meta">Next.js · Video lessons · Assessment</p></li><li><h4><a href="https://github.com/ziuai/taskflow-management" target="_blank" rel="noopener">UG Task Manager</a><span class="status wait">Final demo soon</span></h4><p>Nine-stage delivery pipeline with assignments and a client view.</p><p class="more-meta">Pipeline · Assignments · Client view</p></li><li><h4><span>ZIU HR · OKR</span><span class="status wait">In build</span></h4><p>Employee records, appraisals and quarterly goals in one place.</p><p class="more-meta">HR · Appraisals · OKRs</p></li></ul></div>
+        <div class="more-group"><h3><span class="dot oss" aria-hidden="true"></span>Open source <b>3</b></h3><ul class="more-list"><li><h4><a href="https://github.com/KathaPawale/Impactful-operations" target="_blank" rel="noopener">Impactful Operations</a><span class="status oss">Open source</span></h4><p>Tasks, team, timeline, analytics and payment reminders.</p><p class="more-meta">React · TypeScript · Excel export</p></li><li><h4><a href="https://github.com/KathaPawale/taskflow" target="_blank" rel="noopener">TaskFlow</a><span class="status oss">Open source</span></h4><p>Kanban tasks with Google OAuth and email alerts. Front end on Vercel, back end on Railway.</p><p class="more-meta">React · Node.js · Google OAuth</p></li><li><h4><a href="https://github.com/KathaPawale/react-auth-app" target="_blank" rel="noopener">react-auth-app</a><span class="status oss">Open source</span></h4><p>Firebase Google sign-in, protected routes and 24-hour sessions, on Vercel.</p><p class="more-meta">React · Firebase · Tailwind</p></li></ul></div>
         </div>
-        <div class="group" data-group="build">
-          <div class="group-head">
-            <h3><span class="dot wait" aria-hidden="true"></span>In build<b>9</b></h3>
-            <p>Being built now. Demos and launches coming.</p>
-          </div>
-          <div class="index-head" aria-hidden="true"><span>#</span><span></span><span>Project</span><span>What it does</span><span>Built with</span><span>Status</span><span>Links</span></div>
-          <ul class="index">
-            <li class="row">
-              <span class="row-n">09</span>
-              <div class="thumb"><img src="assets/projects/uk-tax.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Taxworkspace (UK)<span class="new">New</span></h4>
-                <p class="row-type">UK tax · team project</p>
-              </div>
-              <p class="row-desc">Prepares UK Self Assessment working papers: reads client documents, analyses last year’s return, drafts client questions and a reviewed tax computation.</p>
-              <div class="row-stack"><ul class="chips"><li>React</li><li>TypeScript</li><li>Node.js</li><li>OCR</li></ul></div>
-              <div class="row-status"><span class="status wait">In build</span></div>
-              <div class="row-links"><span class="muted">Private client project</span></div>
-            </li>
-            <li class="row">
-              <span class="row-n">10</span>
-              <div class="thumb"><img src="assets/projects/leadmeridian.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>LeadMeridian</h4>
-                <p class="row-type">Lead finder</p>
-              </div>
-              <p class="row-desc">Every shop, clinic or CPA firm in a town or a whole state, with phone, email, website and map, then checks and scores each lead.</p>
-              <div class="row-stack"><ul class="chips"><li>Python</li><li>FastAPI</li><li>Open map data</li><li>DuckDB</li></ul></div>
-              <div class="row-status"><span class="status wait">In build</span></div>
-              <div class="row-links"><span class="muted">Coming soon</span></div>
-            </li>
-            <li class="row">
-              <span class="row-n">11</span>
-              <div class="thumb"><img src="assets/projects/candidatemine.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Talent Mining</h4>
-                <p class="row-type">AI agent</p>
-              </div>
-              <p class="row-desc">Describe a role; the agent sources, scores and shortlists LinkedIn candidates.</p>
-              <div class="row-stack"><ul class="chips"><li>AI agent</li><li>Sourcing</li><li>Scoring</li></ul></div>
-              <div class="row-status"><span class="status wait">Final demo soon</span></div>
-              <div class="row-links"><a href="https://candidate-mine.vercel.app" target="_blank" rel="noopener">Live app<span aria-hidden="true">↗</span></a><a href="https://github.com/ziuai/candidate-mine" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">12</span>
-              <div class="thumb"><img src="assets/projects/talentmine.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Lead Mining</h4>
-                <p class="row-type">AI agent</p>
-              </div>
-              <p class="row-desc">Finds companies hiring for your roles: warm leads, not cold lists.</p>
-              <div class="row-stack"><ul class="chips"><li>Hiring signals</li><li>Company leads</li><li>Google sign-in</li></ul></div>
-              <div class="row-status"><span class="status wait">In build</span></div>
-              <div class="row-links"><a href="https://talentmine.vercel.app" target="_blank" rel="noopener">Live app<span aria-hidden="true">↗</span></a><a href="https://github.com/ziuai/Talentmine" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">13</span>
-              <div class="thumb"><img src="assets/projects/nexus.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>NEXUS</h4>
-                <p class="row-type">AI app</p>
-              </div>
-              <p class="row-desc">One prompt, many models: chat with them, compare them, or fuse their answers.</p>
-              <div class="row-stack"><ul class="chips"><li>Multi-model</li><li>Web search</li><li>Compare · Fusion</li></ul></div>
-              <div class="row-status"><span class="status wait">Coming soon</span></div>
-              <div class="row-links"><a href="https://github.com/KathaPawale/NEXUS" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">14</span>
-              <div class="thumb"><img src="assets/projects/benifacts.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Benifacts website</h4>
-                <p class="row-type">Website redesign</p>
-              </div>
-              <p class="row-desc">Homepage redesign for a UK and US accountancy firm.</p>
-              <div class="row-stack"><ul class="chips"><li>React</li><li>TanStack Start</li><li>GitHub Actions</li></ul></div>
-              <div class="row-status"><span class="status wait">Coming soon</span></div>
-              <div class="row-links"><a href="https://github.com/ziuai/Benifacts" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">15</span>
-              <div class="thumb"><img src="assets/projects/ziu-learn.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>ZIU Learn</h4>
-                <p class="row-type">Learning platform</p>
-              </div>
-              <p class="row-desc">Security training: seven video lessons and a final test.</p>
-              <div class="row-stack"><ul class="chips"><li>Next.js</li><li>Video lessons</li><li>Assessment</li></ul></div>
-              <div class="row-status"><span class="status wait">In build</span></div>
-              <div class="row-links"><a href="https://github.com/KathaZIUai/ziu-learn" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">16</span>
-              <div class="thumb mono" aria-hidden="true"><span>UG</span></div>
-              <div class="row-main">
-                <h4>UG Task Manager</h4>
-                <p class="row-type">Platform</p>
-              </div>
-              <p class="row-desc">Nine-stage delivery pipeline with assignments and a client view.</p>
-              <div class="row-stack"><ul class="chips"><li>Pipeline</li><li>Assignments</li><li>Client view</li></ul></div>
-              <div class="row-status"><span class="status wait">Final demo soon</span></div>
-              <div class="row-links"><a href="https://github.com/ziuai/taskflow-management" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">17</span>
-              <div class="thumb mono" aria-hidden="true"><span>HR</span></div>
-              <div class="row-main">
-                <h4>ZIU HR · OKR</h4>
-                <p class="row-type">Platform</p>
-              </div>
-              <p class="row-desc">Employee records, appraisals and quarterly goals in one place.</p>
-              <div class="row-stack"><ul class="chips"><li>HR</li><li>Appraisals</li><li>OKRs</li></ul></div>
-              <div class="row-status"><span class="status wait">In build</span></div>
-              <div class="row-links"><span class="muted">Internal</span></div>
-            </li>
-          </ul>
-        </div>
-        <div class="group" data-group="oss">
-          <div class="group-head">
-            <h3><span class="dot oss" aria-hidden="true"></span>Open source<b>3</b></h3>
-            <p>Code anyone can read and reuse.</p>
-          </div>
-          <div class="index-head" aria-hidden="true"><span>#</span><span></span><span>Project</span><span>What it does</span><span>Built with</span><span>Status</span><span>Links</span></div>
-          <ul class="index">
-            <li class="row">
-              <span class="row-n">18</span>
-              <div class="thumb"><img src="assets/projects/impactful-operations.jpg" alt="" loading="lazy" width="320" height="200" /></div>
-              <div class="row-main">
-                <h4>Impactful Operations</h4>
-                <p class="row-type">Operations app</p>
-              </div>
-              <p class="row-desc">Tasks, team, timeline, analytics and payment reminders.</p>
-              <div class="row-stack"><ul class="chips"><li>React</li><li>TypeScript</li><li>Excel export</li></ul></div>
-              <div class="row-status"><span class="status oss">Open source</span></div>
-              <div class="row-links"><a href="https://github.com/KathaPawale/Impactful-operations" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">19</span>
-              <div class="thumb mono" aria-hidden="true"><span>TF</span></div>
-              <div class="row-main">
-                <h4>TaskFlow</h4>
-                <p class="row-type">Resume project</p>
-              </div>
-              <p class="row-desc">Kanban tasks with Google OAuth and email alerts. Front end on Vercel, back end on Railway.</p>
-              <div class="row-stack"><ul class="chips"><li>React</li><li>Node.js</li><li>Google OAuth</li></ul></div>
-              <div class="row-status"><span class="status oss">Open source</span></div>
-              <div class="row-links"><a href="https://github.com/KathaPawale/taskflow" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-            <li class="row">
-              <span class="row-n">20</span>
-              <div class="thumb mono" aria-hidden="true"><span>RA</span></div>
-              <div class="row-main">
-                <h4>react-auth-app</h4>
-                <p class="row-type">Resume project</p>
-              </div>
-              <p class="row-desc">Firebase Google sign-in, protected routes and 24-hour sessions, on Vercel.</p>
-              <div class="row-stack"><ul class="chips"><li>React</li><li>Firebase</li><li>Tailwind</li></ul></div>
-              <div class="row-status"><span class="status oss">Open source</span></div>
-              <div class="row-links"><a href="https://github.com/KathaPawale/react-auth-app" target="_blank" rel="noopener">Code<span aria-hidden="true">↗</span></a></div>
-            </li>
-          </ul>
-        </div>
-
         <p class="gh-note">Code on GitHub: <a href="https://github.com/KathaPawale?tab=repositories" target="_blank" rel="noopener">@KathaPawale</a> · <a href="https://github.com/KathaZIUai?tab=repositories" target="_blank" rel="noopener">@KathaZIUai</a></p>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section">
-      <div class="wrap exp">
+    <!-- Journey -->
+    <section id="experience" class="section journey">
+      <div class="wrap">
         <div class="sec-head">
-          <p class="label"><b>08</b>Experience</p>
-          <h2>Checked by teams, judges and real work.</h2>
-          <p class="sec-sub">AI Automation intern at Unison Globus. Automation is my background, so I build the whole system myself: design, database, code, integrations and hosting.</p>
+          <p class="label"><b>09</b>Journey</p>
+          <h2>Where I’ve learned and worked.</h2>
+          <p class="sec-sub">Every role added a stage. Automation is my background, so today I build the whole system myself: design, database, code, integrations and hosting.</p>
         </div>
-        <ol class="timeline">
-          <li><span class="when">Now</span><div><h3>AI Automation Intern</h3><p class="org">Unison Globus</p><p>AI tools, agents and workflows, end to end: design, database, code, integrations and hosting.</p></div></li>
-          <li><span class="when">Jan – Mar 2026</span><div><h3>Frontend Developer Intern</h3><p class="org">Impactful Pitch</p><p>Built two company websites and live features with React, Next.js and Tailwind, plus Node.js, Express, MongoDB and Supabase APIs.</p></div></li>
-          <li><span class="when">2023 – 2026</span><div><h3>B.Tech, Computer Engineering</h3><p class="org">Birla Vishvakarma Mahavidyalaya, Anand</p><p>CSI Team Head · SSIP 2.0 team member.</p></div></li>
-          <li><span class="when">Dec 2023 – Jan 2024</span><div><h3>Frontend Developer Intern</h3><p class="org">Code Phonix</p><p>Built a portfolio resume and a responsive login form in HTML, CSS and React.</p></div></li>
-          <li><span class="when">Apr – May 2022</span><div><h3>Python Developer Intern</h3><p class="org">Arth Technology</p><p>Found, connected and analysed datasets with Python and PyCharm.</p></div></li>
-          <li><span class="when">2020 – 2023</span><div><h3>Diploma, Information Technology</h3><p class="org">Parul University, Vadodara</p></div></li>
-        </ol>
+        <div class="jline" data-jline>
+          <div class="jl-track" aria-hidden="true"><i data-jl-fill></i><span class="jl-rocket" data-jl-rocket><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L18 15l-2 1.2-1-1.7h-6l-1 1.7L6 15l1.5-2.5C7.5 8 9 4.5 12 2Z" fill="currentColor"/><circle cx="12" cy="9" r="1.6" fill="#07090d"/><path d="M10.5 16.5h3L12 21Z" fill="#ff9a5c"/></svg></span></div>
+          <ol class="jl-list">
+            <li class="jl-item left now"><div class="jl-card"><p class="jl-when">Now</p><h3>AI Automation Intern</h3><p class="jl-org">Unison Globus</p><p>AI tools, agents and workflows, end to end: design, database, code, integrations and hosting.</p></div></li>
+            <li class="jl-item right"><div class="jl-card"><p class="jl-when">Jan – Mar 2026</p><h3>Frontend Developer Intern</h3><p class="jl-org">Impactful Pitch</p><p>Built two company websites and live features with React, Next.js and Tailwind, plus Node.js, Express, MongoDB and Supabase APIs.</p></div></li>
+            <li class="jl-item left edu"><div class="jl-card"><p class="jl-when">2023 – 2026 · education</p><h3>B.Tech, Computer Engineering</h3><p class="jl-org">Birla Vishvakarma Mahavidyalaya, Anand</p><p>CSI Team Head · SSIP 2.0 team member.</p></div></li>
+            <li class="jl-item right"><div class="jl-card"><p class="jl-when">Dec 2023 – Jan 2024</p><h3>Frontend Developer Intern</h3><p class="jl-org">Code Phonix</p><p>Built a portfolio resume and a responsive login form in HTML, CSS and React.</p></div></li>
+            <li class="jl-item left"><div class="jl-card"><p class="jl-when">Apr – May 2022</p><h3>Python Developer Intern</h3><p class="jl-org">Arth Technology</p><p>Found, connected and analysed datasets with Python and PyCharm.</p></div></li>
+            <li class="jl-item right edu"><div class="jl-card"><p class="jl-when">2020 – 2023 · education</p><h3>Diploma, Information Technology</h3><p class="jl-org">Parul University, Vadodara</p></div></li>
+          </ol>
+        </div>
         <ul class="awards">
-          <li><b>2nd runner-up</b><small>Vadodara Hackathon 2.0</small></li>
-          <li><b>2nd runner-up</b><small>Tech Expo</small></li>
-          <li><b>CSI Team Head</b><small>BVM · Oct 2023 – now</small></li>
-          <li><b>SSIP 2.0</b><small>Team member · Sep 2024 – now</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🏆</span><b>2nd runner-up</b><small>Vadodara Hackathon 2.0</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🥈</span><b>2nd runner-up</b><small>Tech Expo</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🧭</span><b>CSI Team Head</b><small>BVM · Oct 2023 – now</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🚀</span><b>SSIP 2.0</b><small>Team member · Sep 2024 – now</small></li>
         </ul>
       </div>
     </section>
@@ -645,7 +407,7 @@
     <section id="skills" class="section alt">
       <div class="wrap">
         <div class="sec-head">
-          <p class="label"><b>09</b>Skills</p>
+          <p class="label"><b>10</b>Skills</p>
           <h2>What I build with.</h2>
         </div>
         <div class="skills">
@@ -664,7 +426,7 @@
     <section id="contact" class="contact">
       <div class="contact-shade"></div>
       <div class="wrap contact-in">
-        <p class="label"><b>10</b>Contact</p>
+        <p class="label"><b>11</b>Contact</p>
         <h2>Where is your work stuck on the ground?</h2>
         <p class="sec-sub">Tell me the process that eats your week. I’ll say honestly whether it’s worth automating.</p>
         <div class="contact-grid">

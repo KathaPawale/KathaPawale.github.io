@@ -75,6 +75,9 @@ function start() {
       c.fillStyle = '#121316'; c.font = '700 150px "Fira Sans", Arial, sans-serif';
       c.fillText('KP-1', 0, 0); c.restore();
       c.fillStyle = '#121316'; c.fillRect(0, h - 70, w, 26);
+      const g = c.createLinearGradient(0, h * .72, 0, h);
+      g.addColorStop(0, 'rgba(45,38,32,0)'); g.addColorStop(1, 'rgba(45,38,32,.42)');
+      c.fillStyle = g; c.fillRect(0, h * .72, w, h * .28);
     }
   });
   const tPaintMark = paint(true), tPaint = paint(false);
@@ -209,6 +212,16 @@ function start() {
   const arm = new THREE.Group(); arm.position.set(-3, 72, 0); tower.add(arm);
   { const a = new THREE.Mesh(new THREE.BoxGeometry(9.5, 2.2, 2.2), mTower); a.position.x = -4.75; a.castShadow = true; arm.add(a); }
 
+  // fuel and power umbilicals (swing away before launch)
+  const umbs = [];
+  for (const [ty, ry] of [[44, 50.5], [26, 30]]) {
+    const pivot = new THREE.Group(); pivot.position.set(-3, ty, 1.5); tower.add(pivot);
+    const hose = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, 9.6, 8), mDark);
+    hose.rotation.z = Math.PI / 2; hose.position.set(-4.8, -(ty + 1.4 - (ry + 8)) * .0, 0); pivot.add(hose);
+    const plate = new THREE.Mesh(new THREE.BoxGeometry(.6, 1.4, 1.4), mSteel); plate.position.set(-9.6, 0, 0); pivot.add(plate);
+    umbs.push(pivot);
+  }
+
   // lightning masts + wires, water tower, floodlights, treeline
   const mastPos = [V(-70, 0, -60), V(75, 0, -70), V(-20, 0, 95)];
   mastPos.forEach(p => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.6, 1.1, 150, 10), mTower); m.position.set(p.x, 75, p.z); m.castShadow = true; world.add(m); });
@@ -266,7 +279,30 @@ function start() {
   // part B: first stage tank (pin 2)
   const partStage1 = new THREE.Group();
   { const t = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 36, 72, 1, true), mWhiteMark); t.position.y = 18; partStage1.add(t);
-    const race = new THREE.Mesh(new THREE.BoxGeometry(.4, 35, .35), mWhite); race.position.set(0, 18, R + .1); partStage1.add(race); }
+    const race = new THREE.Mesh(new THREE.BoxGeometry(.4, 35, .35), mWhite); race.position.set(0, 18, R + .1); partStage1.add(race);
+    for (const y of [12, 24]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(R + .02, .05, 6, 72), mDark); ring.rotation.x = Math.PI / 2; ring.position.y = y; partStage1.add(ring); }
+    // grid fins (stowed) near the top
+    const finBar = new THREE.BoxGeometry(1, 1, 1);
+    for (let k = 0; k < 4; k++) {
+      const a = Math.PI / 4 + k * Math.PI / 2;
+      const fin = new THREE.Group();
+      const W = 1.7, Hh = 1.3, D = .14;
+      const add = (x, y, sx, sy) => { const m = new THREE.Mesh(finBar, mDark); m.scale.set(sx, sy, D); m.position.set(x, y, 0); fin.add(m); };
+      add(0, Hh / 2, W, .08); add(0, -Hh / 2, W, .08); add(-W / 2, 0, .08, Hh); add(W / 2, 0, .08, Hh);
+      for (let i = 1; i < 5; i++) add(-W / 2 + i * W / 5, 0, .04, Hh);
+      for (let i = 1; i < 4; i++) add(0, -Hh / 2 + i * Hh / 4, W, .04);
+      fin.position.set(Math.cos(a) * (R + .95), 34.6, Math.sin(a) * (R + .95));
+      fin.rotation.y = -a + Math.PI / 2; fin.rotation.x = -.15;
+      partStage1.add(fin);
+    }
+    // landing legs (folded against the body)
+    for (let k = 0; k < 4; k++) {
+      const a = k * Math.PI / 2 + Math.PI / 4;
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(.9, 10.5, .32), mCarbon);
+      leg.position.set(Math.cos(a) * (R + .17), 5.4, Math.sin(a) * (R + .17)); leg.rotation.y = -a + Math.PI / 2; partStage1.add(leg);
+      const foot = new THREE.Mesh(new THREE.BoxGeometry(1.3, .35, .55), mDark);
+      foot.position.set(Math.cos(a) * (R + .3), .25, Math.sin(a) * (R + .3)); foot.rotation.y = -a + Math.PI / 2; partStage1.add(foot);
+    } }
   // part C: interstage with flight computer ring (pin 4)
   const partInter = new THREE.Group();
   { const t = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 5, 72), mCarbon); t.position.y = 2.5; partInter.add(t);
@@ -287,6 +323,7 @@ function start() {
   const halfB = new THREE.Mesh(lathe(ogive, 36, Math.PI, Math.PI), halfA.material);
   const hingeA = new THREE.Group(), hingeB = new THREE.Group();
   hingeA.add(halfA); hingeB.add(halfB); partFairing.add(hingeA, hingeB);
+  { const fr = new THREE.Mesh(new THREE.CylinderGeometry(R + .03, R + .03, .45, 72), mCarbon); fr.position.y = .2; hingeA.add(fr.clone()); }
   const sat = new THREE.Group(); sat.position.y = 3.2; partFairing.add(sat);
   { const body = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.2, 2.4), mGold); body.position.y = 1.6; sat.add(body);
     const dishS = new THREE.Mesh(new THREE.SphereGeometry(.9, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2.8), new THREE.MeshStandardMaterial({ color: '#e8e8e4', roughness: .5, side: THREE.DoubleSide }));
@@ -539,6 +576,7 @@ function start() {
 
     // --- tower arm retracts before launch ---
     arm.rotation.y = -smooth(4.25, 4.7, s) * 1.25;
+    umbs.forEach((u, i) => { u.rotation.y = -smooth(4.5 + i * .1, 4.95, s) * 1.1; u.visible = s > 2.6; });
 
     // --- throttle + flight ---
     const staticFire = smooth(3.18, 3.3, s) * (1 - smooth(3.78, 3.9, s));

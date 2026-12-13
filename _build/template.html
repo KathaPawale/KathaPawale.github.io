@@ -26,21 +26,49 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('kp-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Katha Pawale","jobTitle":"AI Automation Developer","address":{"@type":"PostalAddress","addressLocality":"Vadodara","addressCountry":"IN"},"url":"https://kathapawale.github.io/","sameAs":["https://www.linkedin.com/in/katha-pawale-3954302a7","https://github.com/KathaPawale"]}</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
+
+  <!-- Opening: launch sequence -->
+  <div class="intro" data-intro role="dialog" aria-modal="true" aria-label="Intro">
+    <canvas class="intro-stars" data-intro-stars aria-hidden="true"></canvas>
+    <div class="intro-grid" aria-hidden="true"></div>
+    <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+    <p class="intro-sys">MISSION CONTROL · KATHA.PORTFOLIO</p>
+    <p class="intro-lvl" data-intro-clock>T−00:00:10 · LAUNCH SEQUENCE</p>
+    <div class="intro-in">
+      <div class="intro-mark" aria-hidden="true"><span>KP</span><i></i></div>
+      <h1 class="intro-name">KATHA PAWALE</h1>
+      <p class="intro-sub"><span data-intro-sub></span><i class="caret"></i></p>
+      <div class="intro-check">
+        <ul data-intro-checks>
+          <li>Guidance · map the process</li>
+          <li>Engines · AI agents</li>
+          <li>Flight computer · human approval</li>
+          <li>Telemetry · every step logged</li>
+        </ul>
+        <div class="intro-bar"><i data-intro-bar></i></div>
+        <p class="intro-meta"><span data-intro-text>SYSTEMS CHECK</span><span><b data-intro-pct>0</b>%</span></p>
+      </div>
+      <button type="button" class="intro-start" data-intro-start disabled>START THE MISSION</button>
+      <p class="intro-hint">click · tap · or press Enter</p>
+    </div>
+    <button type="button" class="intro-skip" data-intro-skip>Skip intro ⏭</button>
+  </div>
+
 
   <header class="nav" data-nav>
     <div class="wrap nav-in">
       <a class="brand" href="#top" aria-label="Katha Pawale, home"><span class="brand-mark" aria-hidden="true">KP</span><span>Katha Pawale</span></a>
       <nav class="nav-links" aria-label="Main">
         <a href="#mission">The mission</a>
-        <a href="#work">Case studies</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
+        <a href="#work">Projects</a>
+        <a href="#experience">Journey</a>
         <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
       </nav>
       <a class="btn btn-light btn-sm nav-cta" href="#contact">Get in touch</a>
       <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" data-menu><span></span><span></span></button>
@@ -83,7 +111,8 @@
           <div class="copy">
             <p class="eyebrow">Katha Pawale <span></span> AI Automation Developer · Vadodara, India</p>
             <h1>AI does the heavy lifting.<br /><strong>You give the go.</strong></h1>
-            <p class="lede">I build AI agents and automations for finance, HR and operations teams. Scroll to watch one get built: assembled stage by stage, fired on the ground, and cleared by a person before it flies.</p>
+            <p class="lede">I build AI agents and automations for finance, HR and operations teams. Every one is built like a launch: assembled stage by stage, tested on the ground, and cleared by a person before it flies. Scroll to watch one go up.</p>
+            <p class="keyline">Your process is the payload. The automation is the rocket. You are mission control.</p>
             <div class="ctas">
               <a class="btn btn-accent" href="#ch-ground">Start the build <span aria-hidden="true">↓</span></a>
               <a class="btn btn-outline" href="#projects">See all {{TOTAL}} projects</a>
@@ -104,6 +133,7 @@
             <p class="label"><b>01</b>Parts · work done by hand</p>
             <h2>Most work is still pieces on the ground.</h2>
             <p>An invoice arrives by email. Someone copies it into Excel, checks the GSTIN, emails the vendor, chases approval on WhatsApp and updates the tracker. Every piece is real. None of them moves on its own.</p>
+            <p class="maps"><b>In your work</b>Your process today: useful steps, all done by hand.</p>
             <ul class="manual" aria-label="A typical manual process">
               <li><span>Copy into Excel</span><em>by hand</em></li>
               <li><span>Check the GSTIN</span><em>by hand</em></li>
@@ -122,6 +152,7 @@
             <p class="label"><b>02</b>Assembly · built stage by stage</p>
             <h2>A rocket is a set of decisions, stacked.</h2>
             <p>I map the process first, then build every stage myself.</p>
+            <p class="maps"><b>In your work</b>How I build it: six parts, each with one job.</p>
             <ol class="stages" data-stages>
               <li data-stage-n="1"><b>1</b><span><strong>Map</strong> <i>the launch mount</i><small>Everything stands on the plan: every manual step, written down first.</small></span></li>
               <li data-stage-n="2"><b>2</b><span><strong>Rules</strong> <i>the first stage</i><small>Formats, limits and duplicates, handled the same way every time.</small></span></li>
@@ -141,6 +172,7 @@
             <p class="label"><b>03</b>Static fire · tested on the ground</p>
             <h2>Every engine is fired before it flies.</h2>
             <p>Before anything goes live, it runs on real cases with the team watching. If a check fails on the ground, it never fails in front of a customer.</p>
+            <p class="maps"><b>In your work</b>Testing on real cases before anyone relies on it.</p>
             <ul class="checks" data-checks>
               <li><span>Real invoices read correctly</span><b>Pass</b></li>
               <li><span>Duplicates blocked</span><b>Pass</b></li>
@@ -159,6 +191,7 @@
             <p class="label"><b>04</b>Go / No-Go · a person gives the go</p>
             <h2 data-go-title>Then comes the poll.</h2>
             <p data-go-text>Before launch, every console reports GO or NO-GO. My automations work the same way: each check reports in, and anything unsure waits for the flight director. That’s you.</p>
+            <p class="maps"><b>In your work</b>Human approval: unsure cases wait for a person.</p>
             <div class="console" data-console>
               <p class="console-head"><span>Invoice 1042 · ₹48,200</span><span data-poll-state>Polling…</span></p>
               <ul data-poll>
@@ -184,6 +217,7 @@
             <p class="label"><b>05</b>Liftoff · approved work goes out</p>
             <h2>Liftoff.</h2>
             <p>Once a person clears it, the work goes out on its own: the invoice is paid, the vendor is updated, and every step is logged, so you can always see what happened and why.</p>
+            <p class="maps"><b>In your work</b>It runs by itself, and you can always see why.</p>
             <div class="telemetry" aria-label="Flight telemetry">
               <div><span>Altitude</span><b><em data-alt>0.00</em> km</b></div>
               <div><span>Velocity</span><b><em data-vel>0</em> km/h</b></div>
@@ -210,6 +244,7 @@
             <p class="label"><b>06</b>Orbit · people relying on it</p>
             <h2>Payload deployed. Built to stay up there.</h2>
             <p>A build counts when someone relies on it. ZIUAI Tracker reports the day to a founder. The Unison Direct report closes the month. Verilane checks our tools before they ship. Candlelit seats two people at one table, a city apart.</p>
+            <p class="maps"><b>In your work</b>In daily use: tools people rely on.</p>
             <ol class="events">
               <li data-event="6.15">Fairing separation</li>
               <li data-event="6.4">Payload deployed</li>
@@ -226,62 +261,57 @@
       </article>
     </section>
 
-    <!-- Case studies -->
+    <!-- Projects: main missions -->
     <section id="work" class="section">
       <div class="wrap">
         <div class="sec-head">
-          <p class="label"><b>06</b>Case studies</p>
-          <h2>Six builds, explained properly.</h2>
-          <p class="sec-sub">The problem, what I built, and what it’s built with.</p>
+          <p class="label"><b>07</b>Projects</p>
+          <h2>Six missions, flown for real.</h2>
+          <p class="sec-sub">The builds I’d show first. Pick one to see the problem, what I built, the decisions that made it work, and how it’s doing now.</p>
         </div>
-
-{{CASES}}
+{{MISSIONS}}
       </div>
     </section>
 
-    <!-- All projects -->
+    <!-- Projects: everything else -->
     <section id="projects" class="section alt">
       <div class="wrap">
-        <div class="sec-head row">
-          <div>
-            <p class="label"><b>07</b>Project index</p>
-            <h2>All {{TOTAL}} projects.</h2>
-          </div>
-          <div class="filters" role="group" aria-label="Show projects">
-            <button type="button" aria-pressed="true" data-filter="all">All <b>{{TOTAL}}</b></button>
-            <button type="button" aria-pressed="false" data-filter="live">Live &amp; in use <b>{{LIVE}}</b></button>
-            <button type="button" aria-pressed="false" data-filter="build">In build <b>{{BUILD}}</b></button>
-            <button type="button" aria-pressed="false" data-filter="oss">Open source <b>{{OSS}}</b></button>
-          </div>
+        <div class="sec-head">
+          <p class="label"><b>08</b>More launches</p>
+          <h2>{{MORECOUNT}} more, from websites to AI agents.</h2>
+          <p class="sec-sub">Each one solves a single problem. Some are live, some are on the pad, and three are open source.</p>
         </div>
-
-{{INDEX}}
-
+        <div class="more">
+{{MORE}}
+        </div>
         <p class="gh-note">Code on GitHub: <a href="https://github.com/KathaPawale?tab=repositories" target="_blank" rel="noopener">@KathaPawale</a> · <a href="https://github.com/KathaZIUai?tab=repositories" target="_blank" rel="noopener">@KathaZIUai</a></p>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section">
-      <div class="wrap exp">
+    <!-- Journey -->
+    <section id="experience" class="section journey">
+      <div class="wrap">
         <div class="sec-head">
-          <p class="label"><b>08</b>Experience</p>
-          <h2>Checked by teams, judges and real work.</h2>
-          <p class="sec-sub">AI Automation intern at Unison Globus. Automation is my background, so I build the whole system myself: design, database, code, integrations and hosting.</p>
+          <p class="label"><b>09</b>Journey</p>
+          <h2>Where I’ve learned and worked.</h2>
+          <p class="sec-sub">Every role added a stage. Automation is my background, so today I build the whole system myself: design, database, code, integrations and hosting.</p>
         </div>
-        <ol class="timeline">
-          <li><span class="when">Now</span><div><h3>AI Automation Intern</h3><p class="org">Unison Globus</p><p>AI tools, agents and workflows, end to end: design, database, code, integrations and hosting.</p></div></li>
-          <li><span class="when">Jan – Mar 2026</span><div><h3>Frontend Developer Intern</h3><p class="org">Impactful Pitch</p><p>Built two company websites and live features with React, Next.js and Tailwind, plus Node.js, Express, MongoDB and Supabase APIs.</p></div></li>
-          <li><span class="when">2023 – 2026</span><div><h3>B.Tech, Computer Engineering</h3><p class="org">Birla Vishvakarma Mahavidyalaya, Anand</p><p>CSI Team Head · SSIP 2.0 team member.</p></div></li>
-          <li><span class="when">Dec 2023 – Jan 2024</span><div><h3>Frontend Developer Intern</h3><p class="org">Code Phonix</p><p>Built a portfolio resume and a responsive login form in HTML, CSS and React.</p></div></li>
-          <li><span class="when">Apr – May 2022</span><div><h3>Python Developer Intern</h3><p class="org">Arth Technology</p><p>Found, connected and analysed datasets with Python and PyCharm.</p></div></li>
-          <li><span class="when">2020 – 2023</span><div><h3>Diploma, Information Technology</h3><p class="org">Parul University, Vadodara</p></div></li>
-        </ol>
+        <div class="jline" data-jline>
+          <div class="jl-track" aria-hidden="true"><i data-jl-fill></i><span class="jl-rocket" data-jl-rocket><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2c3 2.5 4.5 6 4.5 10.5L18 15l-2 1.2-1-1.7h-6l-1 1.7L6 15l1.5-2.5C7.5 8 9 4.5 12 2Z" fill="currentColor"/><circle cx="12" cy="9" r="1.6" fill="#07090d"/><path d="M10.5 16.5h3L12 21Z" fill="#ff9a5c"/></svg></span></div>
+          <ol class="jl-list">
+            <li class="jl-item left now"><div class="jl-card"><p class="jl-when">Now</p><h3>AI Automation Intern</h3><p class="jl-org">Unison Globus</p><p>AI tools, agents and workflows, end to end: design, database, code, integrations and hosting.</p></div></li>
+            <li class="jl-item right"><div class="jl-card"><p class="jl-when">Jan – Mar 2026</p><h3>Frontend Developer Intern</h3><p class="jl-org">Impactful Pitch</p><p>Built two company websites and live features with React, Next.js and Tailwind, plus Node.js, Express, MongoDB and Supabase APIs.</p></div></li>
+            <li class="jl-item left edu"><div class="jl-card"><p class="jl-when">2023 – 2026 · education</p><h3>B.Tech, Computer Engineering</h3><p class="jl-org">Birla Vishvakarma Mahavidyalaya, Anand</p><p>CSI Team Head · SSIP 2.0 team member.</p></div></li>
+            <li class="jl-item right"><div class="jl-card"><p class="jl-when">Dec 2023 – Jan 2024</p><h3>Frontend Developer Intern</h3><p class="jl-org">Code Phonix</p><p>Built a portfolio resume and a responsive login form in HTML, CSS and React.</p></div></li>
+            <li class="jl-item left"><div class="jl-card"><p class="jl-when">Apr – May 2022</p><h3>Python Developer Intern</h3><p class="jl-org">Arth Technology</p><p>Found, connected and analysed datasets with Python and PyCharm.</p></div></li>
+            <li class="jl-item right edu"><div class="jl-card"><p class="jl-when">2020 – 2023 · education</p><h3>Diploma, Information Technology</h3><p class="jl-org">Parul University, Vadodara</p></div></li>
+          </ol>
+        </div>
         <ul class="awards">
-          <li><b>2nd runner-up</b><small>Vadodara Hackathon 2.0</small></li>
-          <li><b>2nd runner-up</b><small>Tech Expo</small></li>
-          <li><b>CSI Team Head</b><small>BVM · Oct 2023 – now</small></li>
-          <li><b>SSIP 2.0</b><small>Team member · Sep 2024 – now</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🏆</span><b>2nd runner-up</b><small>Vadodara Hackathon 2.0</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🥈</span><b>2nd runner-up</b><small>Tech Expo</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🧭</span><b>CSI Team Head</b><small>BVM · Oct 2023 – now</small></li>
+          <li><span class="aw-ic" aria-hidden="true">🚀</span><b>SSIP 2.0</b><small>Team member · Sep 2024 – now</small></li>
         </ul>
       </div>
     </section>
@@ -290,7 +320,7 @@
     <section id="skills" class="section alt">
       <div class="wrap">
         <div class="sec-head">
-          <p class="label"><b>09</b>Skills</p>
+          <p class="label"><b>10</b>Skills</p>
           <h2>What I build with.</h2>
         </div>
         <div class="skills">
@@ -309,7 +339,7 @@
     <section id="contact" class="contact">
       <div class="contact-shade"></div>
       <div class="wrap contact-in">
-        <p class="label"><b>10</b>Contact</p>
+        <p class="label"><b>11</b>Contact</p>
         <h2>Where is your work stuck on the ground?</h2>
         <p class="sec-sub">Tell me the process that eats your week. I’ll say honestly whether it’s worth automating.</p>
         <div class="contact-grid">
