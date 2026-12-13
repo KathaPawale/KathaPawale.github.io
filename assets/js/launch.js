@@ -6,6 +6,7 @@ import { RenderPass } from '../vendor/three/addons/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from '../vendor/three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from '../vendor/three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from '../vendor/three/addons/environments/RoomEnvironment.js';
+import { GLTFLoader } from '../vendor/three/addons/loaders/GLTFLoader.js';
 
 const mission = document.querySelector('[data-mission]');
 const canvas = document.querySelector('[data-scene]');
@@ -209,7 +210,7 @@ function start() {
     }
   }
   // crew access arm (retracts before launch)
-  const arm = new THREE.Group(); arm.position.set(-3, 72, 0); tower.add(arm);
+  const arm = new THREE.Group(); arm.position.set(-3, 85, 0); tower.add(arm);
   { const a = new THREE.Mesh(new THREE.BoxGeometry(9.5, 2.2, 2.2), mTower); a.position.x = -4.75; a.castShadow = true; arm.add(a); }
 
   // fuel and power umbilicals (swing away before launch)
@@ -259,102 +260,62 @@ function start() {
     world.add(trees);
   }
 
-  // ---------- the rocket ----------
-  const R = 3.66, BASE = 8.0;
+  // ---------- the rocket: NASA's Saturn V (public-domain 3D model), sliced at its real stage joints ----------
+  const BASE = 8.0, ROCKET_H = 88;
+  renderer.localClippingEnabled = true;
   const rocket = new THREE.Group(); rocket.position.y = BASE; scene.add(rocket);
-  const lower = new THREE.Group(); rocket.add(lower);          // engines + stage 1 + interstage
-  const upper = new THREE.Group(); rocket.add(upper);          // stage 2 + fairing + payload
-
-  const lathe = (pts, seg = 48, phiStart = 0, phiLen = Math.PI * 2) => new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg, phiStart, phiLen);
-  const bellPts = (h, r0, r1) => Array.from({ length: 12 }, (_, i) => { const t = i / 11; return [r0 + (r1 - r0) * Math.pow(t, .6), h * (1 - t)]; });
-  const shadowAll = g => g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-
-  // part A: engines + thrust section (pin 3)
-  const partEngines = new THREE.Group();
-  const engineSpots = [[0, 0]];
-  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; engineSpots.push([Math.cos(a) * 2.5, Math.sin(a) * 2.5]); }
-  engineSpots.forEach(([x, z]) => { const b = new THREE.Mesh(lathe(bellPts(3.2, .32, .82), 32), mBell); b.position.set(x, 0, z); partEngines.add(b); });
-  { const th = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 4, 64), mDark); th.position.y = 5.2; partEngines.add(th); }
-  { const shield = new THREE.Mesh(new THREE.CylinderGeometry(R, R, .4, 64), mCarbon); shield.position.y = 3.3; partEngines.add(shield); }
-  // part B: first stage tank (pin 2)
-  const partStage1 = new THREE.Group();
-  { const t = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 36, 72, 1, true), mWhiteMark); t.position.y = 18; partStage1.add(t);
-    const race = new THREE.Mesh(new THREE.BoxGeometry(.4, 35, .35), mWhite); race.position.set(0, 18, R + .1); partStage1.add(race);
-    for (const y of [12, 24]) { const ring = new THREE.Mesh(new THREE.TorusGeometry(R + .02, .05, 6, 72), mDark); ring.rotation.x = Math.PI / 2; ring.position.y = y; partStage1.add(ring); }
-    // grid fins (stowed) near the top
-    const finBar = new THREE.BoxGeometry(1, 1, 1);
-    for (let k = 0; k < 4; k++) {
-      const a = Math.PI / 4 + k * Math.PI / 2;
-      const fin = new THREE.Group();
-      const W = 1.7, Hh = 1.3, D = .14;
-      const add = (x, y, sx, sy) => { const m = new THREE.Mesh(finBar, mDark); m.scale.set(sx, sy, D); m.position.set(x, y, 0); fin.add(m); };
-      add(0, Hh / 2, W, .08); add(0, -Hh / 2, W, .08); add(-W / 2, 0, .08, Hh); add(W / 2, 0, .08, Hh);
-      for (let i = 1; i < 5; i++) add(-W / 2 + i * W / 5, 0, .04, Hh);
-      for (let i = 1; i < 4; i++) add(0, -Hh / 2 + i * Hh / 4, W, .04);
-      fin.position.set(Math.cos(a) * (R + .95), 34.6, Math.sin(a) * (R + .95));
-      fin.rotation.y = -a + Math.PI / 2; fin.rotation.x = -.15;
-      partStage1.add(fin);
-    }
-    // landing legs (folded against the body)
-    for (let k = 0; k < 4; k++) {
-      const a = k * Math.PI / 2 + Math.PI / 4;
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(.9, 10.5, .32), mCarbon);
-      leg.position.set(Math.cos(a) * (R + .17), 5.4, Math.sin(a) * (R + .17)); leg.rotation.y = -a + Math.PI / 2; partStage1.add(leg);
-      const foot = new THREE.Mesh(new THREE.BoxGeometry(1.3, .35, .55), mDark);
-      foot.position.set(Math.cos(a) * (R + .3), .25, Math.sin(a) * (R + .3)); foot.rotation.y = -a + Math.PI / 2; partStage1.add(foot);
-    } }
-  // part C: interstage with flight computer ring (pin 4)
-  const partInter = new THREE.Group();
-  { const t = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 5, 72), mCarbon); t.position.y = 2.5; partInter.add(t);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(R + .05, .12, 8, 72), mSteel); ring.rotation.x = Math.PI / 2; ring.position.y = 4.95; partInter.add(ring);
-    const box = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.4, .4), mSteel); box.position.set(0, 2.6, R + .15); partInter.add(box); }
-  // part D: second stage + vacuum engine + telemetry antenna (pins 5, 6)
-  const partStage2 = new THREE.Group();
-  { const t = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 12, 72), mWhite); t.position.y = 6; partStage2.add(t);
-    const band = new THREE.Mesh(new THREE.CylinderGeometry(R + .02, R + .02, .7, 72), mCarbon); band.position.y = 11.6; partStage2.add(band);
-    const vac = new THREE.Mesh(lathe(bellPts(4.2, .4, 1.55), 40), mBell); vac.position.y = -4.2; partStage2.add(vac);
-    const mast = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 2.4, 6), mSteel); mast.position.set(R + .15, 9.6, 0); partStage2.add(mast);
-    const dish = new THREE.Mesh(new THREE.SphereGeometry(.55, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.6), mWhite); dish.rotation.z = -Math.PI / 2; dish.position.set(R + .35, 10.8, 0); partStage2.add(dish); }
-  // part E: payload fairing (two halves) with satellite inside
-  const partFairing = new THREE.Group();
-  const ogive = []; for (let i = 0; i <= 20; i++) { const t = i / 20; ogive.push([R * Math.sqrt(1 - Math.pow(t, 1.9)) + (i === 20 ? 0 : 0), t * 13.5]); }
-  ogive.unshift([R, -.01]);
-  const halfA = new THREE.Mesh(lathe(ogive, 36, 0, Math.PI), new THREE.MeshStandardMaterial({ map: tPaint, roughness: .4, metalness: .05, side: THREE.DoubleSide }));
-  const halfB = new THREE.Mesh(lathe(ogive, 36, Math.PI, Math.PI), halfA.material);
-  const hingeA = new THREE.Group(), hingeB = new THREE.Group();
-  hingeA.add(halfA); hingeB.add(halfB); partFairing.add(hingeA, hingeB);
-  { const fr = new THREE.Mesh(new THREE.CylinderGeometry(R + .03, R + .03, .45, 72), mCarbon); fr.position.y = .2; hingeA.add(fr.clone()); }
-  const sat = new THREE.Group(); sat.position.y = 3.2; partFairing.add(sat);
-  { const body = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.2, 2.4), mGold); body.position.y = 1.6; sat.add(body);
-    const dishS = new THREE.Mesh(new THREE.SphereGeometry(.9, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2.8), new THREE.MeshStandardMaterial({ color: '#e8e8e4', roughness: .5, side: THREE.DoubleSide }));
-    dishS.position.y = 3.6; sat.add(dishS); }
-  const wings = [];
-  for (const side of [1, -1]) {
-    const pivot = new THREE.Group(); pivot.position.set(1.2 * side, 1.8, 0); sat.add(pivot);
-    const boom = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.2, 6), mSteel); boom.rotation.z = Math.PI / 2; boom.position.x = .6 * side; pivot.add(boom);
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(7, .08, 2.6), mSolar); panel.position.x = 4.7 * side; pivot.add(panel);
-    pivot.scale.x = .001; wings.push(pivot);
-  }
-
-  [partEngines, partStage1, partInter, partStage2, partFairing].forEach(shadowAll);
-  lower.add(partEngines, partStage1, partInter);
-  upper.add(partStage2, partFairing);
-
-  // final stacked heights (rocket-local)
-  const FINAL = { engines: 0, stage1: 7.2, inter: 43.2, stage2: 48.2, fairing: 60.2 };
-  const parts = [
-    { g: partEngines, y: FINAL.engines, win: [2.02, 2.24], ground: V(-30, 6.4, 34), lie: true },
-    { g: partStage1, y: FINAL.stage1, win: [2.14, 2.42], ground: V(-10, 6.4, 46), lie: true },
-    { g: partInter, y: FINAL.inter, win: [2.34, 2.54], ground: V(20, 6.4, 54), lie: true },
-    { g: partStage2, y: FINAL.stage2, win: [2.46, 2.70], ground: V(34, 6.4, 30), lie: true },
-    { g: partFairing, y: FINAL.fairing, win: [2.62, 2.88], ground: V(48, 6.4, 6), lie: true },
+  // Joints in model units (base of the model = 0, top = 12.99)
+  const SLICES = [
+    { id: 's1', y0: 0.0, y1: 4.5, win: [2.02, 2.24], ground: V(-62, 0, 46), r: 4.4 },    // S-IC first stage, five F-1 engines
+    { id: 's2', y0: 4.5, y1: 8.6, win: [2.18, 2.40], ground: V(-20, 0, 62), r: 4.3 },    // S-II second stage + conical interstage
+    { id: 's3', y0: 8.6, y1: 11.1, win: [2.36, 2.56], ground: V(22, 0, 58), r: 2.95 },   // S-IVB third stage, instrument unit, adapter
+    { id: 'csm', y0: 11.1, y1: 11.8, win: [2.52, 2.70], ground: V(50, 0, 26), r: 2.1 },  // Apollo command and service module
+    { id: 'les', y0: 11.8, y1: 13.2, win: [2.66, 2.86], ground: V(46, 0, 4), r: 1.2 },   // launch escape tower
   ];
-  // transporters under the lying parts
+  let K = ROCKET_H / 12.99, R = .63 * K, modelReady = false;
+  const parts = SLICES.map(sl => {
+    const g = new THREE.Group(); rocket.add(g);
+    const len = (sl.y1 - sl.y0) * K;
+    return { ...sl, g, y: sl.y0 * K, len, ground: V(sl.ground.x, 2.7 + sl.r - BASE, sl.ground.z), lie: true,
+      low: new THREE.Plane(V(0, 1, 0), 0), high: new THREE.Plane(V(0, -1, 0), 0),
+      baseLow: new THREE.Plane(V(0, 1, 0), .03), baseHigh: new THREE.Plane(V(0, -1, 0), len + .03) };
+  });
+  const PT = Object.fromEntries(parts.map(p => [p.id, p]));
+  new GLTFLoader().load('assets/models/saturn-v.glb', gltf => {
+    const model = gltf.scene;
+    model.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(model), c = box.getCenter(V(0, 0, 0));
+    model.position.set(-c.x, -box.min.y, -c.z);
+    model.updateMatrixWorld(true);
+    model.traverse(o => { if (o.isMesh) { const b = new THREE.Box3().setFromObject(o); o.userData.yr = [b.min.y, b.max.y]; } });
+    K = ROCKET_H / (box.max.y - box.min.y); R = .63 * K;
+    const wrap = new THREE.Group(); wrap.add(model); wrap.scale.setScalar(K);
+    parts.forEach(p => {
+      const inner = wrap.clone(true);
+      const planes = [p.low, p.high];
+      const drop = [];
+      inner.traverse(o => { if (o.isMesh) { const [a, b] = o.userData.yr; if (b < p.y0 - .01 || a > p.y1 + .01) drop.push(o); } });
+      drop.forEach(o => o.parent.remove(o));
+      inner.traverse(o => {
+        if (!o.isMesh) return;
+        const [a, b] = o.userData.yr;
+        const crosses = a < p.y0 - .01 || b > p.y1 + .01;
+        const m = o.material.clone();
+        m.metalness = Math.min(m.metalness ?? 0, .12); m.roughness = .5; m.envMapIntensity = .9;
+        if (crosses) { m.clippingPlanes = planes; m.clipShadows = true; m.side = THREE.DoubleSide; }
+        o.material = m; o.castShadow = true; o.receiveShadow = true;
+      });
+      inner.position.y = -p.y;
+      p.g.add(inner);
+    });
+    modelReady = true;
+  });
+  // transporters under the parts while they wait on the ground
   const transporters = new THREE.Group(); world.add(transporters);
   parts.forEach(p => {
-    const len = p.g === partStage1 ? 40 : 16;
-    const tr = new THREE.Mesh(new THREE.BoxGeometry(len, 1.6, 7), new THREE.MeshStandardMaterial({ color: '#3a3b37', roughness: .8, metalness: .3 }));
-    tr.position.set(p.ground.x + (p.g === partStage1 ? 16 : 6), 1.9, p.ground.z); tr.castShadow = tr.receiveShadow = true; transporters.add(tr);
+    const len = Math.max(10, p.len + 4);
+    const tr = new THREE.Mesh(new THREE.BoxGeometry(len, 1.6, Math.max(6, p.r * 1.6)), new THREE.MeshStandardMaterial({ color: '#3a3b37', roughness: .8, metalness: .3 }));
+    tr.position.set(p.ground.x + p.len / 2, 1.9, p.ground.z); tr.castShadow = tr.receiveShadow = true; transporters.add(tr);
   });
   // crane cable while lifting
   const cableGeo = new THREE.BufferGeometry().setFromPoints([V(0, 0, 0), V(0, 1, 0)]);
@@ -382,10 +343,12 @@ function start() {
   const coneGeo = new THREE.ConeGeometry(1, 1, 32, 1, true); coneGeo.translate(0, -.5, 0);
   // cone: apex at y=-1 after translate? ConeGeometry apex is +y; flip so apex points down
   coneGeo.rotateX(Math.PI); coneGeo.translate(0, -1, 0);
-  const plume = new THREE.Mesh(coneGeo, flameMat('#fff7e6', '#ffb347', '#ff5a1f')); lower.add(plume);
-  const plumeCore = new THREE.Mesh(coneGeo, flameMat('#ffffff', '#ffe2a6', '#ff9b4a')); lower.add(plumeCore);
-  const vacPlume = new THREE.Mesh(coneGeo, flameMat('#ffffff', '#ffc89a', '#7d8cff')); upper.add(vacPlume);
-  plume.renderOrder = plumeCore.renderOrder = vacPlume.renderOrder = 5;
+  const plume = new THREE.Mesh(coneGeo, flameMat('#fff7e6', '#ffb347', '#ff5a1f')); PT.s1.g.add(plume);
+  const plumeCore = new THREE.Mesh(coneGeo, flameMat('#ffffff', '#ffe2a6', '#ff9b4a')); PT.s1.g.add(plumeCore);
+  const plume2 = new THREE.Mesh(coneGeo, flameMat('#ffffff', '#ffd2a8', '#8fa2ff')); PT.s2.g.add(plume2);
+  const plume3 = new THREE.Mesh(coneGeo, flameMat('#ffffff', '#ffd9b5', '#8fa2ff')); PT.s3.g.add(plume3);
+  const lesFlame = new THREE.Mesh(coneGeo, flameMat('#ffffff', '#ffc46b', '#ff6a2a')); PT.les.g.add(lesFlame);
+  [plume, plumeCore, plume2, plume3, lesFlame].forEach(f => { f.renderOrder = 5; });
 
   // ---------- smoke & vapour particles ----------
   const PN = isMobile ? 1100 : 2600;
@@ -467,16 +430,16 @@ function start() {
 
   // ---------- camera path ----------
   const KEYS = [
-    { s: 0.0, p: V(118, 26, 148), l: V(0, 30, 6) },
-    { s: 0.55, p: V(104, 22, 132), l: V(0, 28, 10) },
-    { s: 1.0, p: V(62, 15, 98), l: V(8, 4, 30) },
-    { s: 1.6, p: V(54, 13, 88), l: V(10, 4, 34) },
-    { s: 2.0, p: V(82, 42, 112), l: V(0, 30, 14) },
-    { s: 2.9, p: V(62, 52, 86), l: V(0, 42, 0) },
-    { s: 3.1, p: V(52, 16, 78), l: V(0, 14, 0) },
-    { s: 3.8, p: V(48, 12, 72), l: V(0, 16, 0) },
-    { s: 4.2, p: V(70, 30, 104), l: V(0, 36, 0) },
-    { s: 5.0, p: V(92, 20, 132), l: V(0, 40, 0) },
+    { s: 0.0, p: V(137, 30, 172), l: V(0, 35, 6) },
+    { s: 0.55, p: V(121, 26, 153), l: V(0, 33, 10) },
+    { s: 1.0, p: V(46, 24, 150), l: V(-6, 6, 50) },
+    { s: 1.6, p: V(34, 20, 142), l: V(-10, 6, 52) },
+    { s: 2.0, p: V(95, 49, 130), l: V(0, 35, 14) },
+    { s: 2.9, p: V(72, 60, 100), l: V(0, 50, 0) },
+    { s: 3.1, p: V(60, 19, 90), l: V(0, 17, 0) },
+    { s: 3.8, p: V(56, 14, 84), l: V(0, 19, 0) },
+    { s: 4.2, p: V(81, 35, 121), l: V(0, 42, 0) },
+    { s: 5.0, p: V(107, 23, 153), l: V(0, 47, 0) },
   ];
   function keyAt(s) {
     if (s <= KEYS[0].s) return KEYS[0];
@@ -490,7 +453,7 @@ function start() {
   // ---------- story time ----------
   const ORBIT_H = 3200;
   const alt = s => s < 5.08 ? 0 : ORBIT_H * Math.pow(clamp((s - 5.08) / .92), 2.35);
-  const SEP = 5.6;
+  const SEP1 = 5.55, LES_J = 5.62, SEP2 = 5.84;
   let sTarget = 0, sNow = 0, held = false;
   window.__launch = { get s() { return sNow; }, set held(v) { held = v; }, get held() { return held; }, snap() { readScroll(); sNow = sTarget; } };
 
@@ -509,15 +472,16 @@ function start() {
   const elAlt = document.querySelector('[data-alt]'), elVel = document.querySelector('[data-vel]');
   const events = [...document.querySelectorAll('[data-event]')];
   const pinEls = [...document.querySelectorAll('[data-pin]')];
+  const D = V(.62, 0, .78);   // pins sit on the side facing the camera
   const pinAnchors = [
-    { part: null, local: V(0, 0, 0), world: V(9.8, 7.2, 9.8) },                 // 1 Map: launch mount
-    { part: partStage1, local: V(0, 26, R) },                                   // 2 Rules: first stage
-    { part: partEngines, local: V(0, 1.6, R * .8) },                            // 3 AI: engines
-    { part: partInter, local: V(0, 2.6, R + .2) },                              // 4 Approval: flight computer
-    { part: partStage2, local: V(0, 5, R) },                                    // 5 Integrations: second stage
-    { part: partStage2, local: V(R + .35, 10.9, 0) },                           // 6 Logs: antenna
+    { part: null, world: V(11, 7.4, 11) },                              // 1 Map: launch mount
+    { part: PT.s1, at: (p) => V(D.x * R, p.len * .6, D.z * R) },        // 2 Rules: first stage
+    { part: PT.s1, at: () => V(D.x * R * .9, 2.6, D.z * R * .9) },      // 3 AI: F-1 engines
+    { part: PT.s3, at: () => V(D.x * .44 * K, 1.8 * K, D.z * .44 * K) }, // 4 Approval: instrument unit
+    { part: PT.s2, at: (p) => V(D.x * R, p.len * .45, D.z * R) },       // 5 Integrations: second stage
+    { part: PT.csm, at: () => V(D.x * .32 * K, .3 * K, D.z * .32 * K) },  // 6 Logs: spacecraft telemetry
   ];
-  const pinIdx = [null, 1, 0, 2, 3, 3];   // which entry in `parts` must be placed before the pin shows
+  const pinIdx = [null, 0, 0, 2, 1, 3];   // which slice must be in place before the pin shows
 
   // ---------- resize ----------
   function resize() {
@@ -551,11 +515,11 @@ function start() {
       const t = smooth(p.win[0], p.win[1], s);
       const final = V(0, p.y, 0);
       if (t <= 0) {
-        p.g.position.copy(p.ground); p.g.rotation.set(0, 0, p.lie ? -Math.PI / 2 : 0);
+        p.g.position.copy(p.ground); p.g.rotation.set(0, 0, -Math.PI / 2);
       } else if (t >= 1) {
         p.g.position.copy(final); p.g.rotation.set(0, 0, 0);
       } else {
-        const top = p.y + 46;
+        const top = p.y + p.len + 40;
         const b0 = p.ground, b1 = V(p.ground.x, top, p.ground.z), b2 = V(0, top, 0), b3 = final;
         const u = 1 - t;
         p.g.position.set(
@@ -568,57 +532,62 @@ function start() {
       p.placed = t >= 1;
     });
     if (lifting) {
-      lifting.g.getWorldPosition(tmp); tmp.y += lifting.g === partStage1 ? 36 : 12;
+      lifting.g.updateMatrixWorld(); tmp.set(0, lifting.len + 2, 0); lifting.g.localToWorld(tmp);
       const pos = cable.geometry.attributes.position;
-      pos.setXYZ(0, tmp.x, tmp.y, tmp.z); pos.setXYZ(1, tmp.x, 190, tmp.z); pos.needsUpdate = true;
+      pos.setXYZ(0, tmp.x, tmp.y, tmp.z); pos.setXYZ(1, tmp.x, 210, tmp.z); pos.needsUpdate = true;
       cable.visible = true;
     } else cable.visible = false;
 
-    // --- tower arm retracts before launch ---
+    // --- tower arm and umbilicals swing away before launch ---
     arm.rotation.y = -smooth(4.25, 4.7, s) * 1.25;
-    umbs.forEach((u, i) => { u.rotation.y = -smooth(4.5 + i * .1, 4.95, s) * 1.1; u.visible = s > 2.6; });
+    umbs.forEach((u, i) => { u.rotation.y = -smooth(4.5 + i * .1, 4.95, s) * 1.1; u.visible = s > 2.42; });
 
     // --- throttle + flight ---
     const staticFire = smooth(3.18, 3.3, s) * (1 - smooth(3.78, 3.9, s));
     const goEngines = held ? 0 : smooth(4.98, 5.06, s);
     const h = held ? 0 : alt(s);
-    const sep = !held && s > SEP;
-    const throttle = sep ? 0 : Math.max(staticFire, goEngines);
-    const vacOn = sep ? smooth(SEP + .04, SEP + .08, s) : 0;
+    const fly = !held;
+    const sep1 = fly && s > SEP1, sep2 = fly && s > SEP2, lesGone = fly && s > LES_J;
+    const throttle = sep1 ? 0 : Math.max(staticFire, goEngines);
+    const t2 = sep1 && !sep2 ? smooth(SEP1 + .02, SEP1 + .05, s) : 0;              // second stage burn
+    const t3 = sep2 ? smooth(SEP2 + .02, SEP2 + .05, s) * (1 - smooth(6.04, 6.1, s)) : 0;  // third stage to orbit
 
-    // rocket stack position
     rocket.position.set(0, BASE + h, 0);
     if (throttle > 0 && h < 40) { rocket.position.x += (Math.random() - .5) * .08 * throttle; rocket.position.z += (Math.random() - .5) * .08 * throttle; }
-    // stage separation: lower stack falls behind
-    if (sep) {
-      const hs = alt(SEP);
-      const k = (s - SEP) / (6 - SEP);
-      lower.position.set(-k * 30, (hs - h) + -k * 60, k * 10);
-      lower.rotation.set(k * .5, 0, k * .9);
-      upper.position.set(0, 0, 0);
-    } else { lower.position.set(0, 0, 0); lower.rotation.set(0, 0, 0); }
-    // fairing separation + payload deploy (orbit)
-    const fair = smooth(6.12, 6.32, s);
-    hingeA.position.set(fair * 6, 0, 0); hingeA.rotation.z = -fair * .9;
-    hingeB.position.set(-fair * 6, 0, 0); hingeB.rotation.z = fair * .9;
-    halfA.visible = halfB.visible = fair < .999;
-    const deploy = smooth(6.35, 6.6, s);
-    wings.forEach(w => { w.scale.x = Math.max(.001, deploy); });
-    sat.position.y = 3.2 + smooth(6.3, 6.5, s) * 9;
-    sat.rotation.y = deploy * .6;
+
+    // separations: spent stages fall away, the escape tower flies off, the spacecraft separates in orbit
+    const drop = (p, sepS, span, dx, dz, tilt) => {
+      const k = clamp((s - sepS) / span);
+      p.g.position.set(dx * k, p.y + (alt(sepS) - h) - 90 * Math.pow(k, 1.6), dz * k);
+      p.g.rotation.set(tilt * k, 0, tilt * 1.4 * k);
+    };
+    if (sep1) drop(PT.s1, SEP1, .45, -40, 14, .7);
+    if (sep2) drop(PT.s2, SEP2, .35, 34, -18, -.6);
+    if (lesGone) {
+      const k = clamp((s - LES_J) / .3);
+      PT.les.g.position.set(60 * k, PT.les.y + (alt(LES_J) - h) * (1 - k * .2) + 160 * k, -30 * k);
+      PT.les.g.rotation.set(0, 0, -.9 * k);
+      PT.les.g.visible = k < .98;
+    } else PT.les.g.visible = true;
+    const csmSep = fly ? smooth(6.16, 6.46, s) : 0;
+    if (csmSep > 0) { PT.csm.g.position.set(0, PT.csm.y + csmSep * 18, csmSep * 7); PT.csm.g.rotation.set(csmSep * .35, 0, 0); }
+
+    // clipping planes follow each slice
+    parts.forEach(p => { p.g.updateMatrixWorld(); p.low.copy(p.baseLow).applyMatrix4(p.g.matrixWorld); p.high.copy(p.baseHigh).applyMatrix4(p.g.matrixWorld); });
 
     // flames
-    const plumeLen = 22 + Math.min(h / 30, 60), plumeR = 3.4 + Math.min(h / 300, 6);
-    plume.scale.set(plumeR, plumeLen, plumeR); plume.position.y = 0;
-    plumeCore.scale.set(2.3, 9 + Math.min(h / 80, 14), 2.3);
+    const plumeLen = 26 + Math.min(h / 28, 70), plumeR = 4.4 + Math.min(h / 280, 7);
+    plume.scale.set(plumeR, plumeLen, plumeR);
+    plumeCore.scale.set(3.2, 11 + Math.min(h / 70, 16), 3.2);
     plume.material.uniforms.uI.value = throttle; plumeCore.material.uniforms.uI.value = throttle;
-    plume.material.uniforms.uTime.value = plumeCore.material.uniforms.uTime.value = vacPlume.material.uniforms.uTime.value = time;
+    [plume, plumeCore, plume2, plume3, lesFlame].forEach(f => { f.material.uniforms.uTime.value = time; });
     plume.visible = plumeCore.visible = throttle > .01;
-    vacPlume.position.y = FINAL.stage2 - 4.2; vacPlume.scale.set(1.9 + vacOn, 14 + vacOn * 20, 1.9 + vacOn);
-    vacPlume.material.uniforms.uI.value = vacOn * (s < 6.1 ? 1 : 1 - smooth(6.05, 6.12, s));
-    vacPlume.visible = vacOn > .01;
+    plume2.scale.set(3.6, 26 + t2 * 30, 3.6); plume2.material.uniforms.uI.value = t2; plume2.visible = t2 > .01;
+    plume3.scale.set(2.2, 18 + t3 * 26, 2.2); plume3.material.uniforms.uI.value = t3; plume3.visible = t3 > .01;
+    const lesBurn = lesGone ? 1 - smooth(LES_J + .04, LES_J + .12, s) : 0;
+    lesFlame.scale.set(1.1, 9, 1.1); lesFlame.material.uniforms.uI.value = lesBurn; lesFlame.visible = lesBurn > .01;
 
-    plume.getWorldPosition(tmp);
+    (throttle > .01 ? plume : t2 > .01 ? plume2 : plume3).getWorldPosition(tmp);
     flameLight.position.copy(tmp).add(V(0, -6, 0));
     flameLight.intensity = throttle * (h < 300 ? 9000 : 2500);
     pMat.uniforms.uFlame.value.copy(tmp).add(V(0, -10, 0));
@@ -642,7 +611,8 @@ function start() {
         for (let i = 0; i < n; i++) emit(tmp.x + rand(-1, 1), tmp.y - rand(8, 20), tmp.z + rand(-1, 1), rand(-2, 2), rand(-6, -2), rand(-2, 2), rand(4, 7), rand(18, 30) * (1 + h / 1500), rand(5, 8), .4 * (1 - h / 2400), .6);
       }
       if (s > 2.5 && s < 5.0 && staticFire < .05 && Math.random() < .35) {
-        emit(R + .3, BASE + 42.5, rand(-1, 1), rand(1, 2.5), rand(-.6, .2), rand(-.6, .6), .8, 5, rand(2, 3.2), .45, 0);
+        emit(R + .3, BASE + 29, rand(-1, 1), rand(1, 2.5), rand(-.6, .2), rand(-.6, .6), .8, 5, rand(2, 3.2), .45, 0);
+        if (Math.random() < .5) emit(.45 * K + .3, BASE + 64, rand(-1, 1), rand(1, 2), rand(-.6, .2), rand(-.6, .6), .7, 4, rand(2, 3), .4, 0);
       }
     }
     stepParticles(dt);
@@ -669,12 +639,12 @@ function start() {
       const k = keyAt(Math.min(s, 5)); camP = k.p; camL = k.l;
     } else {
       const f = smooth(5.0, 5.35, s);
-      const focusY = BASE + h + 24;
-      camP = V(lerp(92, 70, f), lerp(20, 10, f) + h * .985, lerp(132, 170, f));
-      camL = V(0, lerp(40, focusY, smooth(5.02, 5.2, s)), 0);
+      const focusY = BASE + h + 34;
+      camP = V(lerp(107, 80, f), lerp(23, 12, f) + h * .985, lerp(153, 196, f));
+      camL = V(0, lerp(47, focusY, smooth(5.02, 5.2, s)), 0);
       if (s > 5.85) {
         const o = smooth(5.85, 6.15, s);
-        const O = V(0, BASE + alt(6) + 56, 0);
+        const O = V(0, BASE + alt(6) + 72, 0);
         const drift = (s - 6) * 1;
         const orbP = O.clone().add(V(lerp(56, 70, clamp(drift)), lerp(16, 8, clamp(drift)), lerp(66, 82, clamp(drift))));
         const orbL = O.clone().add(V(-18, lerp(14, 8, clamp(drift)), 16));
@@ -692,7 +662,7 @@ function start() {
     const eo = Math.max(inOrbit, smooth(1800, 3100, h));
     earthGroup.visible = eo > .01;
     if (earthGroup.visible) {
-      earthGroup.position.set(0, BASE + alt(6) + 56 - ER - 170, -1300);
+      earthGroup.position.set(0, BASE + alt(6) + 72 - ER - 170, -1300);
       earth.material.opacity = eo; atmo.material.uniforms.uO.value = eo;
       earth.rotation.y = time * .006;
     }
@@ -711,9 +681,9 @@ function start() {
     pinEls.forEach((el, i) => {
       const a = pinAnchors[i];
       const need = pinIdx[i];
-      const show = pinVis && (need === null || parts[need].placed);
+      const show = modelReady && pinVis && (need === null || parts[need].placed);
       if (!show) { el.classList.remove('on'); return; }
-      if (a.part) { tmp2.copy(a.local); a.part.localToWorld(tmp2); } else tmp2.copy(a.world);
+      if (a.part) { tmp2.copy(a.at(a.part)); a.part.g.localToWorld(tmp2); } else tmp2.copy(a.world);
       tmp2.project(camera);
       const x = (tmp2.x * .5 + .5) * canvas.clientWidth, y = (-tmp2.y * .5 + .5) * canvas.clientHeight;
       el.style.transform = `translate(${x}px, ${y}px)`;
