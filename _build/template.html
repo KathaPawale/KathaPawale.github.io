@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/space/pad.jpg" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
   <script>document.documentElement.classList.add('js');</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Katha Pawale","jobTitle":"AI Automation Developer","address":{"@type":"PostalAddress","addressLocality":"Vadodara","addressCountry":"IN"},"url":"https://kathapawale.github.io/","sameAs":["https://www.linkedin.com/in/katha-pawale-3954302a7","https://github.com/KathaPawale"]}</script>
 </head>
@@ -48,19 +48,16 @@
   </header>
 
   <main id="top">
-    <!-- The mission: scroll story -->
+    <!-- The mission: scroll-driven 3D build and launch -->
     <section class="mission" id="mission" data-mission aria-label="The mission: how I build">
-      <div class="stage" data-stage data-ch="pad" aria-hidden="true">
-        <div class="bg" data-bg="pad" style="background-image:url(assets/space/pad.jpg)"></div>
-        <div class="bg" data-bg="ground" style="background-image:url(assets/space/cleanroom.jpg)"></div>
-        <div class="bg" data-bg="assembly" style="background-image:url(assets/space/assembly.jpg)"></div>
-        <div class="bg" data-bg="test" style="background-image:url(assets/space/hotfire.jpg)"></div>
-        <div class="bg" data-bg="go" style="background-image:url(assets/space/control.jpg)"></div>
-        <div class="bg" data-bg="liftoff" style="background-image:url(assets/space/liftoff.jpg)"></div>
-        <div class="bg" data-bg="orbit" style="background-image:url(assets/space/orbit.jpg)"></div>
-        <div class="shade"></div>
-        <div class="grain"></div>
-        <div class="hud">
+      <div class="stage" data-stage data-ch="pad">
+        <canvas class="scene3d" data-scene aria-hidden="true"></canvas>
+        <div class="shade" aria-hidden="true"></div>
+        <div class="pins" aria-hidden="true">
+          <span class="pin" data-pin="1">1</span><span class="pin" data-pin="2">2</span><span class="pin" data-pin="3">3</span>
+          <span class="pin" data-pin="4">4</span><span class="pin" data-pin="5">5</span><span class="pin" data-pin="6">6</span>
+        </div>
+        <div class="hud" aria-hidden="true">
           <span class="hud-label">Mission clock</span>
           <span class="hud-clock" data-clock>T−72:00:00</span>
           <span class="hud-phase" data-phase>Launch pad</span>
@@ -71,10 +68,11 @@
         <span class="tb-line" aria-hidden="true"><i data-tb-fill></i></span>
         <ol>
           <li><a href="#ch-pad" data-tb="pad"><i></i><span>Pad</span></a></li>
-          <li><a href="#ch-ground" data-tb="ground"><i></i><span>Ground</span></a></li>
+          <li><a href="#ch-ground" data-tb="ground"><i></i><span>Parts</span></a></li>
           <li><a href="#ch-assembly" data-tb="assembly"><i></i><span>Assembly</span></a></li>
           <li><a href="#ch-test" data-tb="test"><i></i><span>Static fire</span></a></li>
           <li><a href="#ch-go" data-tb="go"><i></i><span>Go / No-Go</span></a></li>
+          <li><a href="#ch-liftoff" data-tb="liftoff"><i></i><span>Liftoff</span></a></li>
           <li><a href="#ch-orbit" data-tb="orbit"><i></i><span>Orbit</span></a></li>
         </ol>
       </nav>
@@ -85,9 +83,9 @@
           <div class="copy">
             <p class="eyebrow">Katha Pawale <span></span> AI Automation Developer · Vadodara, India</p>
             <h1>AI does the heavy lifting.<br /><strong>You give the go.</strong></h1>
-            <p class="lede">I build AI agents and automations for finance, HR and operations teams. Like a launch, every one is designed, assembled and tested on the ground, and nothing leaves without a person’s go.</p>
+            <p class="lede">I build AI agents and automations for finance, HR and operations teams. Scroll to watch one get built: assembled stage by stage, fired on the ground, and cleared by a person before it flies.</p>
             <div class="ctas">
-              <a class="btn btn-accent" href="#ch-ground">Follow the mission <span aria-hidden="true">↓</span></a>
+              <a class="btn btn-accent" href="#ch-ground">Start the build <span aria-hidden="true">↓</span></a>
               <a class="btn btn-outline" href="#projects">See all {{TOTAL}} projects</a>
             </div>
             <ul class="hero-stats" aria-label="At a glance">
@@ -99,13 +97,13 @@
         </div>
       </article>
 
-      <!-- 01 · Ground -->
+      <!-- 01 · Parts on the ground -->
       <article class="chapter" id="ch-ground" data-chapter="ground">
         <div class="wrap">
           <div class="copy panel">
-            <p class="label"><b>01</b>Ground · work done by hand</p>
-            <h2>Most work never leaves the ground.</h2>
-            <p>An invoice arrives by email. Someone copies it into Excel, checks the GSTIN, emails the vendor, chases approval on WhatsApp and updates the tracker. Every step needs a pair of hands. Nothing is broken, and nothing moves on its own.</p>
+            <p class="label"><b>01</b>Parts · work done by hand</p>
+            <h2>Most work is still pieces on the ground.</h2>
+            <p>An invoice arrives by email. Someone copies it into Excel, checks the GSTIN, emails the vendor, chases approval on WhatsApp and updates the tracker. Every piece is real. None of them moves on its own.</p>
             <ul class="manual" aria-label="A typical manual process">
               <li><span>Copy into Excel</span><em>by hand</em></li>
               <li><span>Check the GSTIN</span><em>by hand</em></li>
@@ -118,19 +116,19 @@
       </article>
 
       <!-- 02 · Assembly -->
-      <article class="chapter" id="ch-assembly" data-chapter="assembly">
+      <article class="chapter ch-assembly" id="ch-assembly" data-chapter="assembly">
         <div class="wrap">
           <div class="copy panel">
             <p class="label"><b>02</b>Assembly · built stage by stage</p>
-            <h2>A rocket is assembled one stage at a time.</h2>
-            <p>So is an automation. I map the process first, then build every stage myself: design, database, code, integrations and hosting.</p>
+            <h2>A rocket is a set of decisions, stacked.</h2>
+            <p>I map the process first, then build every stage myself.</p>
             <ol class="stages" data-stages>
-              <li><b>1</b><span><strong>Map</strong><small>The flight plan: every manual step written down first.</small></span></li>
-              <li><b>2</b><span><strong>Rules</strong><small>The guidance: formats, limits and duplicates, handled the same way every time.</small></span></li>
-              <li><b>3</b><span><strong>AI</strong><small>The engines: read, extract, score and draft.</small></span></li>
-              <li><b>4</b><span><strong>Approval</strong><small>The go / no-go: sure cases run, unsure ones wait for a person.</small></span></li>
-              <li><b>5</b><span><strong>Integrations</strong><small>The docking ports: Gmail, Sheets, CRM, WhatsApp, accounting.</small></span></li>
-              <li><b>6</b><span><strong>Logs</strong><small>The telemetry: every run recorded, so you can see what happened and why.</small></span></li>
+              <li data-stage-n="1"><b>1</b><span><strong>Map</strong> <i>the launch mount</i><small>Everything stands on the plan: every manual step, written down first.</small></span></li>
+              <li data-stage-n="2"><b>2</b><span><strong>Rules</strong> <i>the first stage</i><small>Formats, limits and duplicates, handled the same way every time.</small></span></li>
+              <li data-stage-n="3"><b>3</b><span><strong>AI</strong> <i>the engines</i><small>Read, extract, score and draft.</small></span></li>
+              <li data-stage-n="4"><b>4</b><span><strong>Approval</strong> <i>the flight computer</i><small>Sure cases fly. Unsure ones wait for a person.</small></span></li>
+              <li data-stage-n="5"><b>5</b><span><strong>Integrations</strong> <i>the second stage</i><small>Gmail, Sheets, CRM, WhatsApp, accounting.</small></span></li>
+              <li data-stage-n="6"><b>6</b><span><strong>Logs</strong> <i>the telemetry antenna</i><small>Every run recorded: what happened, and why.</small></span></li>
             </ol>
           </div>
         </div>
@@ -175,19 +173,48 @@
               </div>
               <p class="console-note" data-console-note aria-live="polite">Waiting for the poll to finish.</p>
             </div>
-            <p class="small">Illustration of how my automations route work. Same idea, smaller rockets.</p>
           </div>
         </div>
       </article>
 
-      <!-- 05 · Orbit -->
+      <!-- 05 · Liftoff -->
+      <article class="chapter ch-liftoff" id="ch-liftoff" data-chapter="liftoff">
+        <div class="wrap">
+          <div class="copy panel">
+            <p class="label"><b>05</b>Liftoff · approved work goes out</p>
+            <h2>Liftoff.</h2>
+            <p>Once a person clears it, the work goes out on its own: the invoice is paid, the vendor is updated, and every step is logged, so you can always see what happened and why.</p>
+            <div class="telemetry" aria-label="Flight telemetry">
+              <div><span>Altitude</span><b><em data-alt>0.00</em> km</b></div>
+              <div><span>Velocity</span><b><em data-vel>0</em> km/h</b></div>
+            </div>
+            <ol class="events">
+              <li data-event="5.08">Liftoff</li>
+              <li data-event="5.32">Max-Q</li>
+              <li data-event="5.58">Main engine cut-off</li>
+              <li data-event="5.6">Stage separation</li>
+              <li data-event="5.66">Second-stage ignition</li>
+            </ol>
+            <div class="held-note" data-held-note hidden>
+              <p>Holding on the pad. Nothing leaves without your go.</p>
+              <button type="button" class="btn btn-accent btn-sm" data-give-go-2>Give the go</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 · Orbit -->
       <article class="chapter ch-orbit" id="ch-orbit" data-chapter="orbit">
         <div class="wrap orbit-grid">
           <div class="copy panel">
-            <p class="label"><b>05</b>Orbit · people relying on it</p>
-            <h2>Built to stay up there.</h2>
+            <p class="label"><b>06</b>Orbit · people relying on it</p>
+            <h2>Payload deployed. Built to stay up there.</h2>
             <p>A build counts when someone relies on it. ZIUAI Tracker reports the day to a founder. The Unison Direct report closes the month. Verilane checks our tools before they ship. Candlelit seats two people at one table, a city apart.</p>
-            <a class="cta-link light" href="#work">Read the case studies <span aria-hidden="true">↓</span></a>
+            <ol class="events">
+              <li data-event="6.15">Fairing separation</li>
+              <li data-event="6.4">Payload deployed</li>
+              <li data-event="6.6">Solar arrays open</li>
+            </ol>
           </div>
           <div class="mboard" role="table" aria-label="Mission board: my projects and their status">
             <p class="mb-title"><span>Mission board</span><span><i class="live-dot"></i>Live telemetry</span></p>
@@ -279,7 +306,7 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="contact" style="background-image:url(assets/space/trail.jpg)">
+    <section id="contact" class="contact">
       <div class="contact-shade"></div>
       <div class="wrap contact-in">
         <p class="label"><b>10</b>Contact</p>
@@ -299,11 +326,12 @@
   <footer class="foot">
     <div class="wrap foot-in">
       <span>© 2026 Katha Pawale · Vadodara, India</span>
-      <span class="credit">Photography: NASA, public domain. Used for illustration; no endorsement implied.</span>
+      <span class="credit">3D scene built in code with Three.js. Earth map: NASA Visible Earth (public domain).</span>
       <a href="#top">Back to the pad ↑</a>
     </div>
   </footer>
 
   <script src="script.js"></script>
+  <script type="module" src="assets/js/launch.js"></script>
 </body>
 </html>

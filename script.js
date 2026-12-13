@@ -44,144 +44,115 @@
   }));
 })();
 
-// ===== The mission: scroll story =====
+// ===== The mission: chapter UI (the 3D scene lives in assets/js/launch.js) =====
 (() => {
   const mission = document.querySelector('[data-mission]');
   if (!mission) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => mission.querySelector(s);
   const stage = $('[data-stage]');
-  const bgs = [...mission.querySelectorAll('[data-bg]')];
   const tbLinks = [...mission.querySelectorAll('[data-tb]')];
   const tbFill = $('[data-tb-fill]');
   const bar = mission.querySelector('.timeline-bar');
   const clockEl = $('[data-clock]'), phaseEl = $('[data-phase]');
-  const ORDER = ['pad', 'ground', 'assembly', 'test', 'go', 'orbit'];
-  const PHASE = { pad: 'Launch pad', ground: 'Ground', assembly: 'Assembly', test: 'Static fire', go: 'Go / No-Go poll', orbit: 'Orbit' };
-  // Mission clock: seconds relative to launch (negative = before launch)
-  const CLOCK = { pad: -72 * 3600, ground: -48 * 3600, assembly: -24 * 3600, test: -6 * 3600, go: -10 * 60, orbit: 8 * 60 + 42 };
+  const ORDER = ['pad', 'ground', 'assembly', 'test', 'go', 'liftoff', 'orbit'];
+  const PHASE = { pad: 'Launch pad', ground: 'Parts', assembly: 'Assembly', test: 'Static fire', go: 'Go / No-Go poll', liftoff: 'Ascent', orbit: 'Orbit' };
+  const CLOCK = { pad: -72 * 3600, ground: -48 * 3600, assembly: -24 * 3600, test: -6 * 3600, go: -10 * 60, liftoff: 0, orbit: 8 * 60 + 42 };
+  const L = () => window.__launch || { held: false };
 
-  let ch = '', t = CLOCK.pad, launched = false, decided = null;
-
+  let ch = '', t = CLOCK.pad, decided = null;
   const fmt = s => {
-    const sign = s < 0 ? '−' : '+';
-    const a = Math.abs(Math.round(s));
-    const h = String(Math.floor(a / 3600)).padStart(2, '0');
-    const m = String(Math.floor(a % 3600 / 60)).padStart(2, '0');
-    const sec = String(a % 60).padStart(2, '0');
-    return `T${sign}${h}:${m}:${sec}`;
+    const sign = s < 0 ? '−' : '+', a = Math.abs(Math.round(s));
+    return `T${sign}${String(Math.floor(a / 3600)).padStart(2, '0')}:${String(Math.floor(a % 3600 / 60)).padStart(2, '0')}:${String(a % 60).padStart(2, '0')}`;
   };
   const renderClock = () => { clockEl.textContent = fmt(t); };
-  setInterval(() => {
-    // Before launch the clock counts down; after launch it counts up. A hold freezes it.
-    if (decided === 'hold' && ch === 'go') return;
-    t += 1;
-    renderClock();
-  }, 1000);
+  setInterval(() => { if (!(decided === 'hold' && (ch === 'go' || ch === 'liftoff'))) { t += 1; renderClock(); } }, 1000);
 
-  const showBg = name => bgs.forEach(b => b.classList.toggle('on', b.dataset.bg === name));
-
-  // Assembly: light each stage in turn
-  const stages = [...mission.querySelectorAll('[data-stages] li')];
-  let stageTimer, si = 0;
-  const runStages = () => {
-    clearInterval(stageTimer);
-    stages.forEach((s, i) => s.classList.toggle('hot', reduce ? true : i === 0));
-    if (reduce) return;
-    si = 0;
-    stageTimer = setInterval(() => { si = (si + 1) % stages.length; stages.forEach((s, i) => s.classList.toggle('hot', i === si)); }, 1600);
+  // Assembly list <-> pins on the rocket
+  const stageItems = [...mission.querySelectorAll('[data-stages] li')];
+  const pins = [...mission.querySelectorAll('[data-pin]')];
+  const hot = n => {
+    stageItems.forEach(li => li.classList.toggle('hot', li.dataset.stageN === String(n)));
+    pins.forEach(p => p.classList.toggle('hot', p.dataset.pin === String(n)));
   };
+  let hovering = false, cyc, ci = 0;
+  stageItems.forEach(li => {
+    li.tabIndex = 0;
+    const on = () => { hovering = true; hot(li.dataset.stageN); };
+    const off = () => { hovering = false; };
+    li.addEventListener('mouseenter', on); li.addEventListener('focus', on);
+    li.addEventListener('mouseleave', off); li.addEventListener('blur', off);
+  });
+  const cycle = () => { clearInterval(cyc); if (reduce) return; cyc = setInterval(() => { if (!hovering) { ci = ci % 6 + 1; hot(ci); } }, 1800); };
 
-  // Static fire: tick the checks one by one
+  // Static fire checks
   const checks = [...mission.querySelectorAll('[data-checks] li')];
   let checksRun = false;
-  const runChecks = () => {
-    if (checksRun) return;
-    checksRun = true;
-    checks.forEach((c, i) => setTimeout(() => c.classList.add('done'), reduce ? 0 : 500 + i * 650));
-  };
+  const runChecks = () => { if (checksRun) return; checksRun = true; checks.forEach((c, i) => setTimeout(() => c.classList.add('done'), reduce ? 0 : 500 + i * 600)); };
 
   // Go / No-Go poll
   const pollItems = [...mission.querySelectorAll('[data-poll] li')];
   const pollState = $('[data-poll-state]');
-  const goBtn = $('[data-give-go]'), holdBtn = $('[data-hold]');
-  const note = $('[data-console-note]');
+  const goBtn = $('[data-give-go]'), holdBtn = $('[data-hold]'), go2 = $('[data-give-go-2]');
+  const note = $('[data-console-note]'), heldNote = $('[data-held-note]');
   const goTitle = $('[data-go-title]'), goText = $('[data-go-text]');
   const TITLE0 = goTitle.textContent, TEXT0 = goText.textContent;
   let pollTimers = [];
+  const setHeld = v => { L().held = v; heldNote.hidden = !v; };
   const runPoll = () => {
     pollTimers.forEach(clearTimeout); pollTimers = [];
-    decided = null; launched = false;
+    decided = null; setHeld(false);
     goTitle.textContent = TITLE0; goText.textContent = TEXT0;
     pollState.textContent = 'Polling…'; pollState.className = '';
     pollItems.forEach(li => li.classList.remove('show'));
-    goBtn.disabled = holdBtn.disabled = true;
-    goBtn.textContent = 'Give the go'; holdBtn.hidden = false;
+    goBtn.disabled = holdBtn.disabled = true; goBtn.textContent = 'Give the go'; holdBtn.hidden = false;
     note.textContent = 'Waiting for the poll to finish.';
-    t = CLOCK.go; renderClock();
-    showBg('go');
-    pollItems.forEach((li, i) => pollTimers.push(setTimeout(() => li.classList.add('show'), reduce ? 0 : 600 + i * 700)));
+    pollItems.forEach((li, i) => pollTimers.push(setTimeout(() => li.classList.add('show'), reduce ? 0 : 500 + i * 650)));
     pollTimers.push(setTimeout(() => {
       pollState.textContent = '3 GO · 1 NO-GO';
-      note.textContent = 'One check is unsure. Flight director, your call.';
+      note.textContent = 'One check is unsure. Your call: give the go, or keep scrolling to give it.';
       goBtn.disabled = holdBtn.disabled = false;
-    }, reduce ? 0 : 600 + pollItems.length * 700 + 300));
+    }, reduce ? 0 : 500 + pollItems.length * 650 + 250));
   };
-  goBtn.addEventListener('click', () => {
-    if (decided) { runPoll(); return; }
-    decided = 'go'; launched = true;
+  const giveGo = () => {
+    decided = 'go'; setHeld(false);
     pollState.textContent = 'GO for launch'; pollState.className = 'final-go';
-    goTitle.textContent = 'Liftoff.';
-    goText.textContent = 'You checked the GSTIN and gave the go. The invoice is paid, the vendor is updated, and the log records who said yes and when.';
     note.textContent = 'Approved by you. Logged.';
-    t = 0; renderClock();
-    showBg('liftoff');
     holdBtn.hidden = true; goBtn.textContent = 'Run the poll again';
-  });
+    document.getElementById('ch-liftoff').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  };
+  goBtn.addEventListener('click', () => { if (decided === 'go') { runPoll(); return; } giveGo(); });
+  go2.addEventListener('click', giveGo);
   holdBtn.addEventListener('click', () => {
     if (decided) return;
-    decided = 'hold';
+    decided = 'hold'; setHeld(true);
     pollState.textContent = 'HOLD'; pollState.className = 'final-hold';
     goTitle.textContent = 'Hold.';
-    goText.textContent = 'You held it. The invoice goes back to the vendor with a note about the GSTIN. Nothing went out unseen.';
+    goText.textContent = 'You held it. The invoice goes back to the vendor with a note about the GSTIN, and the rocket stays on the pad. Nothing went out unseen.';
     note.textContent = 'Held by you. Sent back with a note. Logged.';
-    holdBtn.hidden = true; goBtn.textContent = 'Run the poll again';
+    holdBtn.hidden = true; goBtn.textContent = 'Give the go after all';
   });
 
-  // Chapter changes
   const enter = name => {
     if (name === ch) return;
-    ch = name;
+    const prev = ch; ch = name;
     stage.dataset.ch = name;
     const idx = ORDER.indexOf(name);
-    tbLinks.forEach(a => {
-      const i = ORDER.indexOf(a.dataset.tb);
-      a.classList.toggle('active', i === idx);
-      a.classList.toggle('passed', i < idx);
-    });
+    tbLinks.forEach(a => { const i = ORDER.indexOf(a.dataset.tb); a.classList.toggle('active', i === idx); a.classList.toggle('passed', i < idx); });
     tbFill.style.width = (idx / (ORDER.length - 1) * 100) + '%';
     phaseEl.textContent = PHASE[name];
-    clearInterval(stageTimer);
-
-    if (name === 'go') {
-      if (!decided) runPoll();
-      else { showBg(launched ? 'liftoff' : 'go'); }
-      return;
-    }
-    showBg(name);
-    if (!(name === 'orbit' && launched)) { t = CLOCK[name]; renderClock(); }
-    if (name === 'orbit' && t < CLOCK.orbit) { t = CLOCK.orbit; renderClock(); }
-    if (name === 'assembly') runStages();
+    clearInterval(cyc);
+    if (name === 'go' && !decided) runPoll();
+    // Scrolling past the poll without holding counts as the go
+    if (name === 'liftoff' && prev === 'go' && !decided) { decided = 'go'; pollState.textContent = 'GO for launch'; pollState.className = 'final-go'; note.textContent = 'You scrolled on: go given. Logged.'; holdBtn.hidden = true; goBtn.disabled = false; goBtn.textContent = 'Run the poll again'; }
+    if (!(name === 'liftoff' && decided === 'hold')) { t = CLOCK[name]; renderClock(); }
+    if (name === 'assembly') { hot(1); ci = 1; cycle(); }
     if (name === 'test') runChecks();
   };
 
-  const cio = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) enter(e.target.dataset.chapter); });
-  }, { rootMargin: '-50% 0px -50% 0px' });
+  const cio = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) enter(e.target.dataset.chapter); }); }, { rootMargin: '-50% 0px -50% 0px' });
   mission.querySelectorAll('[data-chapter]').forEach(c => cio.observe(c));
   enter('pad');
-
-  // Timeline bar only while the story is on screen
   const bio = new IntersectionObserver(([e]) => bar.classList.toggle('on', e.isIntersecting), { rootMargin: '-40% 0px -40% 0px' });
   bio.observe(mission);
 })();
